@@ -2,7 +2,9 @@ import Navbar from "./components/Navbar";
 import Hero from "./sections/Hero";
 import ProofStrip from "./sections/ProofStrip";
 import Problems from "./sections/Problems";
+import Assessment from "./sections/Assessment";
 import Services from "./sections/Services";
+import ArtifactPreview from "./sections/ArtifactPreview";
 import Pricing from "./sections/Pricing";
 import Results from "./sections/Results";
 import About from "./sections/About";
@@ -17,7 +19,9 @@ function App() {
         <Hero />
         <ProofStrip />
         <Problems />
+        <Assessment />
         <Services />
+        <ArtifactPreview />
         <Pricing />
         <Results />
         <About />

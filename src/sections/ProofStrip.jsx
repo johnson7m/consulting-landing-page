@@ -3,11 +3,11 @@ import MotionReveal from "../components/MotionReveal";
 
 function ProofStrip() {
   const items = [
-    "Workflow and reporting audits",
-    "Systems and dashboard roadmaps",
-    "CRM and process cleanup",
-    "Leadership-ready visibility views",
-    "Staffing, workforce, and SMB operations",
+    "ATS/VMS reconciliation gaps",
+    "Onboarding ownership breakdowns",
+    "Leadership reporting distrust",
+    "Manual recruiter and admin duplication",
+    "Scaling bottlenecks in staffing and workforce operations",
   ];
 
   const scrollRef = useRef(null);
@@ -45,7 +45,7 @@ function ProofStrip() {
       <div className="mx-auto w-[min(1100px,92%)] overflow-hidden py-10">
         <MotionReveal className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start">
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">
-            Practical deliverables
+            Operational bottlenecks we diagnose
           </p>
 
           <div className="relative min-w-0 overflow-hidden">

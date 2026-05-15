@@ -7,9 +7,11 @@ function Navbar() {
 
   const navItems = [
     { label: "Problems", href: "#problems" },
-    { label: "Services", href: "#services" },
-    { label: "Pricing", href: "#pricing" },
+    { label: "Who We Help", href: "#who" },
+    { label: "Assessments", href: "#assessment" },
+    { label: "Deliverables", href: "#deliverables" },
     { label: "Results", href: "#results" },
+    { label: "Pricing", href: "#pricing" },
     { label: "Contact", href: "#contact" },
   ];
 
@@ -52,7 +54,7 @@ function Navbar() {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-5 lg:flex">
           {navItems.map((item) => (
             <a
               key={item.label}
@@ -67,7 +69,7 @@ function Navbar() {
             href="#contact"
             className="rounded-full bg-slate-950 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800"
           >
-            Request Audit
+            Identify Bottlenecks
           </a>
         </nav>
 
@@ -76,7 +78,7 @@ function Navbar() {
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-full border border-slate-300 p-3 text-slate-950 transition hover:bg-white/80 md:hidden"
+          className="inline-flex items-center justify-center rounded-full border border-slate-300 p-3 text-slate-950 transition hover:bg-white/80 lg:hidden"
         >
           <span className="flex w-5 flex-col gap-1">
             <span className="h-px w-full bg-slate-950" />
@@ -90,7 +92,7 @@ function Navbar() {
         <MotionReveal
           y={12}
           duration={0.35}
-          className="border-t border-slate-200 bg-stone-50 md:hidden"
+          className="border-t border-slate-200 bg-stone-50 lg:hidden"
         >
           <nav className="mx-auto flex w-[min(1100px,92%)] flex-col gap-2 py-4">
             {navItems.map((item) => (
@@ -108,7 +110,7 @@ function Navbar() {
               onClick={() => setMenuOpen(false)}
               className="rounded-2xl bg-slate-950 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-800"
             >
-              Request Audit
+              Identify Bottlenecks
             </a>
           </nav>
         </MotionReveal>

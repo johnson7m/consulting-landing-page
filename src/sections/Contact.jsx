@@ -14,19 +14,19 @@ function Field({ id, label, children }) {
 
 function Contact() {
   const painPoints = [
-    "Reporting is fragmented across systems",
-    "Too much manual tracking or spreadsheet work",
-    "CRM or process visibility needs cleanup",
-    "Need clearer dashboards or leadership views",
-    "Need a practical systems roadmap",
-    "Not sure yet - looking for a starting point",
+    "Leadership reporting is not trusted",
+    "ATS/VMS or CRM data requires manual reconciliation",
+    "Onboarding or delivery ownership is unclear",
+    "Recruiter/admin work is duplicated across tools",
+    "Scaling is creating workflow and accountability problems",
+    "Not sure yet - need a diagnostic starting point",
   ];
 
   const fitItems = [
     "Staffing, workforce, recruiting, payrolling, or contingent labor operations",
-    "SMB teams outgrowing spreadsheets, disconnected tools, or informal follow-up",
-    "Leaders who need clearer reporting, account health, pipeline, or workflow visibility",
-    "Operators who want practical implementation guidance instead of vague strategy",
+    "Growing 10-150 employee organizations outgrowing spreadsheet-based coordination",
+    "Leaders who need reliable reporting around account health, pipeline, starts, or stuck work",
+    "Operators who need bottleneck diagnosis and implementation sequencing, not vague strategy",
   ];
 
   const inputClass =
@@ -42,12 +42,13 @@ function Contact() {
             </p>
 
             <h2 className="text-4xl font-semibold tracking-normal text-slate-950 sm:text-5xl lg:text-6xl">
-              Request a visibility audit or project-fit conversation
+              Schedule an operational review
             </h2>
 
             <p className="mt-6 text-lg leading-8 text-slate-600">
-              Share the operational issue, current tools, and timing. We will
-              follow up within one business day with a practical next step.
+              Share where work is slowing down, which systems are involved, and
+              what decisions leadership needs to make with more confidence. We
+              will follow up within one business day with a practical next step.
             </p>
 
             <div className="mt-12 space-y-8">
@@ -77,11 +78,12 @@ function Contact() {
                       Discovery intake
                     </p>
                     <h3 className="mt-3 text-2xl font-semibold tracking-normal text-slate-950">
-                      Tell us what needs to be clearer
+                      Tell us where operations are getting stuck
                     </h3>
                     <p className="mt-3 text-sm leading-7 text-slate-600">
                       A few specifics help route the conversation toward the right
-                      deliverable: audit, blueprint, dashboard, cleanup sprint, or advisory.
+                      diagnostic, blueprint, cleanup sprint, or implementation path.
+                      Only the essentials are required.
                     </p>
                   </div>
 
@@ -105,13 +107,12 @@ function Contact() {
                         />
                       </Field>
 
-                      <Field id="company" label="Company name">
+                      <Field id="company" label="Company name (optional)">
                         <input
                           id="company"
                           name="company"
                           type="text"
                           placeholder="Your company"
-                          required
                           className={inputClass}
                         />
                       </Field>
@@ -141,7 +142,7 @@ function Contact() {
                             Select one
                           </option>
                           <option>Staffing / recruiting / workforce vendor</option>
-                          <option>SMB owner / operator</option>
+                          <option>Growing owner-led organization</option>
                           <option>Professional services</option>
                           <option>Other operating team</option>
                         </select>
@@ -149,12 +150,12 @@ function Contact() {
                     </div>
 
                     <div className="grid gap-6 sm:grid-cols-2">
-                      <Field id="tools" label="Current tools / CRM">
+                      <Field id="tools" label="Current tools / systems">
                         <input
                           id="tools"
                           name="tools"
                           type="text"
-                          placeholder="Salesforce, HubSpot, Bullhorn, spreadsheets..."
+                          placeholder="Bullhorn, Salesforce, HubSpot, VMS, spreadsheets..."
                           className={inputClass}
                         />
                       </Field>
@@ -220,12 +221,12 @@ function Contact() {
                       </div>
                     </fieldset>
 
-                    <Field id="challenge" label="What should be clearer after this project?">
+                    <Field id="challenge" label="What operational bottleneck should this help resolve?">
                       <textarea
                         id="challenge"
                         name="challenge"
                         rows="5"
-                        placeholder="A short description of the reporting, workflow, CRM, dashboard, or systems issue you are trying to solve."
+                        placeholder="A short description of the reporting distrust, handoff breakdown, reconciliation effort, ownership gap, or scaling problem you are trying to solve."
                         required
                         className="w-full rounded-2xl border border-slate-200 bg-stone-50 px-4 py-4 text-sm leading-6 text-slate-900 placeholder:text-slate-400 focus:border-slate-950 focus:outline-none focus:ring-0"
                       />
@@ -236,12 +237,12 @@ function Contact() {
                         type="submit"
                         className="inline-flex w-full items-center justify-center rounded-full bg-slate-950 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-slate-800"
                       >
-                        Request a Visibility Audit
+                        Schedule an Operational Review
                       </button>
 
                       <p className="text-center text-sm leading-6 text-slate-500">
                         No hard pitch. Just a focused conversation around the
-                        operational clarity you are trying to create.
+                        operational bottlenecks you are trying to resolve.
                       </p>
                     </div>
                   </form>
@@ -256,8 +257,9 @@ function Contact() {
                   </div>
                   <p className="mt-3 text-sm leading-7 text-slate-600">
                     Visible Gap reviews the context, identifies the likely
-                    starting point, and follows up with whether an audit, blueprint,
-                    buildout, cleanup sprint, or advisory engagement makes sense.
+                    starting point, and follows up with whether a bottleneck
+                    assessment, resolution blueprint, reporting review, cleanup
+                    sprint, or advisory engagement makes sense.
                   </p>
                 </div>
               </div>

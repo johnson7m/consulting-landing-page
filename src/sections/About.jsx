@@ -19,18 +19,18 @@ function Principle({ icon, title, text }) {
 function About() {
   const principles = [
     {
-      title: "Clarity before complexity",
-      text: "The right answer is usually a cleaner workflow, clearer ownership, and a reporting view people can maintain.",
+      title: "Accountability before complexity",
+      text: "The right answer is usually clearer ownership, fewer manual workarounds, and a reporting cadence leaders can trust.",
       icon: Eye,
     },
     {
-      title: "Built for real work",
-      text: "Systems should reflect how teams sell, deliver, follow up, reconcile data, and make decisions day to day.",
+      title: "Built from inside operations",
+      text: "Systems should reflect how teams sell, recruit, onboard, reconcile data, escalate issues, and make decisions day to day.",
       icon: Workflow,
     },
     {
-      title: "Practical next steps",
-      text: "Every engagement is designed to leave behind decisions, priorities, and operating artifacts that move the business forward.",
+      title: "Implementation-oriented",
+      text: "Every engagement is designed to leave behind ownership decisions, operating priorities, and implementation artifacts.",
       icon: ListChecks,
     },
   ];
@@ -45,22 +45,23 @@ function About() {
             </p>
 
             <h2 className="text-4xl font-semibold tracking-normal text-slate-950 sm:text-5xl lg:text-6xl">
-              Boutique systems consulting for operators who need to see the work clearly
+              An operational systems partner for leaders scaling through complexity
             </h2>
           </MotionReveal>
 
           <MotionReveal delay={0.08} className="space-y-8">
             <p className="max-w-2xl text-lg leading-8 text-slate-600">
-              Visible Gap focuses on the problems that sit between systems,
-              workflows, reporting, and execution. The work is especially useful
-              for staffing and workforce teams with complex handoffs, and for SMB
-              operators whose tools have grown faster than their processes.
+              Visible Gap focuses on the bottlenecks that sit between systems,
+              ownership, reporting, and execution. The work is especially useful
+              for staffing and workforce teams with complex ATS/VMS handoffs, and
+              for growing owner-led organizations whose tools have outpaced their
+              operating structure.
             </p>
 
             <p className="max-w-2xl text-lg leading-8 text-slate-600">
-              The goal is to reduce operational noise, clarify what is happening,
-              and build practical systems that make leadership, sales, service,
-              operations, and ownership decisions easier.
+              The goal is operational leverage: less reconciliation effort, fewer
+              hidden handoffs, clearer accountability, and reporting leaders can
+              use to make decisions with confidence.
             </p>
 
             <div className="grid gap-8 pt-4 sm:grid-cols-3">

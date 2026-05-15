@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const MotionDiv = motion.div;
 
@@ -10,6 +10,12 @@ function MotionReveal({
   duration = 0.6,
   amount = 0.2,
 }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <MotionDiv
       initial={{ opacity: 0, y }}

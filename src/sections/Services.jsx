@@ -11,7 +11,7 @@ import {
   Workflow,
 } from "lucide-react";
 
-function ServiceCard({ icon, title, description, bullets }) {
+function ServiceCard({ icon, title, issue, impact, outcome }) {
   const ServiceIcon = icon;
 
   return (
@@ -26,16 +26,31 @@ function ServiceCard({ icon, title, description, bullets }) {
       <h3 className="mt-6 text-xl font-semibold tracking-normal text-slate-950">
         {title}
       </h3>
-      <p className="mt-4 text-sm leading-7 text-slate-600">{description}</p>
 
-      <ul className="mt-6 space-y-3">
-        {bullets.map((item) => (
-          <li key={item} className="flex gap-3 text-sm leading-6 text-slate-700">
-            <CircleCheckBig className="mt-1 h-4 w-4 shrink-0 text-sky-600" />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
+      <div className="mt-6 space-y-5">
+        <div className="border-t border-slate-200 pt-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+            Operational issue
+          </p>
+          <p className="mt-2 text-sm leading-6 text-slate-700">{issue}</p>
+        </div>
+
+        <div className="border-t border-slate-200 pt-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+            Business impact
+          </p>
+          <p className="mt-2 text-sm leading-6 text-slate-700">{impact}</p>
+        </div>
+
+        <div className="border-t border-slate-200 pt-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+            Practical outcome
+          </p>
+          <p className="mt-2 text-sm font-medium leading-6 text-slate-950">
+            {outcome}
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
@@ -60,23 +75,23 @@ function ServicesVisual() {
   const steps = [
     {
       icon: Database,
-      label: "Current systems",
-      detail: "Tools, fields, reporting, handoffs, and manual work",
+      label: "Operational evidence",
+      detail: "Reports, handoffs, system fields, escalations, and manual workarounds",
     },
     {
       icon: ClipboardCheck,
-      label: "Gap map",
-      detail: "What is unclear, duplicated, missing, or slowing decisions",
+      label: "Bottleneck diagnosis",
+      detail: "Where execution stalls, duplicates, becomes unreliable, or lacks ownership",
     },
     {
       icon: GitBranch,
-      label: "Workflow plan",
-      detail: "Future-state process, ownership, and implementation priorities",
+      label: "Resolution architecture",
+      detail: "Ownership model, process logic, reporting requirements, and system changes",
     },
     {
       icon: BarChart3,
-      label: "Visibility layer",
-      detail: "Dashboards, operating views, and practical reporting outputs",
+      label: "Executive operating cadence",
+      detail: "Decision-ready reporting, workflow accountability, and implementation sequence",
     },
   ];
 
@@ -84,10 +99,10 @@ function ServicesVisual() {
     <div className="rounded-[28px] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] ring-1 ring-slate-200">
       <div className="mb-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-          Consulting model
+          Resolution model
         </p>
         <p className="mt-2 text-sm font-medium text-slate-950">
-          Diagnose, document, build, and support
+          Diagnose constraints before prescribing tools
         </p>
       </div>
 
@@ -99,11 +114,11 @@ function ServicesVisual() {
 
       <div className="mt-5 rounded-2xl bg-sky-50 p-4 ring-1 ring-sky-100">
         <p className="text-sm font-medium text-slate-950">
-          Every engagement ends with practical next steps
+          The work produces operational leverage
         </p>
         <p className="mt-2 text-sm leading-6 text-slate-600">
-          The work is scoped around usable deliverables: findings, roadmaps,
-          cleaned-up systems, reporting views, and implementation guidance.
+          The goal is not another deck. It is clearer ownership, less manual
+          reconciliation, more reliable reporting, and a practical path to scale.
         </p>
       </div>
     </div>
@@ -113,59 +128,84 @@ function ServicesVisual() {
 function Services() {
   const services = [
     {
-      title: "Visibility audits",
-      description:
-        "A focused review of workflows, tools, reports, data inputs, and the places where leaders or operators cannot see what is happening.",
+      title: "Operational Bottleneck Assessment",
+      issue:
+        "Execution is slowing down, but the root cause is buried across people, process, systems, and reporting.",
+      impact:
+        "Leaders keep treating symptoms: more meetings, more spreadsheets, more manual follow-up, and more tool cleanup.",
+      outcome:
+        "A prioritized bottleneck map showing what is breaking, why it matters, and what to resolve first.",
       icon: ClipboardCheck,
-      bullets: ["Workflow and tool review", "Reporting gap inventory", "Practical recommendations"],
     },
     {
-      title: "Systems & workflow blueprints",
-      description:
-        "A documented roadmap for how work should move, which tools should own which data, and what should be built first.",
-      icon: Workflow,
-      bullets: ["Current and future-state workflows", "Tool and field recommendations", "Implementation priorities"],
+      title: "ATS/VMS Process Mapping",
+      issue:
+        "Recruiters, admins, and account teams are reconciling statuses and ownership across ATS, VMS, CRM, and compliance workflows.",
+      impact:
+        "Delivery slows, admin duplication increases, and leadership cannot easily tell where starts, offers, or risks are stuck.",
+      outcome:
+        "A mapped operating flow with ownership, handoff rules, reconciliation points, and reporting requirements.",
+      icon: GitBranch,
     },
     {
-      title: "Dashboard & reporting buildouts",
-      description:
-        "Practical views for leadership, sales, operations, pipeline, account health, follow-up, and workflow tracking.",
+      title: "Executive Reporting Reliability Review",
+      issue:
+        "Reports exist, but leaders do not fully trust what they show or how the numbers were assembled.",
+      impact:
+        "Operational decisions depend on manual interpretation, side-channel updates, and conflicting spreadsheets.",
+      outcome:
+        "A cleaner reporting model defining source data, metric logic, ownership, cadence, and decision-ready views.",
       icon: BarChart3,
-      bullets: ["Dashboard design", "Reporting logic", "Leadership-ready operating views"],
     },
     {
-      title: "CRM / process cleanup sprints",
-      description:
-        "Cleanup work for object structure, stages, fields, activity tracking, process logic, and reporting consistency.",
+      title: "CRM & Workflow Cleanup Sprint",
+      issue:
+        "CRM stages, fields, activity tracking, and process rules no longer match how teams actually work.",
+      impact:
+        "Managers cannot reliably see who owns follow-up, stuck work, client health, or whether teams are executing consistently.",
+      outcome:
+        "Cleaner fields, stages, activity logic, ownership expectations, and reporting foundations.",
       icon: Settings2,
-      bullets: ["Field and stage cleanup", "Activity and handoff logic", "Cleaner reporting foundations"],
     },
     {
-      title: "SMB operations starter work",
-      description:
-        "A lightweight systems review and roadmap for small businesses that need clearer tools and processes without heavy implementation.",
+      title: "Growing Organization Systems Starter",
+      issue:
+        "A founder-led or owner-led team has grown into multiple tools, managers, and manual coordination paths.",
+      impact:
+        "Work depends on memory, spreadsheets, and individual follow-up instead of a scalable operating structure.",
+      outcome:
+        "A practical operating model for ownership, systems, metrics, and the first implementation priorities.",
       icon: FileText,
-      bullets: ["System-of-record review", "Simple metrics plan", "Automation fit assessment"],
+    },
+    {
+      title: "Leadership Reporting Architecture",
+      issue:
+        "Leadership needs a small set of reliable operating views, but the underlying system logic is fragmented.",
+      impact:
+        "Teams spend too much time producing reports and not enough time acting on what the reports reveal.",
+      outcome:
+        "A reporting architecture that connects metric definitions, workflow stages, ownership, and executive cadence.",
+      icon: Workflow,
     },
   ];
 
   return (
-    <section id="services" className="border-t border-slate-200 bg-stone-50 py-24 md:py-32">
+    <section id="deliverables" className="border-t border-slate-200 bg-stone-50 py-24 md:py-32">
       <div className="mx-auto w-[min(1100px,92%)]">
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <MotionReveal>
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">
-              Services
+              Deliverables
             </p>
 
             <h2 className="text-4xl font-semibold tracking-normal text-slate-950 sm:text-5xl lg:text-6xl">
-              Tangible consulting work for messy operational systems
+              Diagnostic deliverables that move from bottleneck to operating structure
             </h2>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-              Engagements are scoped around concrete outputs: what is broken,
-              what should change, what to build, and how to make the system easier
-              to operate.
+              Each engagement starts by clarifying the operational issue, the
+              business consequence, and the practical resolution required to make
+              execution more accountable.
             </p>
           </MotionReveal>
 

@@ -1,7 +1,7 @@
 # Visible Gap Consulting Website
 
-Conversion-focused website for Visible Gap, an operations visibility and systems
-consulting firm.
+Conversion-focused website for Visible Gap, an operational bottleneck assessment
+and systems execution partner.
 
 ## Tech Stack
 
