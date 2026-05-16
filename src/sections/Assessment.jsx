@@ -46,27 +46,27 @@ function Assessment() {
             </p>
 
             <h2 className="text-4xl font-semibold tracking-normal text-slate-950 sm:text-5xl lg:text-6xl">
-              Start by identifying the bottlenecks slowing execution, reporting, and scale
+              Take the assessment to identify bottlenecks slowing execution, reporting, and scale
             </h2>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-              The Operational Bottleneck Assessment is a diagnostic first step for
-              leaders who suspect the issue is bigger than one report, one tool, or
-              one process owner.
+              The interactive Operational Bottleneck Assessment gives leaders a
+              surface-level health grade across reporting reliability, ownership,
+              systems fragmentation, handoffs, and scaling readiness.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-4">
               <a
-                href="#contact"
+                href="/assessment"
                 className="rounded-full bg-slate-950 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-slate-800"
               >
-                Schedule an Operational Review
+                Take the Assessment
               </a>
               <a
                 href="#pricing"
                 className="rounded-full border border-slate-300 px-6 py-3.5 text-sm font-medium text-slate-900 transition hover:bg-stone-50"
               >
-                See Assessment Pricing
+                See Follow-Up Pricing
               </a>
             </div>
           </MotionReveal>
@@ -79,7 +79,7 @@ function Assessment() {
                     Bottleneck scorecard
                   </p>
                   <p className="mt-2 text-sm font-medium text-slate-950">
-                    Diagnostic categories reviewed during assessment
+                    Categories scored in the interactive assessment
                   </p>
                 </div>
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600 ring-1 ring-sky-100">
@@ -109,7 +109,7 @@ function Assessment() {
               </div>
 
               <div className="mt-5 flex items-center gap-2 text-sm font-medium text-sky-600">
-                <span>Built for executive decisions and implementation sequencing</span>
+                <span>Built to qualify fit and surface early operating risk</span>
                 <ArrowUpRight className="h-4 w-4" />
               </div>
             </div>

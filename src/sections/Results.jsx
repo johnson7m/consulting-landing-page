@@ -1,43 +1,5 @@
 import MotionReveal from "../components/MotionReveal";
-import {
-  BarChart3,
-  CircleCheckBig,
-  ClipboardCheck,
-  FileSpreadsheet,
-  GitBranch,
-  LayoutDashboard,
-  ScanSearch,
-  UsersRound,
-} from "lucide-react";
-
-function OutcomeCard({ icon, title, context, outcomes }) {
-  const OutcomeIcon = icon;
-
-  return (
-    <div className="h-full rounded-[24px] bg-white p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200">
-      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-sky-50 text-sky-600 ring-1 ring-sky-100">
-        <OutcomeIcon className="h-5 w-5" />
-      </div>
-
-      <h3 className="mt-6 text-xl font-semibold tracking-normal text-slate-950">
-        {title}
-      </h3>
-      <p className="mt-4 text-sm leading-7 text-slate-600">{context}</p>
-
-      <ul className="mt-6 space-y-4">
-        {outcomes.map((item) => (
-          <li
-            key={item}
-            className="flex gap-3 border-t border-slate-200 pt-4 text-sm leading-6 text-slate-700"
-          >
-            <CircleCheckBig className="mt-1 h-4 w-4 shrink-0 text-sky-600" />
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+import { ClipboardCheck, FileSpreadsheet, LayoutDashboard, UsersRound } from "lucide-react";
 
 function DashboardMock() {
   const rows = [
@@ -171,42 +133,6 @@ function Results() {
     },
   ];
 
-  const outcomes = [
-    {
-      title: "More reliable leadership reporting",
-      context:
-        "Operating views designed around the questions leaders actually need answered each week.",
-      outcomes: [
-        "Reduced dependence on manual spreadsheet rollups",
-        "More consistent account, pipeline, ownership, and stuck-work reporting",
-        "Stronger decision confidence around what needs attention",
-      ],
-      icon: BarChart3,
-    },
-    {
-      title: "Cleaner CRM and process accountability",
-      context:
-        "CRM and operating-system cleanup that makes stages, fields, activity, and ownership easier to manage.",
-      outcomes: [
-        "Cleaner stage and field logic",
-        "Better handoffs between sales, recruiting, service, and operations",
-        "More reliable accountability for follow-up and stuck work",
-      ],
-      icon: GitBranch,
-    },
-    {
-      title: "Reduced reconciliation effort",
-      context:
-        "Structured comparison and exception paths for teams managing data across multiple operational tools.",
-      outcomes: [
-        "Cleaner discrepancy review between systems",
-        "More usable source-of-truth conversations",
-        "Better operating rhythm for recurring data checks",
-      ],
-      icon: ScanSearch,
-    },
-  ];
-
   return (
     <section id="results" className="py-24 md:py-32">
       <div className="mx-auto w-[min(1100px,92%)]">
@@ -262,14 +188,6 @@ function Results() {
           {projectPatterns.map((pattern, index) => (
             <MotionReveal key={pattern.title} delay={index * 0.05}>
               <ProjectPatternCard {...pattern} />
-            </MotionReveal>
-          ))}
-        </div>
-
-        <div className="mt-16 grid gap-6 lg:grid-cols-3">
-          {outcomes.map((outcome, index) => (
-            <MotionReveal key={outcome.title} delay={index * 0.05}>
-              <OutcomeCard {...outcome} />
             </MotionReveal>
           ))}
         </div>

@@ -4,15 +4,18 @@ import MotionReveal from "./MotionReveal";
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const currentPath = window.location.pathname.replace(/\/$/, "") || "/";
+  const isHomePage = currentPath === "/";
+  const homeHref = (hash) => (isHomePage ? hash : `/${hash}`);
 
   const navItems = [
-    { label: "Problems", href: "#problems" },
-    { label: "Who We Help", href: "#who" },
-    { label: "Assessments", href: "#assessment" },
-    { label: "Deliverables", href: "#deliverables" },
-    { label: "Results", href: "#results" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "Contact", href: "#contact" },
+    { label: "Problems", href: homeHref("#problems") },
+    { label: "Who We Help", href: homeHref("#who") },
+    { label: "Assessment", href: "/assessment" },
+    { label: "Deliverables", href: homeHref("#deliverables") },
+    { label: "Results", href: homeHref("#results") },
+    { label: "Pricing", href: homeHref("#pricing") },
+    { label: "Contact", href: homeHref("#contact") },
   ];
 
   useEffect(() => {
@@ -32,7 +35,7 @@ function Navbar() {
     >
       <div className="mx-auto flex min-h-[78px] w-[min(1100px,92%)] items-center justify-between">
         <a
-          href="#top"
+          href={homeHref("#top")}
           aria-label="Visible Gap home"
           className="group inline-flex items-center gap-3 text-slate-950"
         >
@@ -66,10 +69,10 @@ function Navbar() {
           ))}
 
           <a
-            href="#contact"
+            href="/assessment"
             className="rounded-full bg-slate-950 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800"
           >
-            Identify Bottlenecks
+            Take Assessment
           </a>
         </nav>
 
@@ -106,11 +109,11 @@ function Navbar() {
               </a>
             ))}
             <a
-              href="#contact"
+              href="/assessment"
               onClick={() => setMenuOpen(false)}
               className="rounded-2xl bg-slate-950 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-800"
             >
-              Identify Bottlenecks
+              Take Assessment
             </a>
           </nav>
         </MotionReveal>

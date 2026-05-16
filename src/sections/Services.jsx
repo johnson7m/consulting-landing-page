@@ -2,13 +2,10 @@ import MotionReveal from "../components/MotionReveal";
 import {
   ArrowUpRight,
   BarChart3,
-  CircleCheckBig,
   ClipboardCheck,
   Database,
-  FileText,
   GitBranch,
   Settings2,
-  Workflow,
 } from "lucide-react";
 
 function ServiceCard({ icon, title, issue, impact, outcome }) {
@@ -167,26 +164,6 @@ function Services() {
         "Cleaner fields, stages, activity logic, ownership expectations, and reporting foundations.",
       icon: Settings2,
     },
-    {
-      title: "Growing Organization Systems Starter",
-      issue:
-        "A founder-led or owner-led team has grown into multiple tools, managers, and manual coordination paths.",
-      impact:
-        "Work depends on memory, spreadsheets, and individual follow-up instead of a scalable operating structure.",
-      outcome:
-        "A practical operating model for ownership, systems, metrics, and the first implementation priorities.",
-      icon: FileText,
-    },
-    {
-      title: "Leadership Reporting Architecture",
-      issue:
-        "Leadership needs a small set of reliable operating views, but the underlying system logic is fragmented.",
-      impact:
-        "Teams spend too much time producing reports and not enough time acting on what the reports reveal.",
-      outcome:
-        "A reporting architecture that connects metric definitions, workflow stages, ownership, and executive cadence.",
-      icon: Workflow,
-    },
   ];
 
   return (
@@ -214,13 +191,33 @@ function Services() {
           </MotionReveal>
         </div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-6 md:grid-cols-2">
           {services.map((service, index) => (
             <MotionReveal key={service.title} delay={index * 0.04}>
               <ServiceCard {...service} />
             </MotionReveal>
           ))}
         </div>
+
+        <MotionReveal delay={0.08} className="mt-12">
+          <div className="flex flex-col gap-4 border-t border-slate-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold text-slate-950">
+                Need the fastest read on fit?
+              </p>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                The interactive assessment is the lightest way to surface likely
+                constraints before scoping deeper work.
+              </p>
+            </div>
+            <a
+              href="/assessment"
+              className="inline-flex items-center justify-center rounded-full bg-slate-950 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-slate-800"
+            >
+              Take the Assessment
+            </a>
+          </div>
+        </MotionReveal>
       </div>
     </section>
   );
