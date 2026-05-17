@@ -14,7 +14,10 @@ function AssessmentThankYouPage() {
   return (
     <>
       <main>
-        <section className="min-h-[70vh] border-b border-slate-200 bg-stone-50 py-24 md:py-32">
+        <section
+          id="top"
+          className="min-h-[70vh] border-b border-slate-200 bg-stone-50 py-24 md:py-32"
+        >
           <div className="mx-auto grid w-[min(1100px,92%)] gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <MotionReveal>
               <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">

@@ -174,7 +174,7 @@ function calculateResults(answers) {
 
 function ScoreBand({ result }) {
   return (
-    <div className="rounded-[28px] bg-slate-950 p-6 text-white shadow-[0_20px_60px_rgba(15,23,42,0.12)]">
+    <div className="h-full rounded-[28px] bg-slate-950 p-6 text-white md:p-8">
       <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-sky-300">
         Operational Health Grade
       </p>
@@ -326,7 +326,7 @@ function AssessmentPage() {
   return (
     <>
       <main>
-        <section className="border-b border-slate-200 bg-stone-50 py-20 md:py-28">
+        <section id="top" className="border-b border-slate-200 bg-stone-50 py-20 md:py-28">
           <div className="mx-auto w-[min(1100px,92%)]">
             <MotionReveal className="max-w-4xl">
               <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">
@@ -528,45 +528,69 @@ function AssessmentPage() {
                 )}
 
                 {result && (
-                  <div className="space-y-8 pt-4">
-                    <ScoreBand result={result} />
+                  <div className="pt-4">
+                    <div className="overflow-hidden rounded-[32px] bg-white shadow-[0_22px_70px_rgba(15,23,42,0.07)] ring-1 ring-slate-200">
+                      <div className="grid gap-0 lg:grid-cols-[0.95fr_1.05fr]">
+                        <div className="p-4 md:p-6">
+                          <ScoreBand result={result} />
+                        </div>
 
-                    <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-                      <div className="rounded-[24px] bg-white p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-                          Dimension scores
-                        </p>
-                        <div className="mt-6 space-y-5">
+                        <div className="border-t border-slate-200 p-6 md:p-8 lg:border-l lg:border-t-0">
+                          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+                            Priority gap areas
+                          </p>
+                          <h2 className="mt-4 text-2xl font-semibold tracking-normal text-slate-950">
+                            Where operational drag is most likely showing up.
+                          </h2>
+                          <p className="mt-3 text-sm leading-7 text-slate-600">
+                            These are the two lowest-scoring dimensions from the
+                            assessment. They are not a final diagnosis, but they
+                            indicate where a deeper bottleneck review should start.
+                          </p>
+
+                          <div className="mt-7 divide-y divide-slate-200">
+                            {result.weakAreas.map((area) => (
+                              <div key={area.id} className="py-5 first:pt-0 last:pb-0">
+                                <div className="flex items-center gap-2 text-sky-600">
+                                  <CheckCircle2 className="h-4 w-4" />
+                                  <p className="text-sm font-semibold text-slate-950">
+                                    {area.label}
+                                  </p>
+                                </div>
+                                <p className="mt-3 text-sm leading-7 text-slate-600">
+                                  {area.recommendation}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="border-t border-slate-200 bg-stone-50/70 p-6 md:p-8">
+                        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                          <div>
+                            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+                              Dimension scores
+                            </p>
+                            <h2 className="mt-3 text-2xl font-semibold tracking-normal text-slate-950">
+                              Operating health by category
+                            </h2>
+                          </div>
+                          <p className="max-w-md text-sm leading-6 text-slate-600 md:text-right">
+                            Scores reflect how consistently each operating practice
+                            is currently supported by ownership, process, and tools.
+                          </p>
+                        </div>
+
+                        <div className="mt-6 grid gap-x-8 gap-y-5 md:grid-cols-2">
                           {result.dimensionScores.map((item) => (
                             <DimensionBar key={item.id} item={item} />
                           ))}
                         </div>
                       </div>
 
-                      <div className="rounded-[24px] bg-white p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-                          Priority gap areas
-                        </p>
-                        <div className="mt-6 space-y-5">
-                          {result.weakAreas.map((area) => (
-                            <div key={area.id} className="border-t border-slate-200 pt-4">
-                              <div className="flex items-center gap-2 text-sky-600">
-                                <CheckCircle2 className="h-4 w-4" />
-                                <p className="text-sm font-semibold text-slate-950">
-                                  {area.label}
-                                </p>
-                              </div>
-                              <p className="mt-3 text-sm leading-7 text-slate-600">
-                                {area.recommendation}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="rounded-[28px] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] ring-1 ring-slate-200 md:p-8">
-                      <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+                      <div className="border-t border-slate-200 p-6 md:p-8">
+                        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
                         <div>
                           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
                             Review this score
@@ -608,7 +632,7 @@ function AssessmentPage() {
                           />
 
                           <div className="grid gap-5 sm:grid-cols-2">
-                            <label>
+                            <label className="block">
                               <span className="mb-2 block text-sm font-medium text-slate-900">
                                 Full name
                               </span>
@@ -619,7 +643,7 @@ function AssessmentPage() {
                                 className="w-full rounded-2xl border border-slate-200 bg-stone-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-950 focus:outline-none"
                               />
                             </label>
-                            <label>
+                            <label className="block">
                               <span className="mb-2 block text-sm font-medium text-slate-900">
                                 Work email
                               </span>
@@ -633,7 +657,7 @@ function AssessmentPage() {
                             </label>
                           </div>
 
-                          <label>
+                          <label className="block">
                             <span className="mb-2 block text-sm font-medium text-slate-900">
                               Company
                             </span>
@@ -644,14 +668,18 @@ function AssessmentPage() {
                             />
                           </label>
 
-                          <button
-                            type="submit"
-                            disabled={isSubmitting}
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-500"
-                          >
-                            {isSubmitting ? "Submitting..." : "Send My Assessment for Review"}
-                            <Send className="h-4 w-4" />
-                          </button>
+                          <div className="pt-2">
+                            <button
+                              type="submit"
+                              disabled={isSubmitting}
+                              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-500"
+                            >
+                              {isSubmitting
+                                ? "Submitting..."
+                                : "Send My Assessment for Review"}
+                              <Send className="h-4 w-4" />
+                            </button>
+                          </div>
 
                           {submissionError && (
                             <p className="text-sm leading-6 text-red-700">
@@ -659,6 +687,7 @@ function AssessmentPage() {
                             </p>
                           )}
                         </form>
+                        </div>
                       </div>
                     </div>
                   </div>

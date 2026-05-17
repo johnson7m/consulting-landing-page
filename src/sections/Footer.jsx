@@ -1,6 +1,19 @@
 import MotionReveal from "../components/MotionReveal";
 
 function Footer() {
+  const currentPath = window.location.pathname.replace(/\/$/, "") || "/";
+  const isHomePage = currentPath === "/";
+  const homeHref = (hash) => (isHomePage ? hash : `/${hash}`);
+
+  const footerLinks = [
+    { label: "Problems", href: homeHref("#problems") },
+    { label: "Who", href: homeHref("#who") },
+    { label: "Assessment", href: "/assessment" },
+    { label: "Deliverables", href: homeHref("#deliverables") },
+    { label: "Pricing", href: homeHref("#pricing") },
+    { label: "Contact", href: homeHref("#contact") },
+  ];
+
   return (
     <footer className="border-t border-slate-200 bg-stone-50 py-12">
       <div className="mx-auto w-[min(1100px,92%)]">
@@ -18,24 +31,15 @@ function Footer() {
 
           <div className="flex flex-col gap-3 text-sm text-slate-500 md:items-end">
             <div className="flex flex-wrap gap-x-5 gap-y-2 md:justify-end">
-              <a href="#problems" className="font-medium text-slate-700 transition hover:text-slate-950">
-                Problems
-              </a>
-              <a href="#who" className="font-medium text-slate-700 transition hover:text-slate-950">
-                Who
-              </a>
-              <a href="#assessment" className="font-medium text-slate-700 transition hover:text-slate-950">
-                Assessments
-              </a>
-              <a href="#deliverables" className="font-medium text-slate-700 transition hover:text-slate-950">
-                Deliverables
-              </a>
-              <a href="#pricing" className="font-medium text-slate-700 transition hover:text-slate-950">
-                Pricing
-              </a>
-              <a href="#contact" className="font-medium text-slate-700 transition hover:text-slate-950">
-                Contact
-              </a>
+              {footerLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="font-medium text-slate-700 transition hover:text-slate-950"
+                >
+                  {link.label}
+                </a>
+              ))}
             </div>
             <p>© 2026 Visible Gap. All rights reserved.</p>
             <a
