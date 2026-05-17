@@ -11,6 +11,99 @@ body {
   color: #0f172a;
 }
 
+.site-gradient-shell {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.76) 32%, rgba(239, 246, 255, 0.72) 64%, rgba(250, 250, 249, 0.96) 100%),
+    linear-gradient(180deg, #fafaf9 0%, #f8fafc 38%, #f0f9ff 72%, #fafaf9 100%);
+}
+
+.site-gradient-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(180deg, transparent 0%, black 12%, black 82%, transparent 100%);
+}
+
+.site-gradient-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 0%, rgba(14, 165, 233, 0.09) 34%, transparent 58%),
+    linear-gradient(260deg, transparent 10%, rgba(226, 232, 240, 0.28) 46%, transparent 76%);
+}
+
+.site-gradient-shell > section {
+  position: relative;
+  z-index: 1;
+}
+
+.site-gradient-shell > section.bg-white,
+.site-gradient-shell > section.bg-stone-50 {
+  background-color: transparent;
+}
+
+.site-gradient-shell .bg-white:not(section),
+.site-gradient-shell .bg-white\/90,
+.site-gradient-shell .bg-stone-50:not(section),
+.site-gradient-shell .bg-stone-50\/70 {
+  background-color: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(18px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+}
+
+.site-gradient-shell .bg-white:not(section),
+.site-gradient-shell .bg-stone-50:not(section),
+.site-gradient-shell .pricing-shine-card,
+.site-gradient-shell .assessment-scorecard-panel {
+  box-shadow:
+    0 22px 70px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.74);
+}
+
+.site-gradient-shell .pricing-shine-card {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.46) 48%, rgba(240, 249, 255, 0.62) 100%);
+  backdrop-filter: blur(20px) saturate(1.14);
+  -webkit-backdrop-filter: blur(20px) saturate(1.14);
+}
+
+.site-gradient-shell .assessment-scorecard-panel {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.62) 0%, rgba(250, 250, 249, 0.46) 48%, rgba(240, 249, 255, 0.6) 100%);
+  backdrop-filter: blur(22px) saturate(1.14);
+  -webkit-backdrop-filter: blur(22px) saturate(1.14);
+}
+
+.site-gradient-shell .ring-slate-200 {
+  --tw-ring-color: rgba(255, 255, 255, 0.58);
+}
+
+.site-gradient-shell .border-slate-200,
+.site-gradient-shell .border-slate-200\/80 {
+  border-color: rgba(203, 213, 225, 0.62);
+}
+
+.site-gradient-shell .divide-slate-200 > :not(:last-child) {
+  border-color: rgba(203, 213, 225, 0.62);
+}
+
+.site-gradient-shell input.bg-stone-50,
+.site-gradient-shell select.bg-stone-50,
+.site-gradient-shell textarea.bg-stone-50 {
+  background-color: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
 html.dark {
   color-scheme: dark;
 }

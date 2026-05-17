@@ -15,7 +15,7 @@ import AssessmentThankYouPage from "./pages/AssessmentThankYouPage";
 function HomePage() {
   return (
     <>
-      <main>
+      <main className="site-gradient-shell">
         <Hero />
         <ProofStrip />
         <Problems />
