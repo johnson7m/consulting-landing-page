@@ -15,7 +15,7 @@ import AssessmentThankYouPage from "./pages/AssessmentThankYouPage";
 function HomePage() {
   return (
     <>
-      <main className="site-gradient-shell">
+      <main>
         <Hero />
         <ProofStrip />
         <Problems />
@@ -35,9 +35,14 @@ function App() {
   const path = window.location.pathname.replace(/\/$/, "") || "/";
   const isAssessmentPage = path === "/assessment";
   const isAssessmentThankYouPage = path === "/assessment-thank-you";
+  const isLandingPage = !isAssessmentPage && !isAssessmentThankYouPage;
 
   return (
-    <div className="min-h-screen bg-stone-50 text-slate-950 antialiased">
+    <div
+      className={`min-h-screen text-slate-950 antialiased ${
+        isLandingPage ? "site-gradient-shell" : "bg-stone-50"
+      }`}
+    >
       <Navbar />
       {isAssessmentPage && <AssessmentPage />}
       {isAssessmentThankYouPage && <AssessmentThankYouPage />}

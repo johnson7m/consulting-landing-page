@@ -13,7 +13,7 @@ body {
 
 .site-gradient-shell {
   position: relative;
-  overflow: hidden;
+  isolation: isolate;
   background:
     linear-gradient(120deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.76) 32%, rgba(239, 246, 255, 0.72) 64%, rgba(250, 250, 249, 0.96) 100%),
     linear-gradient(180deg, #fafaf9 0%, #f8fafc 38%, #f0f9ff 72%, #fafaf9 100%);
@@ -23,6 +23,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
   background:
     linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
@@ -35,20 +36,33 @@ body {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
   background:
     linear-gradient(115deg, transparent 0%, rgba(14, 165, 233, 0.09) 34%, transparent 58%),
     linear-gradient(260deg, transparent 10%, rgba(226, 232, 240, 0.28) 46%, transparent 76%);
 }
 
-.site-gradient-shell > section {
+.site-gradient-shell > main,
+.site-gradient-shell > footer {
   position: relative;
   z-index: 1;
 }
 
-.site-gradient-shell > section.bg-white,
-.site-gradient-shell > section.bg-stone-50 {
+.site-gradient-shell > header {
+  z-index: 50;
+}
+
+.site-gradient-shell > main > section.bg-white,
+.site-gradient-shell > main > section.bg-stone-50,
+.site-gradient-shell > footer.bg-stone-50 {
   background-color: transparent;
+}
+
+.site-gradient-shell > header.bg-stone-50\/80 {
+  background-color: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(18px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
 }
 
 .site-gradient-shell .bg-white:not(section),
