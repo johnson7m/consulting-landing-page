@@ -375,16 +375,25 @@ function AssessmentPage() {
           </div>
         </section>
 
-        <section className="py-20 md:py-28">
-          <div className="mx-auto grid w-[min(1100px,92%)] gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
+        <section className="py-16 md:py-24">
+          <div className="mx-auto w-[min(900px,92%)] space-y-8">
             <MotionReveal>
-              <div className="sticky top-28 rounded-[24px] bg-white p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-                  Progress
-                </p>
-                <p className="mt-4 text-3xl font-semibold text-slate-950">
-                  {answeredCount}/{questions.length}
-                </p>
+              <div className="rounded-[28px] bg-white p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 md:p-8">
+                <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+                      Assessment Progress
+                    </p>
+                    <p className="mt-4 text-3xl font-semibold text-slate-950">
+                      {answeredCount}/{questions.length}
+                    </p>
+                  </div>
+                  <p className="max-w-md text-sm leading-6 text-slate-600 md:text-right">
+                    Add a little context, then answer each operating question to
+                    generate a surface-level operational health grade.
+                  </p>
+                </div>
+
                 <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-200">
                   <div
                     className="h-full rounded-full bg-sky-500"
@@ -392,7 +401,7 @@ function AssessmentPage() {
                   />
                 </div>
 
-                <div className="mt-8 space-y-5">
+                <div className="mt-8 grid gap-5 md:grid-cols-3">
                   <label className="block">
                     <span className="mb-2 block text-sm font-medium text-slate-900">
                       Organization type
@@ -481,14 +490,24 @@ function AssessmentPage() {
                             key={option.value}
                             type="button"
                             onClick={() => setAnswer(question.id, option.value)}
-                            className={`rounded-2xl border px-4 py-3 text-left text-sm leading-5 transition ${
+                            className={`flex min-h-14 items-center gap-3 rounded-2xl border px-4 py-3 text-left text-sm leading-5 transition md:min-h-[112px] md:flex-col md:items-center md:justify-center md:px-3 md:py-5 md:text-center ${
                               selected
                                 ? "border-sky-500 bg-sky-50 text-slate-950 ring-1 ring-sky-100"
                                 : "border-slate-200 bg-stone-50 text-slate-600 hover:border-slate-300 hover:bg-white"
                             }`}
                           >
-                            <span className="block font-semibold">{option.value}</span>
-                            <span className="mt-1 block">{option.label}</span>
+                            <span
+                              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold transition md:h-10 md:w-10 md:text-base ${
+                                selected
+                                  ? "bg-sky-500 text-white shadow-sm"
+                                  : "bg-white text-slate-700 ring-1 ring-slate-200"
+                              }`}
+                            >
+                              {option.value}
+                            </span>
+                            <span className="block md:max-w-[8ch] md:text-[13px] md:font-medium md:leading-5">
+                              {option.label}
+                            </span>
                           </button>
                         );
                       })}
