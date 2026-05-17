@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 html {
   scroll-behavior: smooth;
 }
@@ -7,4 +9,261 @@ html {
 body {
   background: #fafaf9;
   color: #0f172a;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background: #020617;
+  color: #e2e8f0;
+}
+
+.dark .bg-stone-50 {
+  background-color: #020617;
+}
+
+.dark .bg-stone-50\/70 {
+  background-color: rgba(15, 23, 42, 0.72);
+}
+
+.dark .bg-stone-50\/80 {
+  background-color: rgba(15, 23, 42, 0.84);
+}
+
+.dark .bg-stone-50\/90 {
+  background-color: rgba(2, 6, 23, 0.92);
+}
+
+.dark .bg-white {
+  background-color: #0f172a;
+}
+
+.dark .bg-white\/80 {
+  background-color: rgba(15, 23, 42, 0.82);
+}
+
+.dark .bg-white\/90 {
+  background-color: rgba(15, 23, 42, 0.92);
+}
+
+.dark .bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.12);
+}
+
+.dark .bg-slate-200 {
+  background-color: #334155;
+}
+
+.dark .bg-slate-500 {
+  background-color: #475569;
+}
+
+.dark div.bg-slate-950 {
+  background: linear-gradient(135deg, #020617 0%, #0f172a 58%, #082f49 100%);
+}
+
+.dark a.bg-slate-950,
+.dark button.bg-slate-950 {
+  background-color: #f8fafc;
+  color: #020617;
+}
+
+.dark a.bg-slate-950:hover,
+.dark button.bg-slate-950:hover {
+  background-color: #e2e8f0;
+}
+
+.dark span.bg-slate-950 {
+  background-color: #f8fafc;
+}
+
+.dark .text-slate-950,
+.dark .text-slate-900 {
+  color: #f8fafc;
+}
+
+.dark .text-slate-800,
+.dark .text-slate-700 {
+  color: #cbd5e1;
+}
+
+.dark .text-slate-600,
+.dark .text-slate-500,
+.dark .text-slate-400 {
+  color: #94a3b8;
+}
+
+.dark .text-slate-300 {
+  color: #cbd5e1;
+}
+
+.dark .text-slate-200 {
+  color: #e2e8f0;
+}
+
+.dark .text-sky-600 {
+  color: #38bdf8;
+}
+
+.dark .text-sky-300 {
+  color: #7dd3fc;
+}
+
+.dark .text-red-700 {
+  color: #fca5a5;
+}
+
+.dark .border-slate-200,
+.dark .border-slate-200\/80 {
+  border-color: rgba(51, 65, 85, 0.9);
+}
+
+.dark .border-slate-300 {
+  border-color: #475569;
+}
+
+.dark .border-sky-500 {
+  border-color: #38bdf8;
+}
+
+.dark .divide-slate-200 > :not(:last-child) {
+  border-color: rgba(51, 65, 85, 0.9);
+}
+
+.dark .ring-slate-200 {
+  --tw-ring-color: rgba(51, 65, 85, 0.9);
+}
+
+.dark .ring-sky-100 {
+  --tw-ring-color: rgba(56, 189, 248, 0.24);
+}
+
+.dark .ring-sky-500 {
+  --tw-ring-color: rgba(14, 165, 233, 0.45);
+}
+
+.dark .hover\:bg-white:hover,
+.dark .hover\:bg-white\/80:hover,
+.dark .hover\:bg-stone-50:hover {
+  background-color: #1e293b;
+}
+
+.dark .hover\:border-slate-300:hover {
+  border-color: #64748b;
+}
+
+.dark .hover\:text-slate-950:hover {
+  color: #ffffff;
+}
+
+.dark .focus\:border-slate-950:focus {
+  border-color: #38bdf8;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #020617;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b;
+}
+
+.dark select option {
+  background-color: #020617;
+  color: #f8fafc;
+}
+
+.pricing-shine-card {
+  box-shadow:
+    0 22px 58px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.pricing-shine-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, transparent 42%),
+    radial-gradient(circle at 88% 0%, rgba(14, 165, 233, 0.11), transparent 34%);
+}
+
+.pricing-shine-card::after {
+  content: "";
+  position: absolute;
+  right: 1.25rem;
+  top: 0;
+  height: 1px;
+  width: 42%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.38), transparent);
+}
+
+.dark .pricing-shine-card {
+  background:
+    linear-gradient(145deg, rgba(30, 41, 59, 0.96) 0%, rgba(15, 23, 42, 0.98) 56%, rgba(8, 47, 73, 0.72) 100%);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.dark .pricing-shine-card::before {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 38%),
+    radial-gradient(circle at 88% 0%, rgba(56, 189, 248, 0.18), transparent 34%);
+}
+
+.dark .pricing-shine-card::after {
+  background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.52), transparent);
+}
+
+.assessment-glaze-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(14, 165, 233, 0.11), transparent 28%),
+    radial-gradient(circle at 86% 34%, rgba(125, 211, 252, 0.15), transparent 26%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.74) 48%, rgba(250, 250, 249, 0.98) 100%);
+}
+
+.assessment-glaze-section::after {
+  content: "";
+  position: absolute;
+  inset: 1.5rem;
+  pointer-events: none;
+  border-radius: 2rem;
+  border: 1px solid rgba(226, 232, 240, 0.7);
+  mask-image: linear-gradient(90deg, transparent, black 22%, black 78%, transparent);
+}
+
+.assessment-scorecard-panel {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(250, 250, 249, 0.96) 48%, rgba(240, 249, 255, 0.72) 100%);
+}
+
+.assessment-scorecard-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, transparent 42%),
+    radial-gradient(circle at 90% 0%, rgba(14, 165, 233, 0.13), transparent 34%);
+}
+
+.assessment-scorecard-panel > * {
+  position: relative;
+  z-index: 1;
 }

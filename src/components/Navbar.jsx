@@ -25,6 +25,17 @@ function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    document.documentElement.classList.remove("dark");
+    document.documentElement.style.colorScheme = "light";
+
+    try {
+      window.localStorage.removeItem("visible-gap-theme");
+    } catch {
+      // Storage can be unavailable in private or restricted browser contexts.
+    }
+  }, []);
+
   return (
     <header
       className={`sticky top-0 z-50 transition-all ${
@@ -111,7 +122,7 @@ function Navbar() {
             <a
               href="/assessment"
               onClick={() => setMenuOpen(false)}
-              className="rounded-2xl bg-slate-950 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-800"
+              className="inline-flex self-start rounded-2xl bg-slate-950 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-800"
             >
               Take Assessment
             </a>

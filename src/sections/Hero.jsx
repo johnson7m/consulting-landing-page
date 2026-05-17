@@ -12,18 +12,15 @@ import {
 
 function HeroMetric({ label, value, icon, tone = "neutral" }) {
   const MetricIcon = icon;
-  const toneClasses =
-    tone === "sky"
-      ? "bg-sky-50 ring-sky-100"
-      : "bg-white ring-slate-200";
+  const toneClasses = tone === "sky" ? "text-sky-600" : "text-slate-700";
 
   return (
-    <div className={`rounded-2xl p-4 ring-1 ${toneClasses}`}>
+    <div className="p-4 sm:p-5">
       <div className="flex items-center justify-between gap-3">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
           {label}
         </p>
-        <MetricIcon className="h-4 w-4 shrink-0 text-sky-600" />
+        <MetricIcon className={`h-4 w-4 shrink-0 ${toneClasses}`} />
       </div>
 
       <p className="mt-3 text-2xl font-semibold text-slate-950">{value}</p>
@@ -49,8 +46,8 @@ function WorkflowStep({ icon, title, text }) {
   const StepIcon = icon;
 
   return (
-    <div className="flex gap-3 border-t border-slate-200 pt-4">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600 ring-1 ring-sky-100">
+    <div className="flex gap-3 py-4">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-50 text-sky-600 ring-1 ring-sky-100">
         <StepIcon className="h-4 w-4" />
       </div>
       <div>
@@ -135,9 +132,18 @@ function Hero() {
           </MotionReveal>
 
           <MotionReveal delay={0.12}>
-            <div className="relative rounded-[28px] border border-slate-200 bg-white p-5 shadow-[0_20px_60px_rgba(15,23,42,0.06)] md:p-6">
-              <div className="rounded-[22px] bg-stone-50 p-4 ring-1 ring-slate-200">
-                <div className="mb-5 flex items-start justify-between gap-4">
+            <div className="relative overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-[0_28px_80px_rgba(15,23,42,0.08)]">
+              <div
+                aria-hidden="true"
+                className="absolute -right-20 -top-24 h-56 w-56 rounded-full bg-sky-500/10 blur-3xl"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-500/40 to-transparent"
+              />
+
+              <div className="relative p-6 md:p-7">
+                <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
                       Bottleneck Map
@@ -146,32 +152,39 @@ function Hero() {
                       Where execution breaks before leaders see it
                     </p>
                   </div>
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sky-600 ring-1 ring-sky-100">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-50 text-sky-600 ring-1 ring-sky-100">
                     <BarChart3 className="h-4 w-4" />
                   </div>
                 </div>
+              </div>
 
-                <div className="grid gap-3 sm:grid-cols-3">
-                  <HeroMetric label="Manual" value="Handoffs" icon={TriangleAlert} />
-                  <HeroMetric label="Unclear" value="Owners" icon={ListChecks} />
-                  <HeroMetric label="Reliable" value="Cadence" icon={CircleCheckBig} tone="sky" />
-                </div>
+              <div className="relative grid divide-y divide-slate-200 border-y border-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                <HeroMetric label="Manual" value="Handoffs" icon={TriangleAlert} />
+                <HeroMetric label="Unclear" value="Owners" icon={ListChecks} />
+                <HeroMetric label="Reliable" value="Cadence" icon={CircleCheckBig} tone="sky" />
+              </div>
 
-                <div className="mt-4 rounded-2xl bg-white p-4 ring-1 ring-slate-200">
-                  <div className="mb-5 flex items-center gap-2 text-slate-700">
+              <div className="relative grid gap-0 lg:grid-cols-[0.95fr_1.05fr]">
+                <div className="p-6 md:p-7">
+                  <div className="mb-6 flex items-center gap-2 text-slate-700">
                     <GitBranch className="h-4 w-4 text-sky-600" />
                     <span className="text-sm font-medium">Operational risk areas</span>
                   </div>
 
-                  <div className="space-y-5">
+                  <div className="space-y-6">
                     <FocusRow label="ATS/VMS reconciliation effort" value="High" width="88%" />
                     <FocusRow label="Onboarding ownership clarity" value="Mixed" width="68%" />
                     <FocusRow label="Executive reporting reliability" value="Needs structure" width="76%" />
                   </div>
                 </div>
 
-                <div className="mt-4 rounded-2xl bg-white p-4 ring-1 ring-slate-200">
-                  <div className="grid gap-4">
+                <div className="border-t border-slate-200 p-6 md:p-7 lg:border-l lg:border-t-0">
+                  <div className="mb-2 flex items-center gap-2 text-slate-700">
+                    <ListChecks className="h-4 w-4 text-sky-600" />
+                    <span className="text-sm font-medium">Resolution sequence</span>
+                  </div>
+
+                  <div className="divide-y divide-slate-200">
                     <WorkflowStep
                       icon={TriangleAlert}
                       title="Diagnose bottlenecks"
@@ -191,7 +204,7 @@ function Hero() {
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center gap-2 text-sm font-medium text-sky-600">
+              <div className="relative flex items-center gap-2 border-t border-slate-200 px-6 py-4 text-sm font-medium text-sky-600 md:px-7">
                 <span>Operational leverage before more headcount or tools</span>
                 <ArrowUpRight className="h-4 w-4" />
               </div>

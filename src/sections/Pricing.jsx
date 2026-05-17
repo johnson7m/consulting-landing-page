@@ -23,48 +23,50 @@ function PriceCard({
   const PriceIcon = icon;
 
   return (
-    <div className="flex h-full flex-col rounded-[24px] bg-white p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200">
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600 ring-1 ring-sky-100">
-          <PriceIcon className="h-5 w-5" />
+    <div className="pricing-shine-card relative flex h-full flex-col overflow-hidden rounded-[28px] bg-white p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200">
+      <div className="relative z-10">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600 ring-1 ring-sky-100">
+            <PriceIcon className="h-5 w-5" />
+          </div>
+          <span className="rounded-full bg-stone-50/70 px-3 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">
+            {label}
+          </span>
         </div>
-        <span className="rounded-full bg-stone-50 px-3 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200">
-          {label}
-        </span>
-      </div>
 
-      <h3 className="mt-6 text-xl font-semibold tracking-normal text-slate-950">
-        {title}
-      </h3>
-      <p className="mt-3 text-2xl font-semibold text-slate-950">{price}</p>
-      <p className="mt-4 text-sm leading-7 text-slate-600">{description}</p>
+        <h3 className="mt-6 text-xl font-semibold tracking-normal text-slate-950">
+          {title}
+        </h3>
+        <p className="mt-3 text-2xl font-semibold text-slate-950">{price}</p>
+        <p className="mt-4 text-sm leading-7 text-slate-600">{description}</p>
 
-      <div className="mt-6 border-t border-slate-200 pt-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-          You receive
-        </p>
-        <ul className="mt-3 space-y-2">
-          {receives.map((item) => (
-            <li key={item} className="flex gap-3 text-sm leading-6 text-slate-700">
-              <CircleCheckBig className="mt-1 h-4 w-4 shrink-0 text-sky-600" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+        <div className="mt-6 border-t border-slate-200 pt-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+            You receive
+          </p>
+          <ul className="mt-3 space-y-2">
+            {receives.map((item) => (
+              <li key={item} className="flex gap-3 text-sm leading-6 text-slate-700">
+                <CircleCheckBig className="mt-1 h-4 w-4 shrink-0 text-sky-600" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      <div className="mt-6 border-t border-slate-200 pt-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-          Typical timeline
-        </p>
-        <p className="mt-3 text-sm leading-6 text-slate-700">{timeline}</p>
-      </div>
+        <div className="mt-6 border-t border-slate-200 pt-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+            Typical timeline
+          </p>
+          <p className="mt-3 text-sm leading-6 text-slate-700">{timeline}</p>
+        </div>
 
-      <div className="mt-6 border-t border-slate-200 pt-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-          Best for
-        </p>
-        <p className="mt-3 text-sm leading-6 text-slate-700">{bestFor}</p>
+        <div className="mt-6 border-t border-slate-200 pt-5">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+            Best for
+          </p>
+          <p className="mt-3 text-sm leading-6 text-slate-700">{bestFor}</p>
+        </div>
       </div>
     </div>
   );
