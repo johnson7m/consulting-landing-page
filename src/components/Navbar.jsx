@@ -39,13 +39,15 @@ function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all ${
-        scrolled
-          ? "border-b border-slate-200/80 bg-stone-50/80 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
-      }`}
+      className="sticky top-0 z-50 px-3 py-3 transition-all"
     >
-      <div className="mx-auto flex min-h-[78px] w-[min(1100px,92%)] items-center justify-between">
+      <div
+        className={`mx-auto flex min-h-[62px] w-[min(1040px,94%)] items-center justify-between rounded-full px-4 transition-all duration-300 md:px-5 ${
+          scrolled || menuOpen
+            ? "border border-slate-200/80 bg-stone-50/78 shadow-[0_18px_55px_rgba(15,23,42,0.08)] backdrop-blur-xl"
+            : "border border-transparent bg-white/28 backdrop-blur-[2px]"
+        }`}
+      >
         <a
           href={homeHref("#top")}
           aria-label="Visible Gap home"
@@ -102,9 +104,9 @@ function Navbar() {
         <MotionReveal
           y={12}
           duration={0.35}
-          className="border-t border-slate-200 bg-stone-50 lg:hidden"
+          className="mx-auto mt-3 w-[min(520px,94%)] rounded-[28px] border border-slate-200 bg-stone-50/90 shadow-[0_18px_55px_rgba(15,23,42,0.08)] backdrop-blur-xl lg:hidden"
         >
-          <nav className="mx-auto flex w-[min(1100px,92%)] flex-col gap-2 py-4">
+          <nav className="flex flex-col gap-2 p-3">
             {navItems.map((item) => (
               <a
                 key={item.label}
