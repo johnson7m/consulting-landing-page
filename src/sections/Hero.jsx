@@ -64,8 +64,6 @@ function Hero() {
       id="top"
       className="relative overflow-hidden border-b border-slate-200 bg-stone-50 pt-20 md:pt-24 lg:pt-28"
     >
-      <div className="absolute inset-x-0 top-0 h-px bg-slate-200" />
-
       <div className="relative mx-auto w-[min(1100px,92%)] pb-24 md:pb-28 lg:pb-32">
         <div className="grid gap-16 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
           <MotionReveal>

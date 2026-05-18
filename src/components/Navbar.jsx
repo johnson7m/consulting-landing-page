@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import MotionReveal from "./MotionReveal";
+import logoMark from "../assets/no-backgroudn-logo.png";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -50,16 +51,11 @@ function Navbar() {
           aria-label="Visible Gap home"
           className="group inline-flex items-center gap-3 text-slate-950"
         >
-          <span className="relative flex h-6 w-5 items-center justify-center">
+          <span className="flex h-8 w-8 items-center justify-center">
             <img
-              src="/logo.svg"
+              src={logoMark}
               alt=""
-              className="h-6 w-auto transition-transform duration-300 ease-out group-hover:-translate-y-[1px]"
-            />
-
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 h-[3px] w-[7px] -translate-x-1/2 -translate-y-1/2 bg-stone-50/90 transition-all duration-300 ease-out group-hover:w-[9px]"
+              className="h-8 w-8 object-contain transition-transform duration-300 ease-out group-hover:-translate-y-[1px]"
             />
           </span>
 
