@@ -19,8 +19,8 @@ function Footer() {
       <div className="mx-auto w-[min(1100px,92%)]">
         <MotionReveal className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-[13px] font-semibold tracking-[0.18em] text-slate-950">
-              Visible Gap
+            <p className="brand-wordmark text-[13px] font-semibold tracking-[0.18em] text-slate-950">
+              Visible Gap LLC
             </p>
             <p className="mt-3 max-w-md text-sm leading-7 text-slate-600">
               Operational bottleneck assessment and systems execution for staffing,
@@ -41,7 +41,7 @@ function Footer() {
                 </a>
               ))}
             </div>
-            <p>© 2026 Visible Gap. All rights reserved.</p>
+            <p>© 2026 Visible Gap LLC. All rights reserved.</p>
             <a
               href="#top"
               className="font-medium text-slate-700 transition hover:text-slate-950"

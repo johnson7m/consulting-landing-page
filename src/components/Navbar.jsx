@@ -59,7 +59,7 @@ function Navbar() {
             />
           </span>
 
-          <span className="text-[13px] font-semibold tracking-[0.14em] transition-transform duration-300 ease-out group-hover:translate-x-[1px]">
+          <span className="brand-wordmark text-[15px] font-semibold tracking-[0.08em] transition-transform duration-300 ease-out group-hover:translate-x-[1px]">
             Visible Gap
           </span>
         </a>
