@@ -1,4 +1,5 @@
 import MotionReveal from "../components/MotionReveal";
+import logoMark from "../assets/no-backgroudn-logo.png";
 
 function Footer() {
   const currentPath = window.location.pathname.replace(/\/$/, "") || "/";
@@ -19,7 +20,7 @@ function Footer() {
       <div className="mx-auto w-[min(1100px,92%)]">
         <MotionReveal className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="brand-wordmark text-[13px] font-semibold tracking-[0.18em] text-slate-950">
+            <p className="brand-wordmark text-[15px] font-semibold tracking-[0.08em] text-slate-950">
               Visible Gap LLC
             </p>
             <p className="mt-3 max-w-md text-sm leading-7 text-slate-600">
@@ -49,6 +50,14 @@ function Footer() {
               Back to top
             </a>
           </div>
+        </MotionReveal>
+
+        <MotionReveal delay={0.08} className="mt-10 flex justify-center border-t border-slate-200 pt-8">
+          <img
+            src={logoMark}
+            alt=""
+            className="h-10 w-10 object-contain"
+          />
         </MotionReveal>
       </div>
     </footer>
