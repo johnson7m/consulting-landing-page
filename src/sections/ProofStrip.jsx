@@ -51,12 +51,12 @@ function ProofStrip() {
           <div className="relative min-w-0 overflow-hidden">
             {canScrollLeft && (
               <>
-                <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-14 bg-gradient-to-r from-stone-50 to-transparent" />
+                <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-slate-200/45 via-slate-100/22 to-transparent" />
                 <button
                   type="button"
                   aria-label="Scroll left"
                   onClick={() => scrollByAmount(-220)}
-                  className="absolute left-1 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/90 px-2 py-1 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:text-slate-950"
+                  className="absolute left-1 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/55 px-2 py-1 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-white/70 backdrop-blur-md transition hover:bg-white/75 hover:text-slate-950"
                 >
                   ←
                 </button>
@@ -65,12 +65,12 @@ function ProofStrip() {
 
             {canScrollRight && (
               <>
-                <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-14 bg-gradient-to-l from-stone-50 to-transparent" />
+                <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-slate-200/45 via-slate-100/22 to-transparent" />
                 <button
                   type="button"
                   aria-label="Scroll right"
                   onClick={() => scrollByAmount(220)}
-                  className="absolute right-1 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/90 px-2 py-1 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:text-slate-950"
+                  className="absolute right-1 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white/55 px-2 py-1 text-xs font-medium text-slate-600 shadow-sm ring-1 ring-white/70 backdrop-blur-md transition hover:bg-white/75 hover:text-slate-950"
                 >
                   →
                 </button>
