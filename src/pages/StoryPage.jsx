@@ -2,9 +2,9 @@ import { useRef, useState } from "react";
 import MotionReveal from "../components/MotionReveal";
 import Footer from "../sections/Footer";
 import { ArrowRight } from "lucide-react";
-import braysonHeadshot from "../assets/BraysonHeadshot.jpeg";
-import chandlerHeadshot from "../assets/ChandlerHeadshot.jpeg";
-import darreanHeadshot from "../assets/DarreanHeadshot.jpg";
+import braysonHeadshot from "../assets/BraysonHeadshot.png";
+import chandlerHeadshot from "../assets/ChandlerHeadshot.png";
+import darreanHeadshot from "../assets/DarreanHeadshot.png";
 
 function TimelineItem({ year, title, text }) {
   return (
@@ -175,7 +175,7 @@ function StoryPage() {
       name: "Darrean Beller",
       role: "Co-Founder",
       image: darreanHeadshot,
-      imagePosition: "center 18%",
+      imagePosition: "center",
       summary:
         "Grounds the work in team behavior, ownership patterns, and practical implementation constraints.",
       detail:
