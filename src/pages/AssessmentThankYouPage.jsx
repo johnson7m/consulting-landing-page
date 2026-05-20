@@ -34,7 +34,7 @@ function AssessmentThankYouPage() {
 
               <div className="mt-10 flex flex-wrap gap-4">
                 <a
-                  href="/pricing"
+                  href="/#pricing"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-slate-800"
                 >
                   Review Follow-Up Options
@@ -65,7 +65,7 @@ function AssessmentThankYouPage() {
                     "If there is a clear fit, we follow up with a practical path for validating and resolving the bottleneck.",
                   ].map((item) => (
                     <div key={item} className="flex gap-3 border-t border-slate-200 pt-4">
-                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-600" />
+                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-sky-600" />
                       <p className="text-sm leading-7 text-slate-600">{item}</p>
                     </div>
                   ))}

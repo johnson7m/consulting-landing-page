@@ -1,99 +1,196 @@
 import MotionReveal from "../components/MotionReveal";
-import ExpandableCard from "../components/ExpandableCard";
-import MasonryGrid from "../components/MasonryGrid";
-import { results } from "../data/siteContent";
-import { iconMap } from "../utils/iconMap.jsx";
-import { CircleCheckBig, FileSpreadsheet, UsersRound } from "lucide-react";
+import { ClipboardCheck, FileSpreadsheet, LayoutDashboard, UsersRound } from "lucide-react";
 
-function OutcomeStat({ icon, title, text }) {
-  const Icon = icon;
+function DashboardMock() {
+  const rows = [
+    ["Pipeline health", "Owned", "Weekly"],
+    ["Manual reconciliation", "Reduced", "Lower"],
+    ["Escalation status", "Tracked", "Daily"],
+  ];
 
   return (
-    <div className="border-t border-slate-200 pt-5">
-      <div className="flex items-center gap-2 text-sky-600">
-        <Icon className="h-4 w-4" />
-        <p className="text-sm font-medium text-slate-950">{title}</p>
+    <div className="rounded-[28px] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] ring-1 ring-slate-200">
+      <div className="mb-5 flex items-start justify-between gap-4">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+            Outcome view
+          </p>
+          <p className="mt-2 text-sm font-medium text-slate-950">
+            What bottleneck resolution makes easier to manage
+          </p>
+        </div>
+        <LayoutDashboard className="h-5 w-5 text-sky-600" />
       </div>
-      <p className="mt-3 text-sm leading-7 text-slate-600">{text}</p>
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div className="rounded-2xl bg-sky-50 p-4 ring-1 ring-sky-100">
+          <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Leaders</p>
+          <p className="mt-3 text-2xl font-semibold text-slate-950">Confident</p>
+        </div>
+        <div className="rounded-2xl bg-stone-50 p-4 ring-1 ring-slate-200">
+          <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Owners</p>
+          <p className="mt-3 text-2xl font-semibold text-slate-950">Defined</p>
+        </div>
+        <div className="rounded-2xl bg-stone-50 p-4 ring-1 ring-slate-200">
+          <p className="text-xs uppercase tracking-[0.18em] text-slate-500">Reports</p>
+          <p className="mt-3 text-2xl font-semibold text-slate-950">Trusted</p>
+        </div>
+      </div>
+
+      <div className="mt-5 overflow-hidden rounded-2xl ring-1 ring-slate-200">
+        {rows.map(([metric, status, value]) => (
+          <div
+            key={metric}
+            className="grid grid-cols-[1fr_auto_auto] gap-4 border-b border-slate-200 bg-stone-50 px-4 py-3 last:border-b-0"
+          >
+            <p className="text-sm font-medium text-slate-800">{metric}</p>
+            <p className="text-sm text-slate-500">{status}</p>
+            <p className="text-sm font-semibold text-slate-950">{value}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ProjectPatternCard({ title, before, delivered, timeline, tools, after }) {
+  return (
+    <div className="h-full rounded-[24px] bg-white p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-600">
+            Sanitized project pattern
+          </p>
+          <h3 className="mt-4 text-xl font-semibold tracking-normal text-slate-950">
+            {title}
+          </h3>
+        </div>
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600 ring-1 ring-sky-100">
+          <ClipboardCheck className="h-5 w-5" />
+        </div>
+      </div>
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="border-t border-slate-200 pt-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+            Before
+          </p>
+          <p className="mt-2 text-sm leading-6 text-slate-700">{before}</p>
+        </div>
+        <div className="border-t border-slate-200 pt-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+            Delivered
+          </p>
+          <p className="mt-2 text-sm leading-6 text-slate-700">{delivered}</p>
+        </div>
+        <div className="border-t border-slate-200 pt-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+            Timeline
+          </p>
+          <p className="mt-2 text-sm leading-6 text-slate-700">{timeline}</p>
+        </div>
+        <div className="border-t border-slate-200 pt-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+            Tools
+          </p>
+          <p className="mt-2 text-sm leading-6 text-slate-700">{tools}</p>
+        </div>
+      </div>
+
+      <div className="mt-6 rounded-2xl bg-stone-50 p-4 ring-1 ring-slate-200">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+          After
+        </p>
+        <p className="mt-2 text-sm leading-6 text-slate-700">{after}</p>
+      </div>
     </div>
   );
 }
 
 function Results() {
+  const projectPatterns = [
+    {
+      title: "Staffing reporting and ownership cleanup",
+      before:
+        "Leadership had to piece together account health, pipeline status, and stuck work from multiple tools and informal updates.",
+      delivered:
+        "A reporting reliability review, ownership map, field logic recommendations, and implementation backlog.",
+      timeline: "2-4 week project window",
+      tools: "CRM, ATS/VMS data, spreadsheets, reporting layer",
+      after:
+        "Leaders had a more consistent operating view of pipeline, account status, follow-up ownership, and escalation priorities.",
+    },
+    {
+      title: "Owner-led operations structure roadmap",
+      before:
+        "The owner relied on disconnected tools, spreadsheets, and team memory to understand status, follow-up, and accountability.",
+      delivered:
+        "A lightweight accountability map, system-of-record recommendation, reporting priorities, and automation fit notes.",
+      timeline: "1-3 week project window",
+      tools: "CRM, operations tools, forms, spreadsheets, shared workspaces",
+      after:
+        "The business had a practical sequence for cleaner ownership, fewer manual checks, and a more consistent operating rhythm.",
+    },
+  ];
+
   return (
-    <section id="results" className="vg-section">
-      <div className="vg-shell">
-        <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+    <section id="results" className="py-24 md:py-32">
+      <div className="mx-auto w-[min(1100px,92%)]">
+        <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
           <MotionReveal className="max-w-3xl">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">
               Results
             </p>
 
-            <h2 className="text-3xl font-semibold tracking-normal text-slate-950 sm:text-4xl lg:text-5xl">
-              Practical outcomes without inflated claims.
+            <h2 className="text-4xl font-semibold tracking-normal text-slate-950 sm:text-5xl lg:text-6xl">
+              Operational outcomes without inflated claims
             </h2>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600">
-              Bottleneck-resolution work is measured in reduced reconciliation
-              effort, clearer ownership, more reliable reporting, and operating
-              rhythms leaders can act on.
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
+              Sanitized examples from bottleneck-resolution work: reduced
+              reconciliation effort, clearer ownership, more reliable reporting,
+              and operating rhythms leaders can act on.
             </p>
+
+            <div className="mt-10 grid gap-5 sm:grid-cols-2">
+              <div className="border-t border-slate-200 pt-5">
+                <div className="flex items-center gap-2 text-sky-600">
+                  <FileSpreadsheet className="h-4 w-4" />
+                  <p className="text-sm font-medium text-slate-950">
+                    Less manual reconciliation
+                  </p>
+                </div>
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  Reduce repeated status checks, report cleanup, and one-off explanations.
+                </p>
+              </div>
+
+              <div className="border-t border-slate-200 pt-5">
+                <div className="flex items-center gap-2 text-sky-600">
+                  <UsersRound className="h-4 w-4" />
+                  <p className="text-sm font-medium text-slate-950">
+                    Better accountability conversations
+                  </p>
+                </div>
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  Give leaders and operators a shared view of ownership, risk, and next action.
+                </p>
+              </div>
+            </div>
           </MotionReveal>
 
           <MotionReveal delay={0.08}>
-            <div className="grid gap-4 border-t border-slate-200 pt-5 sm:grid-cols-3 lg:grid-cols-1">
-              {[
-                "Confident leadership decisions",
-                "Defined workflow ownership",
-                "Trusted operating reports",
-              ].map((item) => (
-                <div key={item} className="flex items-center gap-3">
-                  <CircleCheckBig className="h-4 w-4 shrink-0 text-emerald-600" />
-                  <p className="text-sm font-medium leading-6 text-slate-800">
-                    {item}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <DashboardMock />
           </MotionReveal>
         </div>
 
-        <MasonryGrid className="mx-auto mt-12 max-w-[960px]" columns="lg:columns-2">
-          {results.map((result, index) => (
-            <MotionReveal key={result.title} delay={index * 0.05}>
-              <ExpandableCard
-                icon={iconMap[result.iconKey]}
-                eyebrow="Sanitized project pattern"
-                title={result.title}
-                summary={result.summary}
-              >
-                <ul className="space-y-3">
-                  {result.details.map((item) => (
-                    <li key={item} className="text-sm leading-6 text-slate-700">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-5 rounded-2xl bg-stone-50/80 px-4 py-3 text-sm font-medium text-slate-700 ring-1 ring-slate-200">
-                  {result.meta}
-                </p>
-              </ExpandableCard>
+        <div className="mt-16 grid gap-6 lg:grid-cols-2">
+          {projectPatterns.map((pattern, index) => (
+            <MotionReveal key={pattern.title} delay={index * 0.05}>
+              <ProjectPatternCard {...pattern} />
             </MotionReveal>
           ))}
-        </MasonryGrid>
-
-        <MotionReveal delay={0.08} className="mt-12 grid gap-5 sm:grid-cols-2">
-          <OutcomeStat
-            icon={FileSpreadsheet}
-            title="Less manual reconciliation"
-            text="Reduce repeated status checks, report cleanup, and one-off explanations."
-          />
-          <OutcomeStat
-            icon={UsersRound}
-            title="Better accountability conversations"
-            text="Give leaders and operators a shared view of ownership, risk, and next action."
-          />
-        </MotionReveal>
+        </div>
       </div>
     </section>
   );

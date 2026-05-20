@@ -4,17 +4,13 @@ import ProofStrip from "./sections/ProofStrip";
 import Problems from "./sections/Problems";
 import Assessment from "./sections/Assessment";
 import Services from "./sections/Services";
+import Pricing from "./sections/Pricing";
 import Results from "./sections/Results";
+import About from "./sections/About";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
 import AssessmentPage from "./pages/AssessmentPage";
 import AssessmentThankYouPage from "./pages/AssessmentThankYouPage";
-import WhoWeHelpPage from "./pages/WhoWeHelpPage";
-import SolutionsPage from "./pages/SolutionsPage";
-import SolutionDetailPage from "./pages/SolutionDetailPage";
-import StoryPage from "./pages/StoryPage";
-import ContactPage from "./pages/ContactPage";
-import PricingPage from "./pages/PricingPage";
 
 function HomePage() {
   return (
@@ -25,7 +21,9 @@ function HomePage() {
         <Problems />
         <Assessment />
         <Services />
+        <Pricing />
         <Results />
+        <About />
         <Contact />
       </main>
       <Footer />
@@ -35,20 +33,9 @@ function HomePage() {
 
 function App() {
   const path = window.location.pathname.replace(/\/$/, "") || "/";
-  const solutionSlug = path.startsWith("/solutions/")
-    ? path.replace("/solutions/", "")
-    : "";
-  const isLandingPage = path === "/";
-  const isKnownRoute =
-    isLandingPage ||
-    path === "/assessment" ||
-    path === "/assessment-thank-you" ||
-    path === "/who-we-help" ||
-    path === "/solutions" ||
-    Boolean(solutionSlug) ||
-    path === "/our-story" ||
-    path === "/talk-with-us" ||
-    path === "/pricing";
+  const isAssessmentPage = path === "/assessment";
+  const isAssessmentThankYouPage = path === "/assessment-thank-you";
+  const isLandingPage = !isAssessmentPage && !isAssessmentThankYouPage;
 
   return (
     <div
@@ -57,16 +44,9 @@ function App() {
       }`}
     >
       <Navbar />
-      {path === "/assessment" && <AssessmentPage />}
-      {path === "/assessment-thank-you" && <AssessmentThankYouPage />}
-      {path === "/who-we-help" && <WhoWeHelpPage />}
-      {path === "/solutions" && <SolutionsPage />}
-      {solutionSlug && <SolutionDetailPage slug={solutionSlug} />}
-      {path === "/our-story" && <StoryPage />}
-      {path === "/talk-with-us" && <ContactPage />}
-      {path === "/pricing" && <PricingPage />}
-      {isLandingPage && <HomePage />}
-      {!isKnownRoute && <HomePage />}
+      {isAssessmentPage && <AssessmentPage />}
+      {isAssessmentThankYouPage && <AssessmentThankYouPage />}
+      {!isAssessmentPage && !isAssessmentThankYouPage && <HomePage />}
     </div>
   );
 }
