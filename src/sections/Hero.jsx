@@ -1,58 +1,203 @@
+import { useEffect, useState } from "react";
 import MotionReveal from "../components/MotionReveal";
 import {
-  ArrowUpRight,
   BarChart3,
   BriefcaseBusiness,
-  CircleCheckBig,
   GitBranch,
-  ListChecks,
   MonitorCheck,
+  ShieldCheck,
   TriangleAlert,
 } from "lucide-react";
 
-function HeroMetric({ label, value, icon, tone = "neutral" }) {
-  const MetricIcon = icon;
-  const toneClasses = tone === "sky" ? "text-sky-600" : "text-slate-700";
-
+function SignalRow({ label, value, width, color }) {
   return (
-    <div className="p-4 sm:p-5">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-          {label}
-        </p>
-        <MetricIcon className={`h-4 w-4 shrink-0 ${toneClasses}`} />
-      </div>
-
-      <p className="mt-3 text-2xl font-semibold text-slate-950">{value}</p>
-    </div>
-  );
-}
-
-function FocusRow({ label, value, width }) {
-  return (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
-      <div>
+    <div>
+      <div className="flex items-center justify-between gap-4">
         <p className="text-sm font-medium text-slate-800">{label}</p>
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
-          <div className="h-full rounded-full bg-sky-500" style={{ width }} />
-        </div>
+        <span className="text-sm font-semibold text-slate-950">{value}</span>
       </div>
-      <span className="text-sm font-semibold text-slate-950">{value}</span>
+      <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200/80">
+        <div
+          className={`h-full rounded-full transition-all duration-500 ${color}`}
+          style={{ width }}
+        />
+      </div>
     </div>
   );
 }
 
-function WorkflowStep({ icon, title, text }) {
-  const StepIcon = icon;
+function DiagnosticCarousel() {
+  const slides = [
+    {
+      label: "Manual reconciliation load",
+      status: "High",
+      title: "ATS/VMS records need too much human repair before leaders can act.",
+      insight:
+        "Repeated status checks and mismatched fields are early signs that delivery data is not structurally reliable.",
+      action: "Map the reconciliation points and define source ownership.",
+      icon: TriangleAlert,
+      tone: {
+        ring: "ring-rose-200",
+        bg: "bg-rose-50",
+        text: "text-rose-700",
+        bar: "bg-rose-500",
+      },
+      rows: [
+        ["ATS/VMS agreement", "Weak", "78%"],
+        ["Admin duplicate effort", "Elevated", "64%"],
+      ],
+    },
+    {
+      label: "Ownership clarity",
+      status: "Mixed",
+      title: "Handoffs are happening, but accountability is not always visible.",
+      insight:
+        "When delayed work depends on individual memory, escalation gets reactive and managers lose clean line of sight.",
+      action: "Define stage owners, triggers, and escalation thresholds.",
+      icon: GitBranch,
+      tone: {
+        ring: "ring-amber-200",
+        bg: "bg-amber-50",
+        text: "text-amber-700",
+        bar: "bg-amber-500",
+      },
+      rows: [
+        ["Onboarding checkpoints", "Uneven", "58%"],
+        ["Escalation paths", "Partial", "46%"],
+      ],
+    },
+    {
+      label: "Reporting reliability",
+      status: "Needs structure",
+      title: "Leadership reporting exists, but the numbers still require explanation.",
+      insight:
+        "A report is only useful when source logic, metric definitions, and ownership are trusted across the operating team.",
+      action: "Define metric logic, report ownership, and review cadence.",
+      icon: BarChart3,
+      tone: {
+        ring: "ring-sky-200",
+        bg: "bg-sky-50",
+        text: "text-sky-700",
+        bar: "bg-sky-500",
+      },
+      rows: [
+        ["Metric definitions", "In progress", "62%"],
+        ["Decision cadence", "Unclear", "52%"],
+      ],
+    },
+    {
+      label: "Scaling readiness",
+      status: "Controlled",
+      title: "The right operating structure creates leverage before more tools.",
+      insight:
+        "Clean ownership, reliable reporting, and visible handoffs make growth easier to absorb without adding chaos.",
+      action: "Sequence process fixes before automation or headcount.",
+      icon: ShieldCheck,
+      tone: {
+        ring: "ring-emerald-200",
+        bg: "bg-emerald-50",
+        text: "text-emerald-700",
+        bar: "bg-emerald-500",
+      },
+      rows: [
+        ["Ownership model", "Stronger", "74%"],
+        ["Operating cadence", "Visible", "70%"],
+      ],
+    },
+  ];
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeSlide = slides[activeIndex];
+  const SignalIcon = activeSlide.icon;
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % slides.length);
+    }, 5200);
+
+    return () => window.clearInterval(interval);
+  }, [slides.length]);
 
   return (
-    <div className="flex gap-3 py-4">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sky-50 text-sky-600 ring-1 ring-sky-100">
-        <StepIcon className="h-4 w-4" />
-      </div>
-      <div>
-        <p className="text-sm font-semibold text-slate-950">{title}</p>
-        <p className="mt-1 text-sm leading-6 text-slate-600">{text}</p>
+    <div className="relative overflow-hidden rounded-[32px] border border-slate-200 bg-white/72 p-5 shadow-[0_28px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:p-6">
+      <div
+        aria-hidden="true"
+        className="absolute -right-20 -top-24 h-56 w-56 rounded-full bg-sky-500/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-500/40 to-transparent"
+      />
+
+      <div className="relative">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+              Diagnostic Signals
+            </p>
+            <p className="mt-2 text-sm font-medium text-slate-950">
+              Lightweight snapshots of where operations may be carrying drag.
+            </p>
+          </div>
+          <div
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${activeSlide.tone.bg} ${activeSlide.tone.text} ring-1 ${activeSlide.tone.ring}`}
+          >
+            <SignalIcon className="h-4 w-4" />
+          </div>
+        </div>
+
+        <div className="mt-8 min-h-[290px] rounded-[24px] bg-white/66 p-5 ring-1 ring-slate-200 sm:min-h-[270px] sm:p-6">
+          <div className="flex flex-wrap items-center gap-3">
+            <span
+              className={`rounded-full px-3 py-1 text-xs font-semibold ${activeSlide.tone.bg} ${activeSlide.tone.text} ring-1 ${activeSlide.tone.ring}`}
+            >
+              {activeSlide.status}
+            </span>
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+              {activeSlide.label}
+            </span>
+          </div>
+
+          <h3 className="mt-5 text-2xl font-semibold leading-8 tracking-normal text-slate-950">
+            {activeSlide.title}
+          </h3>
+          <p className="mt-4 text-sm leading-7 text-slate-600">
+            {activeSlide.insight}
+          </p>
+
+          <div className="mt-6 grid gap-4">
+            {activeSlide.rows.map(([label, value, width]) => (
+              <SignalRow
+                key={label}
+                label={label}
+                value={value}
+                width={width}
+                color={activeSlide.tone.bar}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm font-medium leading-6 text-slate-700">
+            <span className="text-slate-950">Next action:</span> {activeSlide.action}
+          </p>
+          <div className="flex gap-2">
+            {slides.map((slide, index) => (
+              <button
+                key={slide.label}
+                type="button"
+                aria-label={`Show ${slide.label}`}
+                onClick={() => setActiveIndex(index)}
+                className={`h-2.5 rounded-full transition-all duration-300 ${
+                  activeIndex === index
+                    ? "w-8 bg-slate-950"
+                    : "w-2.5 bg-slate-300 hover:bg-slate-400"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -130,83 +275,7 @@ function Hero() {
           </MotionReveal>
 
           <MotionReveal delay={0.12}>
-            <div className="relative overflow-hidden rounded-[32px] border border-slate-200 bg-white shadow-[0_28px_80px_rgba(15,23,42,0.08)]">
-              <div
-                aria-hidden="true"
-                className="absolute -right-20 -top-24 h-56 w-56 rounded-full bg-sky-500/10 blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-500/40 to-transparent"
-              />
-
-              <div className="relative p-6 md:p-7">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-                      Bottleneck Map
-                    </p>
-                    <p className="mt-2 text-sm font-medium text-slate-950">
-                      Where execution breaks before leaders see it
-                    </p>
-                  </div>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-50 text-sky-600 ring-1 ring-sky-100">
-                    <BarChart3 className="h-4 w-4" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="relative grid divide-y divide-slate-200 border-y border-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-                <HeroMetric label="Manual" value="Handoffs" icon={TriangleAlert} />
-                <HeroMetric label="Unclear" value="Owners" icon={ListChecks} />
-                <HeroMetric label="Reliable" value="Cadence" icon={CircleCheckBig} tone="sky" />
-              </div>
-
-              <div className="relative grid gap-0 lg:grid-cols-[0.95fr_1.05fr]">
-                <div className="p-6 md:p-7">
-                  <div className="mb-6 flex items-center gap-2 text-slate-700">
-                    <GitBranch className="h-4 w-4 text-sky-600" />
-                    <span className="text-sm font-medium">Operational risk areas</span>
-                  </div>
-
-                  <div className="space-y-6">
-                    <FocusRow label="ATS/VMS reconciliation effort" value="High" width="88%" />
-                    <FocusRow label="Onboarding ownership clarity" value="Mixed" width="68%" />
-                    <FocusRow label="Executive reporting reliability" value="Needs structure" width="76%" />
-                  </div>
-                </div>
-
-                <div className="border-t border-slate-200 p-6 md:p-7 lg:border-l lg:border-t-0">
-                  <div className="mb-2 flex items-center gap-2 text-slate-700">
-                    <ListChecks className="h-4 w-4 text-sky-600" />
-                    <span className="text-sm font-medium">Resolution sequence</span>
-                  </div>
-
-                  <div className="divide-y divide-slate-200">
-                    <WorkflowStep
-                      icon={TriangleAlert}
-                      title="Diagnose bottlenecks"
-                      text="Surface where work stalls, duplicates, escalates, or becomes invisible to leadership."
-                    />
-                    <WorkflowStep
-                      icon={GitBranch}
-                      title="Structure ownership"
-                      text="Define who owns each stage, handoff, field, report, and operating decision."
-                    />
-                    <WorkflowStep
-                      icon={BarChart3}
-                      title="Build execution control"
-                      text="Create the workflows, reporting cadence, and system changes needed to scale cleanly."
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="relative flex items-center gap-2 border-t border-slate-200 px-6 py-4 text-sm font-medium text-sky-600 md:px-7">
-                <span>Operational leverage before more headcount or tools</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </div>
-            </div>
+            <DiagnosticCarousel />
           </MotionReveal>
         </div>
       </div>

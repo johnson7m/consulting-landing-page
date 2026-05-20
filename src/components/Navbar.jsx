@@ -139,12 +139,12 @@ function Navbar() {
                         key={solution.slug}
                         href={`/solutions/${solution.slug}`}
                         onClick={closeMenus}
-                        className="rounded-2xl px-4 py-3 transition hover:bg-white"
+                        className="group rounded-2xl px-4 py-3 transition hover:bg-white focus:bg-white focus:outline-none"
                       >
                         <span className="block text-sm font-semibold text-slate-950">
                           {solution.navLabel}
                         </span>
-                        <span className="mt-1 block text-xs leading-5 text-slate-500">
+                        <span className="block max-h-0 overflow-hidden text-xs leading-5 text-slate-500 opacity-0 transition-all duration-300 group-hover:mt-1 group-hover:max-h-16 group-hover:opacity-100 group-focus:mt-1 group-focus:max-h-16 group-focus:opacity-100">
                           {solution.summary}
                         </span>
                       </a>
@@ -208,9 +208,16 @@ function Navbar() {
         </button>
       </div>
 
-      {menuOpen && (
-        <div className="border-t border-slate-200/80 bg-stone-50/95 backdrop-blur-xl lg:hidden">
-          <nav className="mx-auto w-[min(1120px,92%)] overflow-hidden py-4">
+      <div
+        aria-hidden={!menuOpen}
+        className={`grid border-t border-slate-200/80 bg-stone-50/95 backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+          menuOpen
+            ? "visible grid-rows-[1fr] opacity-100"
+            : "invisible grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <nav className="mx-auto w-[min(1120px,92%)] py-4">
             <div
               className={`transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 mobileView === "main"
@@ -294,9 +301,6 @@ function Navbar() {
                       <span className="block text-base font-medium text-slate-800">
                         {solution.navLabel}
                       </span>
-                      <span className="mt-1 block text-sm leading-6 text-slate-500">
-                        {solution.summary}
-                      </span>
                     </a>
                   ))}
                   <div className="mt-3 border-t border-slate-200 pt-3">
@@ -313,7 +317,7 @@ function Navbar() {
             </div>
           </nav>
         </div>
-      )}
+      </div>
     </header>
   );
 }
