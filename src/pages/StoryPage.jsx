@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import MotionReveal from "../components/MotionReveal";
 import Footer from "../sections/Footer";
 import { ArrowRight } from "lucide-react";
@@ -54,18 +54,28 @@ function EditorialDisclosure({ label, title, text, defaultOpen = false }) {
   );
 }
 
-function FounderCard({ name, role, summary, detail }) {
+function FounderCard({ name, role, summary, detail, open, onToggle }) {
   return (
-    <div className="vg-glass group relative overflow-hidden rounded-[28px] p-5">
+    <div
+      className={`vg-glass group relative flex min-h-[430px] flex-col overflow-hidden rounded-[28px] p-5 transition duration-300 md:min-h-[438px] ${
+        open ? "ring-1 ring-sky-200/80" : ""
+      }`}
+    >
       <div className="aspect-[4/3] rounded-[22px] bg-gradient-to-br from-slate-100 via-white to-sky-50 ring-1 ring-slate-200" />
-      <div className="mt-5">
+      <div className="mt-5 flex flex-1 flex-col">
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-600">
           {role}
         </p>
         <p className="mt-3 text-xl font-semibold text-slate-950">{name}</p>
-        <p className="mt-3 text-sm leading-7 text-slate-600">{summary}</p>
+        <p className="mt-3 min-h-[84px] text-sm leading-7 text-slate-600 md:min-h-[112px]">
+          {summary}
+        </p>
       </div>
-      <div className="mt-5 grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100">
+      <div
+        className={`mt-5 grid transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:grid-rows-[1fr] md:group-hover:opacity-100 md:group-focus-within:grid-rows-[1fr] md:group-focus-within:opacity-100 ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
         <div className="overflow-hidden">
           <p className="border-t border-slate-200 pt-4 text-sm leading-7 text-slate-600">
             {detail}
@@ -74,7 +84,9 @@ function FounderCard({ name, role, summary, detail }) {
       </div>
       <button
         type="button"
-        className="absolute inset-0 cursor-default"
+        aria-expanded={open}
+        onClick={onToggle}
+        className="absolute inset-0 cursor-pointer md:cursor-default"
         aria-label={`Reveal details for ${name}`}
       />
     </div>
@@ -82,6 +94,9 @@ function FounderCard({ name, role, summary, detail }) {
 }
 
 function StoryPage() {
+  const [expandedFounder, setExpandedFounder] = useState(null);
+  const founderItemRefs = useRef([]);
+
   const timeline = [
     {
       year: "Origin",
@@ -123,6 +138,51 @@ function StoryPage() {
         "Visible Gap works with the people closest to the process so recommendations reflect what actually happens across handoffs, reporting, tools, and decisions.",
     },
   ];
+
+  const founders = [
+    {
+      name: "Founder",
+      role: "Founder",
+      summary:
+        "Anchors delivery standards, operational diagnosis, and the systems methodology behind Visible Gap.",
+      detail:
+        "Focused on translating messy operating reality into clearer ownership, reporting, workflow logic, and implementation priorities.",
+    },
+    {
+      name: "Co-Founder",
+      role: "Co-Founder",
+      summary:
+        "Grounds the work in team behavior, ownership patterns, and practical implementation constraints.",
+      detail:
+        "Focused on surfacing the bottlenecks that sit between tools, team behavior, accountability, and leadership visibility.",
+    },
+    {
+      name: "Co-Founder",
+      role: "Co-Founder",
+      summary:
+        "Translates diagnostics into practical artifacts, next steps, and adoption-ready improvements.",
+      detail:
+        "Focused on helping translate diagnosis into pragmatic next steps leaders and operators can actually execute.",
+    },
+  ];
+
+  const toggleFounder = (index) => {
+    setExpandedFounder((current) => {
+      const next = current === index ? null : index;
+
+      if (next !== null) {
+        window.setTimeout(() => {
+          founderItemRefs.current[next]?.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+            inline: "center",
+          });
+        }, 0);
+      }
+
+      return next;
+    });
+  };
 
   return (
     <>
@@ -191,31 +251,22 @@ function StoryPage() {
                   </p>
                 </div>
 
-                <div className="-mx-[4vw] flex snap-x items-start gap-5 overflow-x-auto px-[4vw] pb-3 [scrollbar-width:none] md:mx-0 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
-                  <div className="min-w-[82%] snap-start sm:min-w-[62%] md:min-w-0 md:flex-1">
-                    <FounderCard
-                      name="Founder"
-                      role="Founder"
-                      summary="The founder role anchors the operational point of view, delivery standards, and systems methodology behind Visible Gap."
-                      detail="Focused on translating messy operating reality into clearer ownership, reporting, workflow logic, and implementation priorities."
-                    />
-                  </div>
-                  <div className="min-w-[82%] snap-start sm:min-w-[62%] md:min-w-0 md:flex-1">
-                    <FounderCard
-                      name="Co-Founder"
-                      role="Co-Founder"
-                      summary="Supports the operating model with a grounded view of workflow behavior, team accountability, and practical implementation constraints."
-                      detail="Focused on surfacing the bottlenecks that sit between tools, team behavior, accountability, and leadership visibility."
-                    />
-                  </div>
-                  <div className="min-w-[82%] snap-start sm:min-w-[62%] md:min-w-0 md:flex-1">
-                    <FounderCard
-                      name="Co-Founder"
-                      role="Co-Founder"
-                      summary="Helps translate diagnostic work into clear next steps, usable artifacts, and improvements teams can adopt without unnecessary complexity."
-                      detail="Focused on helping translate diagnosis into pragmatic next steps leaders and operators can actually execute."
-                    />
-                  </div>
+                <div className="-mx-[4vw] flex snap-x snap-mandatory items-start gap-5 overflow-x-auto overscroll-x-contain scroll-smooth px-[4vw] pb-3 [scrollbar-width:none] md:mx-0 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
+                  {founders.map((founder, index) => (
+                    <div
+                      key={`${founder.role}-${index}`}
+                      ref={(element) => {
+                        founderItemRefs.current[index] = element;
+                      }}
+                      className="min-w-[84%] snap-center [scroll-snap-stop:always] sm:min-w-[62%] md:min-w-0 md:flex-1"
+                    >
+                      <FounderCard
+                        {...founder}
+                        open={expandedFounder === index}
+                        onToggle={() => toggleFounder(index)}
+                      />
+                    </div>
+                  ))}
                 </div>
               </div>
             </MotionReveal>

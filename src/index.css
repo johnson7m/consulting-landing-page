@@ -74,6 +74,8 @@ body {
   position: relative;
   isolation: isolate;
   background:
+    radial-gradient(circle at 18% 0%, rgba(14, 165, 233, 0.14), transparent 32%) top / 100% 760px no-repeat,
+    linear-gradient(135deg, #020617 0%, #0f172a 58%, #082f49 100%) top / 100% 760px no-repeat,
     linear-gradient(120deg, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.76) 32%, rgba(239, 246, 255, 0.72) 64%, rgba(250, 250, 249, 0.96) 100%),
     linear-gradient(180deg, #fafaf9 0%, #f8fafc 38%, #f0f9ff 72%, #fafaf9 100%);
 }

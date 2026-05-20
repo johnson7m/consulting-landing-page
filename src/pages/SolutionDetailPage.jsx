@@ -210,40 +210,29 @@ function SolutionDetailPage({ slug }) {
   return (
     <>
       <main>
-        <section
-          id="top"
-          className="relative overflow-hidden border-b border-slate-800 bg-slate-950 py-20 text-white md:py-28"
-        >
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(circle_at_18%_14%,rgba(14,165,233,0.14),transparent_34%),linear-gradient(135deg,#020617_0%,#0f172a_58%,#082f49_100%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/40 to-transparent"
-          />
-          <div className="relative mx-auto grid w-[min(1100px,92%)] gap-12 lg:grid-cols-[0.95fr_0.82fr] lg:items-end">
+        <section id="top" className="border-b border-slate-200 bg-stone-50 py-20 md:py-28">
+          <div className="mx-auto grid w-[min(1100px,92%)] gap-12 lg:grid-cols-[0.95fr_0.82fr] lg:items-end">
             <MotionReveal>
-              <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-sky-300">
+              <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">
                 Our Solutions
               </p>
-              <h1 className="text-4xl font-semibold leading-[1.04] tracking-normal text-white sm:text-5xl lg:text-7xl">
+              <h1 className="text-4xl font-semibold leading-[1.04] tracking-normal text-slate-950 sm:text-5xl lg:text-7xl">
                 {solution.title}
               </h1>
-              <p className="mt-8 max-w-3xl text-lg leading-8 text-slate-300">
+              <p className="mt-8 max-w-3xl text-lg leading-8 text-slate-600">
                 {solution.summary}
               </p>
             </MotionReveal>
 
             <MotionReveal delay={0.08}>
-              <div className="rounded-[28px] border border-white/10 bg-white/8 p-6 shadow-[0_22px_70px_rgba(0,0,0,0.18)] backdrop-blur-xl">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-sky-300 ring-1 ring-white/10">
+              <div className="vg-glass rounded-[28px] p-6">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-50 text-sky-600 ring-1 ring-sky-100">
                   <SolutionIcon className="h-6 w-6" />
                 </div>
-                <p className="mt-6 text-sm font-semibold uppercase tracking-[0.18em] text-slate-400">
+                <p className="mt-6 text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
                   Primary operating aim
                 </p>
-                <p className="mt-3 text-lg leading-8 text-slate-200">
+                <p className="mt-3 text-lg leading-8 text-slate-700">
                   {outcomeProfile.headline}
                 </p>
               </div>
