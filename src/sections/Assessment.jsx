@@ -39,7 +39,7 @@ function Assessment() {
   return (
     <section
       id="assessment"
-      className="assessment-glaze-section relative overflow-hidden border-t border-slate-200 bg-white py-24 md:py-32"
+      className="relative overflow-hidden border-t border-slate-200/80 py-20 md:py-28"
     >
       <div className="relative z-10 mx-auto w-[min(1100px,92%)]">
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
@@ -66,7 +66,7 @@ function Assessment() {
                 Take the Assessment
               </a>
               <a
-                href="#pricing"
+                href="/pricing"
                 className="rounded-full border border-slate-300 px-6 py-3.5 text-sm font-medium text-slate-900 transition hover:bg-stone-50"
               >
                 See Follow-Up Pricing

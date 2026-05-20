@@ -1,0 +1,170 @@
+import MotionReveal from "../components/MotionReveal";
+import Footer from "../sections/Footer";
+import { ArrowRight, BriefcaseBusiness, GitBranch, ListChecks } from "lucide-react";
+
+function TimelineItem({ year, title, text }) {
+  return (
+    <div className="grid gap-5 border-t border-slate-200 pt-6 md:grid-cols-[160px_1fr]">
+      <p className="text-sm font-semibold text-sky-600">{year}</p>
+      <div>
+        <h3 className="text-2xl font-semibold tracking-normal text-slate-950">
+          {title}
+        </h3>
+        <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600">{text}</p>
+      </div>
+    </div>
+  );
+}
+
+function FounderCard({ name, role, detail }) {
+  return (
+    <div className="group relative overflow-hidden rounded-[28px] bg-white/70 p-5 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 backdrop-blur-xl">
+      <div className="aspect-[4/3] rounded-[22px] bg-gradient-to-br from-slate-100 via-white to-sky-50 ring-1 ring-slate-200" />
+      <div className="mt-5">
+        <p className="text-xl font-semibold text-slate-950">{name}</p>
+        <p className="mt-1 text-sm text-slate-500">{role}</p>
+      </div>
+      <div className="mt-5 grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100">
+        <div className="overflow-hidden">
+          <p className="border-t border-slate-200 pt-4 text-sm leading-7 text-slate-600">
+            {detail}
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        className="absolute inset-0 cursor-default"
+        aria-label={`Reveal details for ${name}`}
+      />
+    </div>
+  );
+}
+
+function StoryPage() {
+  const timeline = [
+    {
+      year: "Origin",
+      title: "Built from operational reality, not abstract strategy.",
+      text:
+        "Visible Gap exists because the most expensive operational problems often sit between systems, ownership, reporting, and day-to-day execution. They are visible to operators long before they are visible to leadership.",
+    },
+    {
+      year: "Focus",
+      title: "Staffing and workforce operations revealed the pattern.",
+      text:
+        "ATS/VMS reconciliation, onboarding handoffs, recruiter/admin duplication, and account health reporting expose what happens when growth outpaces operating structure.",
+    },
+    {
+      year: "Expansion",
+      title: "The same bottlenecks show up in growing owner-led teams.",
+      text:
+        "As 10-150 employee organizations add managers, tools, and workflows, informal coordination starts to break. The work becomes translating complexity into cleaner ownership, reporting, and execution control.",
+    },
+  ];
+
+  return (
+    <>
+      <main>
+        <section id="top" className="border-b border-slate-200 bg-stone-50 py-20 md:py-28">
+          <div className="mx-auto w-[min(1100px,92%)]">
+            <MotionReveal className="max-w-4xl">
+              <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">
+                Our Story
+              </p>
+              <h1 className="text-4xl font-semibold leading-[1.04] tracking-normal text-slate-950 sm:text-5xl lg:text-7xl">
+                Visible Gap was created for the operating problems leaders can feel but cannot always see.
+              </h1>
+              <p className="mt-8 max-w-3xl text-lg leading-8 text-slate-600">
+                The work is grounded in the space between day-to-day execution
+                and leadership decision-making: where handoffs break, reporting
+                loses trust, and scaling exposes weak ownership.
+              </p>
+            </MotionReveal>
+          </div>
+        </section>
+
+        <section className="py-20 md:py-28">
+          <div className="mx-auto w-[min(1100px,92%)]">
+            <MotionReveal className="space-y-10">
+              {timeline.map((item) => (
+                <TimelineItem key={item.title} {...item} />
+              ))}
+            </MotionReveal>
+
+            <MotionReveal delay={0.08} className="mt-16">
+              <div className="grid gap-5 md:grid-cols-3">
+                <div className="rounded-[24px] bg-white/70 p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 backdrop-blur-xl">
+                  <ListChecks className="h-5 w-5 text-sky-600" />
+                  <p className="mt-4 text-sm font-semibold text-slate-950">
+                    Accountability before complexity
+                  </p>
+                </div>
+                <div className="rounded-[24px] bg-white/70 p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 backdrop-blur-xl">
+                  <GitBranch className="h-5 w-5 text-sky-600" />
+                  <p className="mt-4 text-sm font-semibold text-slate-950">
+                    Workflow reality before tool recommendations
+                  </p>
+                </div>
+                <div className="rounded-[24px] bg-white/70 p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 backdrop-blur-xl">
+                  <BriefcaseBusiness className="h-5 w-5 text-sky-600" />
+                  <p className="mt-4 text-sm font-semibold text-slate-950">
+                    Operational leverage before more headcount
+                  </p>
+                </div>
+              </div>
+            </MotionReveal>
+
+            <MotionReveal delay={0.1} className="mt-20">
+              <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+                <div>
+                  <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">
+                    Founders
+                  </p>
+                  <h2 className="text-3xl font-semibold tracking-normal text-slate-950 sm:text-4xl">
+                    Human operators behind the systems work.
+                  </h2>
+                  <p className="mt-5 text-sm leading-7 text-slate-600">
+                    Placeholder photo structures are ready for final founder
+                    imagery. Hover or focus a card to reveal more context.
+                  </p>
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <FounderCard
+                    name="Founder"
+                    role="Operations systems partner"
+                    detail="Focused on translating messy operating reality into clearer ownership, reporting, workflow logic, and implementation priorities."
+                  />
+                  <FounderCard
+                    name="Founder"
+                    role="Workflow and reporting strategy"
+                    detail="Focused on surfacing the bottlenecks that sit between tools, team behavior, accountability, and leadership visibility."
+                  />
+                </div>
+              </div>
+            </MotionReveal>
+
+            <MotionReveal delay={0.1} className="mt-12 flex flex-wrap gap-3">
+              <a
+                href="/assessment"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-slate-800"
+              >
+                Spot The Gap
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="/talk-with-us"
+                className="inline-flex items-center justify-center rounded-full border border-slate-300 px-6 py-3.5 text-sm font-medium text-slate-900 transition hover:bg-white"
+              >
+                Talk With Us
+              </a>
+            </MotionReveal>
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+export default StoryPage;

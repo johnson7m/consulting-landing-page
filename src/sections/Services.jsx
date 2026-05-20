@@ -1,189 +1,85 @@
 import MotionReveal from "../components/MotionReveal";
-import {
-  ArrowUpRight,
-  BarChart3,
-  ClipboardCheck,
-  Database,
-  GitBranch,
-  Settings2,
-} from "lucide-react";
-
-function ServiceCard({ icon, title, issue, impact, outcome }) {
-  const ServiceIcon = icon;
-
-  return (
-    <div className="h-full rounded-[24px] bg-white p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200">
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600 ring-1 ring-sky-100">
-          <ServiceIcon className="h-5 w-5" />
-        </div>
-        <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-300" />
-      </div>
-
-      <h3 className="mt-6 text-xl font-semibold tracking-normal text-slate-950">
-        {title}
-      </h3>
-
-      <div className="mt-6 space-y-5">
-        <div className="border-t border-slate-200 pt-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-            Operational issue
-          </p>
-          <p className="mt-2 text-sm leading-6 text-slate-700">{issue}</p>
-        </div>
-
-        <div className="border-t border-slate-200 pt-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-            Business impact
-          </p>
-          <p className="mt-2 text-sm leading-6 text-slate-700">{impact}</p>
-        </div>
-
-        <div className="border-t border-slate-200 pt-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
-            Practical outcome
-          </p>
-          <p className="mt-2 text-sm font-medium leading-6 text-slate-950">
-            {outcome}
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function FlowNode({ icon, label, detail }) {
-  const NodeIcon = icon;
-
-  return (
-    <div className="flex items-start gap-3 rounded-2xl bg-white px-4 py-4 ring-1 ring-slate-200">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600 ring-1 ring-sky-100">
-        <NodeIcon className="h-4 w-4" />
-      </div>
-      <div>
-        <p className="text-sm font-semibold text-slate-950">{label}</p>
-        <p className="mt-1 text-xs leading-5 text-slate-500">{detail}</p>
-      </div>
-    </div>
-  );
-}
+import ExpandableCard from "../components/ExpandableCard";
+import { solutionCategories } from "../data/siteContent";
+import { iconMap } from "../utils/iconMap.jsx";
+import { ArrowUpRight, BarChart3, ClipboardCheck, GitBranch } from "lucide-react";
 
 function ServicesVisual() {
   const steps = [
-    {
-      icon: Database,
-      label: "Operational evidence",
-      detail: "Reports, handoffs, system fields, escalations, and manual workarounds",
-    },
-    {
-      icon: ClipboardCheck,
-      label: "Bottleneck diagnosis",
-      detail: "Where execution stalls, duplicates, becomes unreliable, or lacks ownership",
-    },
-    {
-      icon: GitBranch,
-      label: "Resolution architecture",
-      detail: "Ownership model, process logic, reporting requirements, and system changes",
-    },
-    {
-      icon: BarChart3,
-      label: "Executive operating cadence",
-      detail: "Decision-ready reporting, workflow accountability, and implementation sequence",
-    },
+    ["Evidence", "Reports, fields, handoffs, escalations, and workarounds"],
+    ["Diagnosis", "Where work stalls, duplicates, or lacks ownership"],
+    ["Resolution", "Workflow, reporting, and system changes in sequence"],
   ];
 
   return (
-    <div className="rounded-[28px] bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] ring-1 ring-slate-200">
-      <div className="mb-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-          Resolution model
-        </p>
-        <p className="mt-2 text-sm font-medium text-slate-950">
-          Diagnose constraints before prescribing tools
-        </p>
+    <div className="rounded-[28px] bg-white/70 p-5 shadow-[0_20px_60px_rgba(15,23,42,0.06)] ring-1 ring-slate-200 backdrop-blur-xl sm:p-6">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+            Resolution model
+          </p>
+          <p className="mt-2 text-sm font-medium text-slate-950">
+            Diagnose constraints before prescribing tools.
+          </p>
+        </div>
+        <ClipboardCheck className="h-5 w-5 text-sky-600" />
       </div>
 
-      <div className="grid gap-3">
-        {steps.map((step) => (
-          <FlowNode key={step.label} {...step} />
+      <div className="mt-6 grid gap-3">
+        {steps.map(([label, detail], index) => (
+          <div
+            key={label}
+            className="grid grid-cols-[auto_1fr] gap-4 rounded-2xl bg-white/60 p-4 ring-1 ring-slate-200"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-950 text-sm font-semibold text-white">
+              {index + 1}
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-slate-950">{label}</p>
+              <p className="mt-1 text-sm leading-6 text-slate-600">{detail}</p>
+            </div>
+          </div>
         ))}
-      </div>
-
-      <div className="mt-5 rounded-2xl bg-sky-50 p-4 ring-1 ring-sky-100">
-        <p className="text-sm font-medium text-slate-950">
-          The work produces operational leverage
-        </p>
-        <p className="mt-2 text-sm leading-6 text-slate-600">
-          The goal is not another deck. It is clearer ownership, less manual
-          reconciliation, more reliable reporting, and a practical path to scale.
-        </p>
       </div>
     </div>
   );
 }
 
 function Services() {
-  const services = [
-    {
-      title: "Operational Bottleneck Assessment",
-      issue:
-        "Execution is slowing down, but the root cause is buried across people, process, systems, and reporting.",
-      impact:
-        "Leaders keep treating symptoms: more meetings, more spreadsheets, more manual follow-up, and more tool cleanup.",
-      outcome:
-        "A prioritized bottleneck map showing what is breaking, why it matters, and what to resolve first.",
-      icon: ClipboardCheck,
-    },
-    {
-      title: "ATS/VMS Process Mapping",
-      issue:
-        "Recruiters, admins, and account teams are reconciling statuses and ownership across ATS, VMS, CRM, and compliance workflows.",
-      impact:
-        "Delivery slows, admin duplication increases, and leadership cannot easily tell where starts, offers, or risks are stuck.",
-      outcome:
-        "A mapped operating flow with ownership, handoff rules, reconciliation points, and reporting requirements.",
-      icon: GitBranch,
-    },
-    {
-      title: "Executive Reporting Reliability Review",
-      issue:
-        "Reports exist, but leaders do not fully trust what they show or how the numbers were assembled.",
-      impact:
-        "Operational decisions depend on manual interpretation, side-channel updates, and conflicting spreadsheets.",
-      outcome:
-        "A cleaner reporting model defining source data, metric logic, ownership, cadence, and decision-ready views.",
-      icon: BarChart3,
-    },
-    {
-      title: "CRM & Workflow Cleanup Sprint",
-      issue:
-        "CRM stages, fields, activity tracking, and process rules no longer match how teams actually work.",
-      impact:
-        "Managers cannot reliably see who owns follow-up, stuck work, client health, or whether teams are executing consistently.",
-      outcome:
-        "Cleaner fields, stages, activity logic, ownership expectations, and reporting foundations.",
-      icon: Settings2,
-    },
-  ];
-
   return (
-    <section id="deliverables" className="border-t border-slate-200 bg-stone-50 py-24 md:py-32">
+    <section id="solutions" className="border-t border-slate-200/80 py-20 md:py-28">
       <div className="mx-auto w-[min(1100px,92%)]">
-        <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <MotionReveal>
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">
-              Deliverables
+              Our solutions
             </p>
 
-            <h2 className="text-4xl font-semibold tracking-normal text-slate-950 sm:text-5xl lg:text-6xl">
-              Diagnostic deliverables that move from bottleneck to operating structure
+            <h2 className="text-3xl font-semibold tracking-normal text-slate-950 sm:text-4xl lg:text-5xl">
+              Diagnostic work that moves from bottleneck to operating structure.
             </h2>
 
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-              Each engagement starts by clarifying the operational issue, the
-              business consequence, and the practical resolution required to make
-              execution more accountable.
+            <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600">
+              Each solution clarifies the operational issue, business impact, and
+              practical resolution. The homepage keeps the layer concise; the
+              dedicated solution pages go deeper.
             </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="/solutions"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-medium text-white transition hover:bg-slate-800"
+              >
+                View All Solutions
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href="/pricing"
+                className="inline-flex items-center justify-center rounded-full border border-slate-300 px-5 py-3 text-sm font-medium text-slate-900 transition hover:bg-white"
+              >
+                See Pricing
+              </a>
+            </div>
           </MotionReveal>
 
           <MotionReveal delay={0.08}>
@@ -191,31 +87,61 @@ function Services() {
           </MotionReveal>
         </div>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2">
-          {services.map((service, index) => (
-            <MotionReveal key={service.title} delay={index * 0.04}>
-              <ServiceCard {...service} />
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {solutionCategories.slice(0, 6).map((solution, index) => (
+            <MotionReveal key={solution.slug} delay={index * 0.04}>
+              <ExpandableCard
+                icon={iconMap[solution.iconKey]}
+                title={solution.title}
+                summary={solution.summary}
+                action={{
+                  label: "Open Solution",
+                  href: `/solutions/${solution.slug}`,
+                }}
+              >
+                <div className="space-y-5">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                      Business impact
+                    </p>
+                    <p className="mt-2 text-sm leading-6 text-slate-700">
+                      {solution.impact}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+                      Practical outcome
+                    </p>
+                    <p className="mt-2 text-sm font-medium leading-6 text-slate-950">
+                      {solution.outcome}
+                    </p>
+                  </div>
+                </div>
+              </ExpandableCard>
             </MotionReveal>
           ))}
         </div>
 
         <MotionReveal delay={0.08} className="mt-12">
-          <div className="flex flex-col gap-4 border-t border-slate-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="text-sm font-semibold text-slate-950">
-                Need the fastest read on fit?
-              </p>
-              <p className="mt-2 text-sm leading-6 text-slate-600">
-                The interactive assessment is the lightest way to surface likely
-                constraints before scoping deeper work.
+          <div className="grid gap-5 border-t border-slate-200 pt-8 md:grid-cols-3">
+            <div className="flex items-center gap-3 text-slate-700">
+              <BarChart3 className="h-4 w-4 text-sky-600" />
+              <p className="text-sm font-medium text-slate-950">
+                Less reporting guesswork
               </p>
             </div>
-            <a
-              href="/assessment"
-              className="inline-flex items-center justify-center rounded-full bg-slate-950 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-slate-800"
-            >
-              Take the Assessment
-            </a>
+            <div className="flex items-center gap-3 text-slate-700">
+              <GitBranch className="h-4 w-4 text-sky-600" />
+              <p className="text-sm font-medium text-slate-950">
+                Clearer ownership
+              </p>
+            </div>
+            <div className="flex items-center gap-3 text-slate-700">
+              <ClipboardCheck className="h-4 w-4 text-sky-600" />
+              <p className="text-sm font-medium text-slate-950">
+                More reliable execution control
+              </p>
+            </div>
           </div>
         </MotionReveal>
       </div>

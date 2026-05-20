@@ -91,10 +91,10 @@ function Hero() {
               </a>
 
               <a
-                href="#deliverables"
+                href="#solutions"
                 className="rounded-full border border-slate-300 px-6 py-3.5 text-sm font-medium text-slate-900 transition hover:bg-white"
               >
-                Review Deliverables
+                Explore Solutions
               </a>
             </div>
 

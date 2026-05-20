@@ -1,0 +1,80 @@
+import { useId, useState } from "react";
+import { ChevronDown } from "lucide-react";
+
+function ExpandableCard({
+  icon,
+  eyebrow,
+  title,
+  summary,
+  children,
+  className = "",
+  defaultOpen = false,
+  action,
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  const contentId = useId();
+  const CardIcon = icon;
+
+  return (
+    <article
+      className={`group h-full rounded-[24px] bg-white/70 p-5 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_62px_rgba(15,23,42,0.08)] sm:p-6 ${className}`}
+    >
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={contentId}
+        onClick={() => setOpen((current) => !current)}
+        className="flex w-full items-start gap-4 text-left"
+      >
+        {CardIcon && (
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-600 ring-1 ring-sky-100">
+            <CardIcon className="h-5 w-5" />
+          </span>
+        )}
+
+        <span className="min-w-0 flex-1">
+          {eyebrow && (
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">
+              {eyebrow}
+            </span>
+          )}
+          <span className="mt-2 block text-xl font-semibold leading-7 tracking-normal text-slate-950">
+            {title}
+          </span>
+          <span className="mt-3 block text-sm leading-6 text-slate-600">
+            {summary}
+          </span>
+        </span>
+
+        <span
+          className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-500 transition duration-300 group-hover:bg-white/70 group-hover:text-slate-950 ${
+            open ? "rotate-180 bg-white/70 text-slate-950" : ""
+          }`}
+        >
+          <ChevronDown className="h-4 w-4" />
+        </span>
+      </button>
+
+      <div
+        id={contentId}
+        className={`grid transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="mt-6 border-t border-slate-200 pt-5">{children}</div>
+          {action && (
+            <a
+              href={action.href}
+              className="mt-6 inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-900 transition hover:bg-white"
+            >
+              {action.label}
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export default ExpandableCard;
