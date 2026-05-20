@@ -74,12 +74,10 @@ function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-slate-200/80 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`vg-nav-material sticky top-0 z-50 border-b transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         hidden ? "-translate-y-full" : "translate-y-0"
       } ${
-        scrolled || menuOpen || solutionsOpen
-          ? "bg-stone-50/86 shadow-[0_18px_55px_rgba(15,23,42,0.07)] backdrop-blur-xl"
-          : "bg-stone-50/58 backdrop-blur-md"
+        scrolled || menuOpen || solutionsOpen ? "vg-nav-material-raised" : ""
       }`}
     >
       <div className="mx-auto flex min-h-[70px] w-[min(1120px,92%)] items-center justify-between gap-5">
@@ -132,7 +130,7 @@ function Navbar() {
 
             {solutionsOpen && (
               <div className="absolute left-1/2 top-full z-50 w-[min(520px,92vw)] -translate-x-1/2 pt-5">
-                <div className="rounded-[24px] border border-slate-200/80 bg-stone-50/86 p-3 shadow-[0_18px_55px_rgba(15,23,42,0.07)] backdrop-blur-xl">
+                <div className="vg-nav-material vg-nav-material-raised rounded-[24px] border p-3">
                   <div className="grid gap-1 sm:grid-cols-2">
                     {solutionCategories.map((solution) => (
                       <a
@@ -210,7 +208,7 @@ function Navbar() {
 
       <div
         aria-hidden={!menuOpen}
-        className={`grid border-t border-slate-200/80 bg-stone-50/86 shadow-[0_18px_55px_rgba(15,23,42,0.07)] backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+        className={`vg-nav-material vg-nav-material-raised grid border-t transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
           menuOpen
             ? "visible grid-rows-[1fr] opacity-100"
             : "invisible grid-rows-[0fr] opacity-0"

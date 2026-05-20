@@ -277,28 +277,20 @@ function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-slate-800 bg-slate-950 pt-20 text-white md:pt-24 lg:pt-28"
+      className="relative overflow-hidden border-b border-slate-200 bg-stone-50 pt-20 md:pt-24 lg:pt-28"
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(circle_at_18%_10%,rgba(14,165,233,0.14),transparent_34%),linear-gradient(135deg,#020617_0%,#0f172a_58%,#082f49_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/40 to-transparent"
-      />
       <div className="relative mx-auto w-[min(1100px,92%)] pb-24 md:pb-28 lg:pb-32">
         <div className="grid gap-16 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
           <MotionReveal>
-            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-sky-300">
+            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-slate-500">
               Operational Bottleneck Assessment & Systems Execution
             </p>
 
-            <h1 className="max-w-3xl text-4xl font-semibold leading-[1.04] tracking-normal text-white sm:text-5xl lg:text-7xl">
+            <h1 className="max-w-3xl text-4xl font-semibold leading-[1.04] tracking-normal text-slate-950 sm:text-5xl lg:text-7xl">
               Resolve the bottlenecks that make operations hard to scale.
             </h1>
 
-            <p className="mt-8 max-w-2xl text-[17px] leading-8 text-slate-300 md:text-xl">
+            <p className="mt-8 max-w-2xl text-[17px] leading-8 text-slate-600 md:text-xl">
               Visible Gap helps staffing, workforce, and growing organizations
               identify the ownership gaps, manual handoffs, fragmented systems,
               and unreliable reporting that slow execution and weaken leadership
@@ -308,43 +300,43 @@ function Hero() {
             <div className="mt-10 flex flex-wrap gap-4">
               <a
                 href="#assessment"
-                className="rounded-full bg-slate-50 px-6 py-3.5 text-sm font-medium text-slate-950 transition hover:bg-slate-100"
+                className="rounded-full bg-slate-950 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-slate-800"
               >
                 Identify Operational Bottlenecks
               </a>
 
               <a
                 href="#solutions"
-                className="rounded-full border border-white/25 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-white/10"
+                className="rounded-full border border-slate-300 px-6 py-3.5 text-sm font-medium text-slate-900 transition hover:bg-white"
               >
                 Explore Solutions
               </a>
             </div>
 
             <div className="mt-14 grid max-w-2xl gap-8 sm:grid-cols-2">
-              <MotionReveal delay={0.08} y={16} className="border-t border-white/15 pt-5">
-                <div className="flex items-center gap-2 text-sky-300">
+              <MotionReveal delay={0.08} y={16} className="border-t border-slate-200 pt-5">
+                <div className="flex items-center gap-2 text-sky-600">
                   <BriefcaseBusiness className="h-4 w-4" />
-                  <span className="text-sm font-medium text-white">
+                  <span className="text-sm font-medium text-slate-950">
                     Staffing & workforce operators
                   </span>
                 </div>
 
-                <p className="mt-3 text-sm leading-7 text-slate-300">
+                <p className="mt-3 text-sm leading-7 text-slate-600">
                   ATS/VMS reconciliation, onboarding delays, recruiter/admin
                   duplication, account health reporting, and escalation ownership.
                 </p>
               </MotionReveal>
 
-              <MotionReveal delay={0.14} y={16} className="border-t border-white/15 pt-5">
-                <div className="flex items-center gap-2 text-sky-300">
+              <MotionReveal delay={0.14} y={16} className="border-t border-slate-200 pt-5">
+                <div className="flex items-center gap-2 text-sky-600">
                   <MonitorCheck className="h-4 w-4" />
-                  <span className="text-sm font-medium text-white">
+                  <span className="text-sm font-medium text-slate-950">
                     Scaling owner-led teams
                   </span>
                 </div>
 
-                <p className="mt-3 text-sm leading-7 text-slate-300">
+                <p className="mt-3 text-sm leading-7 text-slate-600">
                   For 10-150 employee organizations where spreadsheet dependency,
                   tool sprawl, and informal ownership are starting to break execution.
                 </p>
