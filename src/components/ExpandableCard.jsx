@@ -94,7 +94,9 @@ function ExpandableCard({
   return (
     <article
       ref={cardRef}
-      className={`vg-card-geometry vg-glass group h-full rounded-[24px] p-5 transition duration-300 hover:-translate-y-0.5 hover:bg-white/72 hover:shadow-[0_20px_56px_rgba(15,23,42,0.07)] ${className}`}
+      className={`vg-card-geometry vg-glass group self-start overflow-hidden rounded-[24px] p-5 transition duration-300 hover:-translate-y-0.5 hover:bg-white/72 hover:shadow-[0_20px_56px_rgba(15,23,42,0.07)] ${
+        open ? "h-auto" : "h-[var(--vg-card-collapsed-height)]"
+      } ${className}`}
     >
       <button
         type="button"
@@ -115,10 +117,10 @@ function ExpandableCard({
               {eyebrow}
             </span>
           )}
-          <span className="mt-2 block text-xl font-semibold leading-7 tracking-normal text-slate-950">
+          <span className="vg-card-title mt-2 block text-xl font-semibold leading-7 tracking-normal text-slate-950">
             {title}
           </span>
-          <span className="mt-2 block text-sm leading-6 text-slate-600">
+          <span className="vg-card-summary mt-2 block text-sm leading-6 text-slate-600">
             {summary}
           </span>
         </span>

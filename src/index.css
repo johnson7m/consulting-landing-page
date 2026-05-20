@@ -61,7 +61,23 @@ body {
 }
 
 .vg-card-geometry {
-  min-height: 184px;
+  --vg-card-collapsed-height: 244px;
+  min-height: var(--vg-card-collapsed-height);
+}
+
+.vg-card-title,
+.vg-card-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.vg-card-title {
+  -webkit-line-clamp: 2;
+}
+
+.vg-card-summary {
+  -webkit-line-clamp: 3;
 }
 
 .vg-nav-material {
@@ -93,7 +109,7 @@ body {
 
 @media (min-width: 640px) {
   .vg-card-geometry {
-    min-height: 196px;
+    --vg-card-collapsed-height: 236px;
   }
 }
 

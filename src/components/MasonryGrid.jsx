@@ -18,11 +18,6 @@ function resolveColumnCount(columns) {
 function MasonryGrid({ children, className = "", columns = "md:columns-2 lg:columns-3" }) {
   const [columnCount, setColumnCount] = useState(() => resolveColumnCount(columns));
   const childArray = Children.toArray(children);
-  const columnBuckets = Array.from({ length: columnCount }, () => []);
-
-  childArray.forEach((child, index) => {
-    columnBuckets[index % columnCount].push(child);
-  });
 
   useEffect(() => {
     let frame = 0;
@@ -44,16 +39,12 @@ function MasonryGrid({ children, className = "", columns = "md:columns-2 lg:colu
 
   return (
     <div
-      className={`grid gap-5 ${className}`}
+      className={`grid items-start gap-5 ${className}`}
       style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}
     >
-      {columnBuckets.map((bucket, columnIndex) => (
-        <div key={columnIndex} className="flex min-w-0 flex-col gap-5">
-          {bucket.map((child) => (
-            <div key={child.key} className="min-w-0">
-              {child}
-            </div>
-          ))}
+      {childArray.map((child) => (
+        <div key={child.key} className="min-w-0 self-start">
+          {child}
         </div>
       ))}
     </div>
