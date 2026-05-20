@@ -1,5 +1,7 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
+
+const CARD_OPEN_EVENT = "visible-gap-card-opened";
 
 function ExpandableCard({
   icon,
@@ -13,17 +15,92 @@ function ExpandableCard({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const contentId = useId();
+  const cardId = useId();
+  const cardRef = useRef(null);
+  const openScrollYRef = useRef(0);
   const CardIcon = icon;
+
+  const toggleOpen = () => {
+    if (open) {
+      setOpen(false);
+      return;
+    }
+
+    window.dispatchEvent(
+      new CustomEvent(CARD_OPEN_EVENT, {
+        detail: { id: cardId },
+      }),
+    );
+    openScrollYRef.current = window.scrollY;
+    setOpen(true);
+  };
+
+  useEffect(() => {
+    const onCardOpened = (event) => {
+      if (event.detail?.id !== cardId) {
+        setOpen(false);
+      }
+    };
+
+    const onRouteContextChange = () => setOpen(false);
+
+    window.addEventListener(CARD_OPEN_EVENT, onCardOpened);
+    window.addEventListener("popstate", onRouteContextChange);
+    window.addEventListener("hashchange", onRouteContextChange);
+
+    return () => {
+      window.removeEventListener(CARD_OPEN_EVENT, onCardOpened);
+      window.removeEventListener("popstate", onRouteContextChange);
+      window.removeEventListener("hashchange", onRouteContextChange);
+    };
+  }, [cardId]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+
+    let ticking = false;
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+
+      window.requestAnimationFrame(() => {
+        const scrollDistance = Math.abs(window.scrollY - openScrollYRef.current);
+        if (scrollDistance > 420) {
+          setOpen(false);
+        }
+        ticking = false;
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.12) {
+          setOpen(false);
+        }
+      },
+      { threshold: [0, 0.12] },
+    );
+
+    if (cardRef.current) observer.observe(cardRef.current);
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [open]);
 
   return (
     <article
+      ref={cardRef}
       className={`group h-full rounded-[24px] bg-white/70 p-5 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_62px_rgba(15,23,42,0.08)] sm:p-6 ${className}`}
     >
       <button
         type="button"
         aria-expanded={open}
         aria-controls={contentId}
-        onClick={() => setOpen((current) => !current)}
+        onClick={toggleOpen}
         className="flex w-full items-start gap-4 text-left"
       >
         {CardIcon && (

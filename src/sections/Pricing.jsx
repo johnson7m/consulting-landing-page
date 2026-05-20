@@ -1,5 +1,6 @@
 import MotionReveal from "../components/MotionReveal";
 import ExpandableCard from "../components/ExpandableCard";
+import MasonryGrid from "../components/MasonryGrid";
 import { pricingDeliverables } from "../data/siteContent";
 import { iconMap } from "../utils/iconMap.jsx";
 import { CircleCheckBig } from "lucide-react";
@@ -35,16 +36,15 @@ function ScopeNote() {
   );
 }
 
-function PricingCard({ item, defaultOpen }) {
+function PricingCard({ item }) {
   return (
-    <div className="pricing-shine-card h-full overflow-hidden rounded-[28px]">
+    <div className="pricing-shine-card relative isolate h-full overflow-hidden rounded-[28px]">
       <ExpandableCard
         icon={iconMap[item.iconKey]}
         eyebrow={item.label}
         title={item.title}
         summary={item.summary}
-        defaultOpen={defaultOpen}
-        className="h-full rounded-[28px] bg-transparent shadow-none ring-0"
+        className="relative z-10 h-full rounded-[28px] bg-transparent shadow-none ring-0"
       >
         <p className="text-2xl font-semibold text-slate-950">{item.price}</p>
 
@@ -112,13 +112,13 @@ function Pricing() {
           </MotionReveal>
         </div>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <MasonryGrid className="mt-14" columns="md:columns-2 lg:columns-3">
           {pricingDeliverables.map((item, index) => (
             <MotionReveal key={item.title} delay={index * 0.04}>
-              <PricingCard item={item} defaultOpen={index === 0} />
+              <PricingCard item={item} />
             </MotionReveal>
           ))}
-        </div>
+        </MasonryGrid>
 
         <MotionReveal delay={0.1} className="mt-12">
           <div className="flex flex-col gap-4 border-t border-slate-200 pt-8 sm:flex-row sm:items-center sm:justify-between">

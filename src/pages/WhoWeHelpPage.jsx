@@ -1,5 +1,6 @@
 import MotionReveal from "../components/MotionReveal";
 import ExpandableCard from "../components/ExpandableCard";
+import MasonryGrid from "../components/MasonryGrid";
 import Footer from "../sections/Footer";
 import { audiences } from "../data/siteContent";
 import { iconMap } from "../utils/iconMap.jsx";
@@ -55,7 +56,7 @@ function WhoWeHelpPage() {
 
         <section className="py-20 md:py-28">
           <div className="mx-auto w-[min(1100px,92%)]">
-            <div className="grid gap-5 lg:grid-cols-2">
+            <MasonryGrid columns="lg:columns-2">
               {audiences.map((audience, index) => (
                 <MotionReveal key={audience.title} delay={index * 0.05}>
                   <ExpandableCard
@@ -63,7 +64,6 @@ function WhoWeHelpPage() {
                     eyebrow={audience.eyebrow}
                     title={audience.title}
                     summary={audience.summary}
-                    defaultOpen={index === 0}
                   >
                     <div className="grid gap-7 sm:grid-cols-2">
                       <div>
@@ -82,7 +82,7 @@ function WhoWeHelpPage() {
                   </ExpandableCard>
                 </MotionReveal>
               ))}
-            </div>
+            </MasonryGrid>
 
             <MotionReveal delay={0.08} className="mt-16">
               <div className="grid gap-10 rounded-[32px] bg-white/70 p-6 shadow-[0_22px_70px_rgba(15,23,42,0.07)] ring-1 ring-slate-200 backdrop-blur-xl md:p-8 lg:grid-cols-[0.85fr_1.15fr]">

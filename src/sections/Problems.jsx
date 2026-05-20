@@ -1,5 +1,6 @@
 import MotionReveal from "../components/MotionReveal";
 import ExpandableCard from "../components/ExpandableCard";
+import MasonryGrid from "../components/MasonryGrid";
 import { audiences, problems } from "../data/siteContent";
 import { iconMap } from "../utils/iconMap.jsx";
 
@@ -41,20 +42,19 @@ function Problems() {
           </MotionReveal>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
+        <MasonryGrid className="mt-12" columns="md:columns-2">
           {problems.map((problem, index) => (
             <MotionReveal key={problem.title} delay={index * 0.04}>
               <ExpandableCard
                 icon={iconMap[problem.iconKey]}
                 title={problem.title}
                 summary={problem.summary}
-                defaultOpen={index === 0}
               >
                 <DetailList items={problem.details} />
               </ExpandableCard>
             </MotionReveal>
           ))}
-        </div>
+        </MasonryGrid>
 
         <div id="who" className="mt-20 scroll-mt-28">
           <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">

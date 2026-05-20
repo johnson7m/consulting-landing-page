@@ -25,7 +25,7 @@ function Contact() {
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
                 <a
                   href="/assessment"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-medium text-slate-950 transition hover:bg-slate-100"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/75 bg-[linear-gradient(135deg,#ffffff_0%,#f8fafc_54%,#e0f2fe_100%)] px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_16px_34px_rgba(14,165,233,0.12)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.96),0_20px_42px_rgba(14,165,233,0.16)] active:translate-y-0"
                 >
                   <ClipboardCheck className="h-4 w-4" />
                   Spot The Gap

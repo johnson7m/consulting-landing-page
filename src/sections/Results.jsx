@@ -1,5 +1,6 @@
 import MotionReveal from "../components/MotionReveal";
 import ExpandableCard from "../components/ExpandableCard";
+import MasonryGrid from "../components/MasonryGrid";
 import { results } from "../data/siteContent";
 import { iconMap } from "../utils/iconMap.jsx";
 import { FileSpreadsheet, LayoutDashboard, UsersRound } from "lucide-react";
@@ -64,7 +65,7 @@ function Results() {
           </MotionReveal>
         </div>
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+        <MasonryGrid className="mt-12" columns="lg:columns-2">
           {results.map((result, index) => (
             <MotionReveal key={result.title} delay={index * 0.05}>
               <ExpandableCard
@@ -86,7 +87,7 @@ function Results() {
               </ExpandableCard>
             </MotionReveal>
           ))}
-        </div>
+        </MasonryGrid>
 
         <MotionReveal delay={0.08} className="mt-12 grid gap-5 sm:grid-cols-2">
           <OutcomeStat

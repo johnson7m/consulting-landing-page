@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown } from "lucide-react";
 import logoMark from "../assets/no-backgroudn-logo.png";
 import { solutionCategories } from "../data/siteContent";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileView, setMobileView] = useState("main");
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -67,17 +68,18 @@ function Navbar() {
 
   const closeMenus = () => {
     setMenuOpen(false);
+    setMobileView("main");
     setSolutionsOpen(false);
   };
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`sticky top-0 z-50 border-b border-slate-200/80 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         hidden ? "-translate-y-full" : "translate-y-0"
       } ${
         scrolled || menuOpen || solutionsOpen
-          ? "border-slate-200/80 bg-stone-50/82 shadow-[0_18px_55px_rgba(15,23,42,0.07)] backdrop-blur-xl"
-          : "border-transparent bg-transparent"
+          ? "bg-stone-50/86 shadow-[0_18px_55px_rgba(15,23,42,0.07)] backdrop-blur-xl"
+          : "bg-stone-50/58 backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex min-h-[70px] w-[min(1120px,92%)] items-center justify-between gap-5">
@@ -193,6 +195,7 @@ function Navbar() {
           aria-expanded={menuOpen}
           onClick={() => {
             setHidden(false);
+            if (menuOpen) setMobileView("main");
             setMenuOpen((prev) => !prev);
           }}
           className="inline-flex h-10 w-10 items-center justify-center text-slate-950 transition hover:text-sky-600 active:scale-95 lg:hidden"
@@ -207,61 +210,107 @@ function Navbar() {
 
       {menuOpen && (
         <div className="border-t border-slate-200/80 bg-stone-50/95 backdrop-blur-xl lg:hidden">
-          <nav className="mx-auto flex w-[min(1120px,92%)] flex-col gap-1 py-4">
-            <a
-              href="/who-we-help"
-              onClick={closeMenus}
-              className="rounded-2xl px-2 py-3 text-sm font-medium text-slate-700 transition hover:text-slate-950"
+          <nav className="mx-auto w-[min(1120px,92%)] overflow-hidden py-4">
+            <div
+              className={`transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                mobileView === "main"
+                  ? "translate-x-0 opacity-100"
+                  : "-translate-x-4 opacity-0"
+              }`}
             >
-              Who We Help
-            </a>
-
-            <div className="py-2">
-              <p className="px-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-                Our Solutions
-              </p>
-              <div className="mt-2 grid gap-1">
-                {solutionCategories.map((solution) => (
+              {mobileView === "main" && (
+                <div className="flex flex-col gap-1">
                   <a
-                    key={solution.slug}
-                    href={`/solutions/${solution.slug}`}
+                    href="/who-we-help"
                     onClick={closeMenus}
-                    className="rounded-2xl px-2 py-2.5 text-sm font-medium text-slate-700 transition hover:text-slate-950"
+                    className="rounded-2xl px-2 py-3 text-base font-medium text-slate-800 transition hover:text-slate-950"
                   >
-                    {solution.navLabel}
+                    Who We Help
                   </a>
-                ))}
-                <a
-                  href="/pricing"
-                  onClick={closeMenus}
-                  className="rounded-2xl px-2 py-2.5 text-sm font-medium text-slate-700 transition hover:text-slate-950"
-                >
-                  Pricing
-                </a>
-              </div>
+                  <button
+                    type="button"
+                    onClick={() => setMobileView("solutions")}
+                    className="flex items-center justify-between rounded-2xl px-2 py-3 text-left text-base font-medium text-slate-800 transition hover:text-slate-950"
+                  >
+                    <span>Our Solutions</span>
+                    <ArrowRight className="h-4 w-4 text-slate-400" />
+                  </button>
+                  <a
+                    href="/assessment"
+                    onClick={closeMenus}
+                    className="rounded-2xl px-2 py-3 text-base font-medium text-slate-800 transition hover:text-slate-950"
+                  >
+                    Spot The Gap
+                  </a>
+                  <a
+                    href="/our-story"
+                    onClick={closeMenus}
+                    className="rounded-2xl px-2 py-3 text-base font-medium text-slate-800 transition hover:text-slate-950"
+                  >
+                    Our Story
+                  </a>
+                  <a
+                    href="/talk-with-us"
+                    onClick={closeMenus}
+                    className="mt-3 inline-flex self-start rounded-full bg-slate-950 px-5 py-3 text-sm font-medium text-white transition hover:bg-slate-800"
+                  >
+                    Talk With Us
+                  </a>
+                </div>
+              )}
             </div>
 
-            <a
-              href="/assessment"
-              onClick={closeMenus}
-              className="rounded-2xl px-2 py-3 text-sm font-medium text-slate-700 transition hover:text-slate-950"
+            <div
+              className={`transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                mobileView === "solutions"
+                  ? "translate-x-0 opacity-100"
+                  : "translate-x-4 opacity-0"
+              }`}
             >
-              Spot The Gap
-            </a>
-            <a
-              href="/our-story"
-              onClick={closeMenus}
-              className="rounded-2xl px-2 py-3 text-sm font-medium text-slate-700 transition hover:text-slate-950"
-            >
-              Our Story
-            </a>
-            <a
-              href="/talk-with-us"
-              onClick={closeMenus}
-              className="mt-2 inline-flex self-start rounded-full bg-slate-950 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-800"
-            >
-              Talk With Us
-            </a>
+              {mobileView === "solutions" && (
+                <div className="flex flex-col gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setMobileView("main")}
+                    className="mb-2 inline-flex items-center gap-2 self-start rounded-full border border-slate-200 bg-white/60 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-white hover:text-slate-950"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                    Back
+                  </button>
+                  <a
+                    href="/solutions"
+                    onClick={closeMenus}
+                    className="rounded-2xl px-2 py-3 text-base font-semibold text-slate-950 transition hover:text-sky-700"
+                  >
+                    Solutions Overview
+                  </a>
+                  {solutionCategories.map((solution) => (
+                    <a
+                      key={solution.slug}
+                      href={`/solutions/${solution.slug}`}
+                      onClick={closeMenus}
+                      className="rounded-2xl px-2 py-3 transition hover:text-slate-950"
+                    >
+                      <span className="block text-base font-medium text-slate-800">
+                        {solution.navLabel}
+                      </span>
+                      <span className="mt-1 block text-sm leading-6 text-slate-500">
+                        {solution.summary}
+                      </span>
+                    </a>
+                  ))}
+                  <div className="mt-3 border-t border-slate-200 pt-3">
+                    <a
+                      href="/pricing"
+                      onClick={closeMenus}
+                      className="inline-flex rounded-full bg-slate-950 px-5 py-3 text-sm font-medium text-white transition hover:bg-slate-800"
+                    >
+                      View Pricing
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
           </nav>
         </div>
       )}

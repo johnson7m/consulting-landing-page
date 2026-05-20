@@ -1,5 +1,6 @@
 import MotionReveal from "../components/MotionReveal";
 import ExpandableCard from "../components/ExpandableCard";
+import MasonryGrid from "../components/MasonryGrid";
 import Footer from "../sections/Footer";
 import { solutionCategories } from "../data/siteContent";
 import { iconMap } from "../utils/iconMap.jsx";
@@ -29,7 +30,7 @@ function SolutionsPage() {
 
         <section className="py-20 md:py-28">
           <div className="mx-auto w-[min(1100px,92%)]">
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <MasonryGrid columns="md:columns-2 lg:columns-3">
               {solutionCategories.map((solution, index) => (
                 <MotionReveal key={solution.slug} delay={index * 0.04}>
                   <ExpandableCard
@@ -67,7 +68,7 @@ function SolutionsPage() {
                   </ExpandableCard>
                 </MotionReveal>
               ))}
-            </div>
+            </MasonryGrid>
 
             <MotionReveal delay={0.1} className="mt-12">
               <div className="flex flex-col gap-4 border-t border-slate-200 pt-8 sm:flex-row sm:items-center sm:justify-between">

@@ -16,15 +16,35 @@ function TimelineItem({ year, title, text }) {
   );
 }
 
-function FounderCard({ name, role, detail }) {
+function FounderCard({ name, role, detail, featured = false }) {
   return (
-    <div className="group relative overflow-hidden rounded-[28px] bg-white/70 p-5 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 backdrop-blur-xl">
-      <div className="aspect-[4/3] rounded-[22px] bg-gradient-to-br from-slate-100 via-white to-sky-50 ring-1 ring-slate-200" />
-      <div className="mt-5">
-        <p className="text-xl font-semibold text-slate-950">{name}</p>
-        <p className="mt-1 text-sm text-slate-500">{role}</p>
+    <div
+      className={`group relative overflow-hidden rounded-[28px] bg-white/70 p-5 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 backdrop-blur-xl ${
+        featured ? "lg:col-span-2 lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:gap-6" : ""
+      }`}
+    >
+      <div
+        className={`rounded-[22px] bg-gradient-to-br from-slate-100 via-white to-sky-50 ring-1 ring-slate-200 ${
+          featured ? "aspect-[16/10] lg:aspect-auto" : "aspect-[4/3]"
+        }`}
+      />
+      <div className={featured ? "mt-5 lg:mt-0" : "mt-5"}>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-600">
+          {role}
+        </p>
+        <p className="mt-3 text-xl font-semibold text-slate-950">{name}</p>
+        {featured && (
+          <p className="mt-3 text-sm leading-7 text-slate-600">
+            The founder role anchors the operational point of view, delivery
+            standards, and systems methodology behind Visible Gap.
+          </p>
+        )}
       </div>
-      <div className="mt-5 grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100">
+      <div
+        className={`grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100 ${
+          featured ? "mt-5 lg:col-start-2" : "mt-5"
+        }`}
+      >
         <div className="overflow-hidden">
           <p className="border-t border-slate-200 pt-4 text-sm leading-7 text-slate-600">
             {detail}
@@ -132,13 +152,19 @@ function StoryPage() {
                 <div className="grid gap-5 sm:grid-cols-2">
                   <FounderCard
                     name="Founder"
-                    role="Operations systems partner"
+                    role="Founder"
                     detail="Focused on translating messy operating reality into clearer ownership, reporting, workflow logic, and implementation priorities."
+                    featured
                   />
                   <FounderCard
-                    name="Founder"
-                    role="Workflow and reporting strategy"
+                    name="Co-Founder"
+                    role="Co-Founder"
                     detail="Focused on surfacing the bottlenecks that sit between tools, team behavior, accountability, and leadership visibility."
+                  />
+                  <FounderCard
+                    name="Co-Founder"
+                    role="Co-Founder"
+                    detail="Focused on helping translate diagnosis into pragmatic next steps leaders and operators can actually execute."
                   />
                 </div>
               </div>
