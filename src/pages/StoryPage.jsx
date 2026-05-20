@@ -58,7 +58,7 @@ function FounderCard({ name, role, summary, detail, open, onToggle }) {
   return (
     <div
       className={`vg-glass group relative flex min-h-[430px] flex-col overflow-hidden rounded-[28px] p-5 transition duration-300 md:min-h-[438px] ${
-        open ? "ring-1 ring-sky-200/80" : ""
+        open ? "ring-1 ring-sky-200/80 md:ring-0" : ""
       }`}
     >
       <div className="aspect-[4/3] rounded-[22px] bg-gradient-to-br from-slate-100 via-white to-sky-50 ring-1 ring-slate-200" />
@@ -73,7 +73,9 @@ function FounderCard({ name, role, summary, detail, open, onToggle }) {
       </div>
       <div
         className={`mt-5 grid transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:grid-rows-[1fr] md:group-hover:opacity-100 md:group-focus-within:grid-rows-[1fr] md:group-focus-within:opacity-100 ${
-          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+          open
+            ? "grid-rows-[1fr] opacity-100 md:grid-rows-[0fr] md:opacity-0"
+            : "grid-rows-[0fr] opacity-0"
         }`}
       >
         <div className="overflow-hidden">
@@ -86,7 +88,7 @@ function FounderCard({ name, role, summary, detail, open, onToggle }) {
         type="button"
         aria-expanded={open}
         onClick={onToggle}
-        className="absolute inset-0 cursor-pointer md:cursor-default"
+        className="absolute inset-0 cursor-pointer md:pointer-events-none md:cursor-default"
         aria-label={`Reveal details for ${name}`}
       />
     </div>
@@ -167,6 +169,13 @@ function StoryPage() {
   ];
 
   const toggleFounder = (index) => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(min-width: 768px)").matches
+    ) {
+      return;
+    }
+
     setExpandedFounder((current) => {
       const next = current === index ? null : index;
 
@@ -237,8 +246,8 @@ function StoryPage() {
             </MotionReveal>
 
             <MotionReveal delay={0.1} className="mt-20">
-              <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-                <div>
+              <div>
+                <div className="max-w-3xl">
                   <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">
                     Founders
                   </p>
@@ -251,7 +260,7 @@ function StoryPage() {
                   </p>
                 </div>
 
-                <div className="-mx-[4vw] flex snap-x snap-mandatory items-start gap-5 overflow-x-auto overscroll-x-contain scroll-smooth px-[4vw] pb-3 [scrollbar-width:none] md:mx-0 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
+                <div className="-mx-[4vw] mt-10 flex snap-x snap-mandatory items-start gap-5 overflow-x-auto overscroll-x-contain scroll-smooth px-[4vw] pb-3 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:items-start md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
                   {founders.map((founder, index) => (
                     <div
                       key={`${founder.role}-${index}`}

@@ -130,20 +130,22 @@ function Navbar() {
 
             {solutionsOpen && (
               <div className="absolute left-1/2 top-full z-50 w-[min(520px,92vw)] -translate-x-1/2 pt-5">
-                <div className="vg-nav-material vg-nav-material-raised rounded-[24px] border p-3">
+                <div className="vg-nav-menu-panel rounded-[24px] border p-3">
                   <div className="grid gap-1 sm:grid-cols-2">
                     {solutionCategories.map((solution) => (
                       <a
                         key={solution.slug}
                         href={`/solutions/${solution.slug}`}
                         onClick={closeMenus}
-                        className="group rounded-2xl px-4 py-3 transition hover:bg-white/62 focus:bg-white/62 focus:outline-none"
+                        className="group rounded-2xl px-4 py-3 transition hover:bg-slate-50 focus:bg-slate-50 focus:outline-none"
                       >
                         <span className="block text-sm font-semibold text-slate-950">
                           {solution.navLabel}
                         </span>
-                        <span className="block max-h-0 overflow-hidden text-xs leading-5 text-slate-500 opacity-0 transition-all duration-300 group-hover:mt-1 group-hover:max-h-16 group-hover:opacity-100 group-focus:mt-1 group-focus:max-h-16 group-focus:opacity-100">
-                          {solution.summary}
+                        <span className="block max-h-0 overflow-hidden opacity-0 transition-all duration-300 group-hover:mt-2 group-hover:max-h-24 group-hover:opacity-100 group-focus:mt-2 group-focus:max-h-24 group-focus:opacity-100">
+                          <span className="block rounded-xl bg-slate-100 px-3 py-2 text-xs leading-5 text-slate-600">
+                            {solution.summary}
+                          </span>
                         </span>
                       </a>
                     ))}
@@ -152,7 +154,7 @@ function Navbar() {
                     <a
                       href="/solutions"
                       onClick={closeMenus}
-                      className="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 transition hover:bg-white/62"
+                      className="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 transition hover:bg-slate-50"
                     >
                       Solutions Overview
                     </a>
@@ -208,7 +210,7 @@ function Navbar() {
 
       <div
         aria-hidden={!menuOpen}
-        className={`vg-nav-material vg-nav-material-raised grid border-t transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+        className={`vg-nav-menu-panel grid border-t transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
           menuOpen
             ? "visible grid-rows-[1fr] opacity-100"
             : "invisible grid-rows-[0fr] opacity-0"
