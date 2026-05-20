@@ -19,8 +19,8 @@ function DetailList({ items }) {
 
 function Problems() {
   return (
-    <section id="problems" className="py-20 md:py-28">
-      <div className="mx-auto w-[min(1100px,92%)]">
+    <section id="problems" className="vg-section">
+      <div className="vg-shell">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <MotionReveal>
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">

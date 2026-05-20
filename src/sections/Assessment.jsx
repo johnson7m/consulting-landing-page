@@ -72,9 +72,9 @@ function Assessment() {
   return (
     <section
       id="assessment"
-      className="relative overflow-hidden border-t border-slate-200/80 py-20 md:py-28"
+      className="vg-section relative overflow-hidden border-t border-slate-200/80"
     >
-      <div className="relative z-10 mx-auto w-[min(1100px,92%)]">
+      <div className="vg-shell relative z-10">
         <div className="grid gap-14 lg:grid-cols-[1fr_0.86fr] lg:items-center">
           <MotionReveal>
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">

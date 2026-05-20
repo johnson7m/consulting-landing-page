@@ -89,8 +89,8 @@ function PricingCard({ item }) {
 
 function Pricing() {
   return (
-    <section id="pricing" className="border-t border-slate-200/80 py-20 md:py-28">
-      <div className="mx-auto w-[min(1100px,92%)]">
+    <section id="pricing" className="vg-section border-t border-slate-200/80">
+      <div className="vg-shell">
         <div className="grid gap-12 lg:grid-cols-[1fr_0.72fr] lg:items-end">
           <MotionReveal className="max-w-3xl">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">

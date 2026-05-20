@@ -21,8 +21,8 @@ function OutcomeStat({ icon, title, text }) {
 
 function Results() {
   return (
-    <section id="results" className="py-20 md:py-28">
-      <div className="mx-auto w-[min(1100px,92%)]">
+    <section id="results" className="vg-section">
+      <div className="vg-shell">
         <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
           <MotionReveal className="max-w-3xl">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">

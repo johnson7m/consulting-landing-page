@@ -94,7 +94,7 @@ function ExpandableCard({
   return (
     <article
       ref={cardRef}
-      className={`group h-full min-h-[198px] rounded-[24px] bg-white/64 p-5 shadow-[0_16px_44px_rgba(15,23,42,0.045)] ring-1 ring-slate-200 backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:bg-white/72 hover:shadow-[0_20px_56px_rgba(15,23,42,0.07)] sm:min-h-[212px] ${className}`}
+      className={`vg-card-geometry vg-glass group h-full rounded-[24px] p-5 transition duration-300 hover:-translate-y-0.5 hover:bg-white/72 hover:shadow-[0_20px_56px_rgba(15,23,42,0.07)] ${className}`}
     >
       <button
         type="button"

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import MotionReveal from "../components/MotionReveal";
 import Footer from "../sections/Footer";
 import { ArrowRight } from "lucide-react";
@@ -16,11 +17,48 @@ function TimelineItem({ year, title, text }) {
   );
 }
 
+function EditorialDisclosure({ label, title, text, defaultOpen = false }) {
+  const [open, setOpen] = useState(defaultOpen);
+
+  return (
+    <div className="border-t border-slate-200 pt-5 first:border-t-0 first:pt-0">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+        className="flex w-full items-start justify-between gap-6 text-left"
+      >
+        <span>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sky-600">
+            {label}
+          </span>
+          <span className="mt-2 block text-xl font-semibold tracking-normal text-slate-950">
+            {title}
+          </span>
+        </span>
+        <span className="mt-1 text-2xl font-light leading-none text-sky-600">
+          {open ? "−" : "+"}
+        </span>
+      </button>
+
+      <div
+        className={`grid transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <p className="mt-3 text-sm leading-7 text-slate-600">{text}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function FounderCard({ name, role, detail, featured = false }) {
   return (
     <div
-      className={`group relative min-w-[82%] snap-start overflow-hidden rounded-[28px] bg-white/64 p-5 shadow-[0_16px_44px_rgba(15,23,42,0.045)] ring-1 ring-slate-200 backdrop-blur-xl sm:min-w-[62%] md:min-w-0 ${
-        featured ? "lg:col-span-2 lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:gap-6" : ""
+      className={`vg-glass group relative overflow-hidden rounded-[28px] p-5 ${
+        featured ? "lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:gap-6" : ""
       }`}
     >
       <div
@@ -144,18 +182,12 @@ function StoryPage() {
                 </div>
 
                 <div className="space-y-8">
-                  {missionNotes.map((item) => (
-                    <div key={item.title} className="border-t border-slate-200 pt-5 first:border-t-0 first:pt-0">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sky-600">
-                        {item.label}
-                      </p>
-                      <h3 className="mt-2 text-xl font-semibold tracking-normal text-slate-950">
-                        {item.title}
-                      </h3>
-                      <p className="mt-3 text-sm leading-7 text-slate-600">
-                        {item.text}
-                      </p>
-                    </div>
+                  {missionNotes.map((item, index) => (
+                    <EditorialDisclosure
+                      key={item.title}
+                      {...item}
+                      defaultOpen={index === 0}
+                    />
                   ))}
                 </div>
               </div>
@@ -176,23 +208,27 @@ function StoryPage() {
                   </p>
                 </div>
 
-                <div className="-mx-[4vw] flex snap-x gap-5 overflow-x-auto px-[4vw] pb-3 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
-                  <FounderCard
-                    name="Founder"
-                    role="Founder"
-                    detail="Focused on translating messy operating reality into clearer ownership, reporting, workflow logic, and implementation priorities."
-                    featured
-                  />
-                  <FounderCard
-                    name="Co-Founder"
-                    role="Co-Founder"
-                    detail="Focused on surfacing the bottlenecks that sit between tools, team behavior, accountability, and leadership visibility."
-                  />
-                  <FounderCard
-                    name="Co-Founder"
-                    role="Co-Founder"
-                    detail="Focused on helping translate diagnosis into pragmatic next steps leaders and operators can actually execute."
-                  />
+                <div className="-mx-[4vw] flex snap-x gap-5 overflow-x-auto px-[4vw] pb-3 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-[1.05fr_0.95fr] md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
+                  <div className="min-w-[82%] snap-start sm:min-w-[62%] md:min-w-0">
+                    <FounderCard
+                      name="Founder"
+                      role="Founder"
+                      detail="Focused on translating messy operating reality into clearer ownership, reporting, workflow logic, and implementation priorities."
+                      featured
+                    />
+                  </div>
+                  <div className="flex min-w-[82%] snap-start flex-col gap-5 sm:min-w-[62%] md:min-w-0">
+                    <FounderCard
+                      name="Co-Founder"
+                      role="Co-Founder"
+                      detail="Focused on surfacing the bottlenecks that sit between tools, team behavior, accountability, and leadership visibility."
+                    />
+                    <FounderCard
+                      name="Co-Founder"
+                      role="Co-Founder"
+                      detail="Focused on helping translate diagnosis into pragmatic next steps leaders and operators can actually execute."
+                    />
+                  </div>
                 </div>
               </div>
             </MotionReveal>

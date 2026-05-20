@@ -108,6 +108,7 @@ function DiagnosticCarousel() {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const dragStartXRef = useRef(null);
+  const carouselRef = useRef(null);
   const activeSlide = slides[activeIndex];
   const SignalIcon = activeSlide.icon;
 
@@ -130,7 +131,8 @@ function DiagnosticCarousel() {
 
   return (
     <div
-      className="relative select-none overflow-hidden rounded-[32px] border border-slate-200 bg-white/72 p-5 shadow-[0_28px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl [touch-action:pan-y] sm:p-6"
+      ref={carouselRef}
+      className="vg-glass relative min-h-[570px] cursor-grab select-none overflow-hidden rounded-[32px] p-5 [touch-action:pan-y] active:cursor-grabbing sm:min-h-[548px] sm:p-6 lg:min-h-[568px]"
       onPointerDown={(event) => {
         dragStartXRef.current = event.clientX;
       }}
@@ -139,17 +141,20 @@ function DiagnosticCarousel() {
         const delta = event.clientX - dragStartXRef.current;
         dragStartXRef.current = null;
 
-        if (Math.abs(delta) < 42) return;
+        if (Math.abs(delta) < 42) {
+          const rect = carouselRef.current?.getBoundingClientRect();
+          if (rect && event.target instanceof HTMLElement && event.target.closest("button") === null) {
+            moveSlide(event.clientX > rect.left + rect.width / 2 ? 1 : -1);
+          }
+          return;
+        }
         moveSlide(delta < 0 ? 1 : -1);
       }}
       onPointerCancel={() => {
         dragStartXRef.current = null;
       }}
     >
-      <div
-        aria-hidden="true"
-        className="absolute -right-20 -top-24 h-56 w-56 rounded-full bg-sky-500/10 blur-3xl"
-      />
+      <div aria-hidden="true" className="absolute inset-0 bg-white/24" />
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-500/40 to-transparent"
@@ -172,7 +177,7 @@ function DiagnosticCarousel() {
           </div>
         </div>
 
-        <div className="mt-8 min-h-[360px] rounded-[24px] bg-white/66 p-5 ring-1 ring-slate-200 sm:min-h-[330px] sm:p-6 lg:min-h-[350px]">
+        <div className="mt-8 flex min-h-[360px] flex-col rounded-[24px] border border-slate-200/70 bg-white/52 p-5 backdrop-blur-md sm:min-h-[330px] sm:p-6 lg:min-h-[350px]">
           <div className="flex flex-wrap items-center gap-3">
             <span
               className={`rounded-full px-3 py-1 text-xs font-semibold ${activeSlide.tone.bg} ${activeSlide.tone.text} ring-1 ${activeSlide.tone.ring}`}
@@ -191,7 +196,7 @@ function DiagnosticCarousel() {
             {activeSlide.insight}
           </p>
 
-          <div className="mt-6 grid gap-4">
+          <div className="mt-auto grid gap-4 pt-6">
             {activeSlide.rows.map(([label, value, width]) => (
               <SignalRow
                 key={label}
@@ -214,7 +219,12 @@ function DiagnosticCarousel() {
                 key={slide.label}
                 type="button"
                 aria-label={`Show ${slide.label}`}
-                onClick={() => setActiveIndex(index)}
+                onPointerDown={(event) => event.stopPropagation()}
+                onPointerUp={(event) => event.stopPropagation()}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setActiveIndex(index);
+                }}
                 className={`h-2.5 rounded-full transition-all duration-300 ${
                   activeIndex === index
                     ? "w-8 bg-slate-950"

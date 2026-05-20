@@ -48,8 +48,8 @@ function ServicesVisual() {
 
 function Services() {
   return (
-    <section id="solutions" className="border-t border-slate-200/80 py-20 md:py-28">
-      <div className="mx-auto w-[min(1100px,92%)]">
+    <section id="solutions" className="vg-section border-t border-slate-200/80">
+      <div className="vg-shell">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <MotionReveal>
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">

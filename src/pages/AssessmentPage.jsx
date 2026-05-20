@@ -500,10 +500,10 @@ function AssessmentPage() {
                             key={option.value}
                             type="button"
                             onClick={() => setAnswer(question.id, option.value)}
-                            className={`flex min-h-14 items-center gap-3 rounded-2xl border px-4 py-3 text-left text-sm leading-5 transition md:min-h-[112px] md:flex-col md:items-center md:justify-center md:px-3 md:py-5 md:text-center ${
+                            className={`flex min-h-14 items-center gap-3 rounded-2xl border px-4 py-3 text-left text-sm leading-5 transition md:min-h-0 md:flex-col md:items-center md:justify-start md:rounded-none md:border-x-0 md:border-t-0 md:bg-transparent md:px-1 md:py-3 md:text-center ${
                               selected
-                                ? "border-sky-500 bg-sky-50 text-slate-950 ring-1 ring-sky-100"
-                                : "border-slate-200 bg-stone-50 text-slate-600 hover:border-slate-300 hover:bg-white"
+                                ? "border-sky-500 bg-sky-50 text-slate-950 ring-1 ring-sky-100 md:bg-transparent md:ring-0"
+                                : "border-slate-200 bg-stone-50 text-slate-600 hover:border-slate-300 hover:bg-white md:bg-transparent md:hover:bg-transparent"
                             }`}
                           >
                             <span
@@ -515,7 +515,7 @@ function AssessmentPage() {
                             >
                               {option.value}
                             </span>
-                            <span className="block md:max-w-[8ch] md:text-[13px] md:font-medium md:leading-5">
+                            <span className="block md:max-w-[9ch] md:text-[13px] md:font-medium md:leading-5">
                               {option.label}
                             </span>
                           </button>

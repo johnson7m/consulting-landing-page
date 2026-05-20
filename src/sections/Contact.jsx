@@ -5,7 +5,7 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-slate-800 bg-slate-950 py-24 text-white md:py-32"
+      className="vg-section relative overflow-hidden border-t border-slate-800 bg-slate-950 text-white"
     >
       <div
         aria-hidden="true"
@@ -16,7 +16,7 @@ function Contact() {
         className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-300/40 to-transparent"
       />
 
-      <div className="relative mx-auto w-[min(1100px,92%)]">
+      <div className="vg-shell relative">
         <MotionReveal className="grid gap-10 lg:grid-cols-[1fr_0.75fr] lg:items-end">
           <div>
             <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.24em] text-sky-300">
