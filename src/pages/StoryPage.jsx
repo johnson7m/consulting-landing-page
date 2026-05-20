@@ -54,35 +54,18 @@ function EditorialDisclosure({ label, title, text, defaultOpen = false }) {
   );
 }
 
-function FounderCard({ name, role, detail, featured = false }) {
+function FounderCard({ name, role, summary, detail }) {
   return (
-    <div
-      className={`vg-glass group relative overflow-hidden rounded-[28px] p-5 ${
-        featured ? "lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:gap-6" : ""
-      }`}
-    >
-      <div
-        className={`rounded-[22px] bg-gradient-to-br from-slate-100 via-white to-sky-50 ring-1 ring-slate-200 ${
-          featured ? "aspect-[16/10] lg:aspect-auto" : "aspect-[4/3]"
-        }`}
-      />
-      <div className={featured ? "mt-5 lg:mt-0" : "mt-5"}>
+    <div className="vg-glass group relative overflow-hidden rounded-[28px] p-5">
+      <div className="aspect-[4/3] rounded-[22px] bg-gradient-to-br from-slate-100 via-white to-sky-50 ring-1 ring-slate-200" />
+      <div className="mt-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-600">
           {role}
         </p>
         <p className="mt-3 text-xl font-semibold text-slate-950">{name}</p>
-        {featured && (
-          <p className="mt-3 text-sm leading-7 text-slate-600">
-            The founder role anchors the operational point of view, delivery
-            standards, and systems methodology behind Visible Gap.
-          </p>
-        )}
+        <p className="mt-3 text-sm leading-7 text-slate-600">{summary}</p>
       </div>
-      <div
-        className={`grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100 ${
-          featured ? "mt-5 lg:col-start-2" : "mt-5"
-        }`}
-      >
+      <div className="mt-5 grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100">
         <div className="overflow-hidden">
           <p className="border-t border-slate-200 pt-4 text-sm leading-7 text-slate-600">
             {detail}
@@ -208,24 +191,28 @@ function StoryPage() {
                   </p>
                 </div>
 
-                <div className="-mx-[4vw] flex snap-x gap-5 overflow-x-auto px-[4vw] pb-3 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-[1.05fr_0.95fr] md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
-                  <div className="min-w-[82%] snap-start sm:min-w-[62%] md:min-w-0">
+                <div className="-mx-[4vw] flex snap-x items-start gap-5 overflow-x-auto px-[4vw] pb-3 [scrollbar-width:none] md:mx-0 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
+                  <div className="min-w-[82%] snap-start sm:min-w-[62%] md:min-w-0 md:flex-1">
                     <FounderCard
                       name="Founder"
                       role="Founder"
+                      summary="The founder role anchors the operational point of view, delivery standards, and systems methodology behind Visible Gap."
                       detail="Focused on translating messy operating reality into clearer ownership, reporting, workflow logic, and implementation priorities."
-                      featured
                     />
                   </div>
-                  <div className="flex min-w-[82%] snap-start flex-col gap-5 sm:min-w-[62%] md:min-w-0">
+                  <div className="min-w-[82%] snap-start sm:min-w-[62%] md:min-w-0 md:flex-1">
                     <FounderCard
                       name="Co-Founder"
                       role="Co-Founder"
+                      summary="Supports the operating model with a grounded view of workflow behavior, team accountability, and practical implementation constraints."
                       detail="Focused on surfacing the bottlenecks that sit between tools, team behavior, accountability, and leadership visibility."
                     />
+                  </div>
+                  <div className="min-w-[82%] snap-start sm:min-w-[62%] md:min-w-0 md:flex-1">
                     <FounderCard
                       name="Co-Founder"
                       role="Co-Founder"
+                      summary="Helps translate diagnostic work into clear next steps, usable artifacts, and improvements teams can adopt without unnecessary complexity."
                       detail="Focused on helping translate diagnosis into pragmatic next steps leaders and operators can actually execute."
                     />
                   </div>

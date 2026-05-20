@@ -132,14 +132,14 @@ function Navbar() {
 
             {solutionsOpen && (
               <div className="absolute left-1/2 top-full z-50 w-[min(520px,92vw)] -translate-x-1/2 pt-5">
-                <div className="rounded-[24px] border border-slate-200 bg-stone-50/95 p-3 shadow-[0_24px_70px_rgba(15,23,42,0.12)] backdrop-blur-xl">
+                <div className="rounded-[24px] border border-slate-200/80 bg-stone-50/86 p-3 shadow-[0_18px_55px_rgba(15,23,42,0.07)] backdrop-blur-xl">
                   <div className="grid gap-1 sm:grid-cols-2">
                     {solutionCategories.map((solution) => (
                       <a
                         key={solution.slug}
                         href={`/solutions/${solution.slug}`}
                         onClick={closeMenus}
-                        className="group rounded-2xl px-4 py-3 transition hover:bg-white focus:bg-white focus:outline-none"
+                        className="group rounded-2xl px-4 py-3 transition hover:bg-white/62 focus:bg-white/62 focus:outline-none"
                       >
                         <span className="block text-sm font-semibold text-slate-950">
                           {solution.navLabel}
@@ -154,7 +154,7 @@ function Navbar() {
                     <a
                       href="/solutions"
                       onClick={closeMenus}
-                      className="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 transition hover:bg-white"
+                      className="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 transition hover:bg-white/62"
                     >
                       Solutions Overview
                     </a>
@@ -210,7 +210,7 @@ function Navbar() {
 
       <div
         aria-hidden={!menuOpen}
-        className={`grid border-t border-slate-200/80 bg-stone-50/95 backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+        className={`grid border-t border-slate-200/80 bg-stone-50/86 shadow-[0_18px_55px_rgba(15,23,42,0.07)] backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
           menuOpen
             ? "visible grid-rows-[1fr] opacity-100"
             : "invisible grid-rows-[0fr] opacity-0"

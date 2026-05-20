@@ -6,6 +6,15 @@ html {
   scroll-behavior: smooth;
 }
 
+section[id],
+main [id] {
+  scroll-margin-top: 92px;
+}
+
+#top {
+  scroll-margin-top: 0;
+}
+
 body {
   background: #fafaf9;
   color: #0f172a;

@@ -107,7 +107,9 @@ function DiagnosticCarousel() {
   ];
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const dragStartXRef = useRef(null);
+  const [isLargeViewport, setIsLargeViewport] = useState(() =>
+    typeof window === "undefined" ? false : window.matchMedia("(min-width: 1024px)").matches,
+  );
   const carouselRef = useRef(null);
   const activeSlide = slides[activeIndex];
   const SignalIcon = activeSlide.icon;
@@ -122,36 +124,70 @@ function DiagnosticCarousel() {
   };
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % slides.length);
-    }, 5200);
+    const media = window.matchMedia("(min-width: 1024px)");
+    const onChange = (event) => setIsLargeViewport(event.matches);
 
-    return () => window.clearInterval(interval);
-  }, [slides.length]);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    if (!isLargeViewport) return undefined;
+
+    let ticking = false;
+
+    const updateFromScroll = () => {
+      const carousel = carouselRef.current;
+      const section = carousel?.closest("section");
+      if (!section) {
+        ticking = false;
+        return;
+      }
+
+      const rect = section.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const visible = rect.top < viewportHeight * 0.82 && rect.bottom > viewportHeight * 0.18;
+
+      if (visible) {
+        const range = Math.max(1, rect.height - viewportHeight * 0.35);
+        const progress = Math.min(
+          1,
+          Math.max(0, (viewportHeight * 0.18 - rect.top) / range),
+        );
+        const nextIndex = Math.min(
+          slides.length - 1,
+          Math.floor(progress * slides.length),
+        );
+
+        setActiveIndex(nextIndex);
+      }
+
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateFromScroll);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isLargeViewport, slides.length]);
 
   return (
     <div
       ref={carouselRef}
-      className="vg-glass relative min-h-[570px] cursor-grab select-none overflow-hidden rounded-[32px] p-5 [touch-action:pan-y] active:cursor-grabbing sm:min-h-[548px] sm:p-6 lg:min-h-[568px]"
-      onPointerDown={(event) => {
-        dragStartXRef.current = event.clientX;
-      }}
-      onPointerUp={(event) => {
-        if (dragStartXRef.current === null) return;
-        const delta = event.clientX - dragStartXRef.current;
-        dragStartXRef.current = null;
+      className="vg-glass relative h-[700px] select-none overflow-hidden rounded-[32px] p-5 sm:h-[600px] sm:p-6 lg:h-[568px]"
+      onClick={(event) => {
+        const clickedButton =
+          event.target instanceof HTMLElement && event.target.closest("button");
 
-        if (Math.abs(delta) < 42) {
-          const rect = carouselRef.current?.getBoundingClientRect();
-          if (rect && event.target instanceof HTMLElement && event.target.closest("button") === null) {
-            moveSlide(event.clientX > rect.left + rect.width / 2 ? 1 : -1);
-          }
+        if (isLargeViewport || clickedButton) {
           return;
         }
-        moveSlide(delta < 0 ? 1 : -1);
-      }}
-      onPointerCancel={() => {
-        dragStartXRef.current = null;
+
+        moveSlide(1);
       }}
     >
       <div aria-hidden="true" className="absolute inset-0 bg-white/24" />
@@ -177,7 +213,7 @@ function DiagnosticCarousel() {
           </div>
         </div>
 
-        <div className="mt-8 flex min-h-[360px] flex-col rounded-[24px] border border-slate-200/70 bg-white/52 p-5 backdrop-blur-md sm:min-h-[330px] sm:p-6 lg:min-h-[350px]">
+        <div className="mt-8 flex h-[468px] flex-col rounded-[24px] border border-slate-200/70 bg-white/52 p-5 backdrop-blur-md sm:h-[372px] sm:p-6 lg:h-[350px]">
           <div className="flex flex-wrap items-center gap-3">
             <span
               className={`rounded-full px-3 py-1 text-xs font-semibold ${activeSlide.tone.bg} ${activeSlide.tone.text} ring-1 ${activeSlide.tone.ring}`}
@@ -209,7 +245,7 @@ function DiagnosticCarousel() {
           </div>
         </div>
 
-        <div className="mt-5 flex min-h-[48px] flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-5 flex h-[72px] flex-col justify-between gap-4 sm:h-[48px] sm:flex-row sm:items-center">
           <p className="text-sm font-medium leading-6 text-slate-700">
             <span className="text-slate-950">Next action:</span> {activeSlide.action}
           </p>
@@ -219,8 +255,6 @@ function DiagnosticCarousel() {
                 key={slide.label}
                 type="button"
                 aria-label={`Show ${slide.label}`}
-                onPointerDown={(event) => event.stopPropagation()}
-                onPointerUp={(event) => event.stopPropagation()}
                 onClick={(event) => {
                   event.stopPropagation();
                   setActiveIndex(index);
