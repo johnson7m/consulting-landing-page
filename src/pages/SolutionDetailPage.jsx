@@ -75,7 +75,7 @@ function SolutionDetailPage({ slug }) {
                   <div className="grid gap-4 sm:grid-cols-2">
                     {solution.deliverables.map((item) => (
                       <div key={item} className="flex gap-3 border-t border-slate-200 pt-4">
-                        <CircleCheckBig className="mt-1 h-4 w-4 shrink-0 text-sky-600" />
+                        <CircleCheckBig className="mt-1 h-4 w-4 shrink-0 text-emerald-600" />
                         <p className="text-sm leading-6 text-slate-700">{item}</p>
                       </div>
                     ))}

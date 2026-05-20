@@ -75,7 +75,7 @@ function Assessment() {
       className="relative overflow-hidden border-t border-slate-200/80 py-20 md:py-28"
     >
       <div className="relative z-10 mx-auto w-[min(1100px,92%)]">
-        <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+        <div className="grid gap-14 lg:grid-cols-[1fr_0.86fr] lg:items-center">
           <MotionReveal>
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">
               Operational assessment
@@ -108,7 +108,7 @@ function Assessment() {
           </MotionReveal>
 
           <MotionReveal delay={0.08}>
-            <div className="assessment-scorecard-panel rounded-[28px] bg-stone-50 p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] ring-1 ring-slate-200">
+            <div className="assessment-scorecard-panel rounded-[28px] bg-stone-50 p-5 shadow-[0_18px_52px_rgba(15,23,42,0.055)] ring-1 ring-slate-200 lg:max-w-[500px] lg:justify-self-end">
               <div className="mb-6 flex items-start justify-between gap-4">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">

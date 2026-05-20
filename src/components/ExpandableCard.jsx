@@ -94,7 +94,7 @@ function ExpandableCard({
   return (
     <article
       ref={cardRef}
-      className={`group h-full min-h-[245px] rounded-[24px] bg-white/70 p-5 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_62px_rgba(15,23,42,0.08)] sm:min-h-[260px] sm:p-6 ${className}`}
+      className={`group h-full min-h-[198px] rounded-[24px] bg-white/64 p-5 shadow-[0_16px_44px_rgba(15,23,42,0.045)] ring-1 ring-slate-200 backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 hover:bg-white/72 hover:shadow-[0_20px_56px_rgba(15,23,42,0.07)] sm:min-h-[212px] ${className}`}
     >
       <button
         type="button"
@@ -118,7 +118,7 @@ function ExpandableCard({
           <span className="mt-2 block text-xl font-semibold leading-7 tracking-normal text-slate-950">
             {title}
           </span>
-          <span className="mt-3 block text-sm leading-6 text-slate-600">
+          <span className="mt-2 block text-sm leading-6 text-slate-600">
             {summary}
           </span>
         </span>
@@ -139,11 +139,11 @@ function ExpandableCard({
         }`}
       >
         <div className="overflow-hidden">
-          <div className="mt-6 border-t border-slate-200 pt-5">{children}</div>
+          <div className="mt-5 border-t border-slate-200 pt-4">{children}</div>
           {action && (
             <a
               href={action.href}
-              className="mt-6 inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-900 transition hover:bg-white"
+              className="mt-5 inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-900 transition hover:bg-white"
             >
               {action.label}
             </a>

@@ -57,7 +57,7 @@ function ContactPage() {
               <div className="mt-12 space-y-4">
                 {fitItems.map((item) => (
                   <div key={item} className="flex gap-3 border-b border-slate-200 pb-4">
-                    <CircleCheckBig className="mt-1 h-4 w-4 shrink-0 text-sky-600" />
+                    <CircleCheckBig className="mt-1 h-4 w-4 shrink-0 text-emerald-600" />
                     <p className="text-sm leading-7 text-slate-700">{item}</p>
                   </div>
                 ))}

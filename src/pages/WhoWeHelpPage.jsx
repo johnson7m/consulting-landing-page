@@ -15,7 +15,7 @@ function List({ items, tone = "neutral" }) {
         <li key={item} className="flex gap-3 text-sm leading-6 text-slate-700">
           <Icon
             className={`mt-1 h-4 w-4 shrink-0 ${
-              tone === "risk" ? "text-slate-400" : "text-sky-600"
+              tone === "risk" ? "text-amber-600" : "text-emerald-600"
             }`}
           />
           <span>{item}</span>

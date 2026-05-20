@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import MotionReveal from "../components/MotionReveal";
 import {
   BarChart3,
@@ -107,8 +107,18 @@ function DiagnosticCarousel() {
   ];
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const dragStartXRef = useRef(null);
   const activeSlide = slides[activeIndex];
   const SignalIcon = activeSlide.icon;
+
+  const moveSlide = (direction) => {
+    setActiveIndex((current) => {
+      const nextIndex = current + direction;
+      if (nextIndex < 0) return slides.length - 1;
+      if (nextIndex >= slides.length) return 0;
+      return nextIndex;
+    });
+  };
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -119,7 +129,23 @@ function DiagnosticCarousel() {
   }, [slides.length]);
 
   return (
-    <div className="relative overflow-hidden rounded-[32px] border border-slate-200 bg-white/72 p-5 shadow-[0_28px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:p-6">
+    <div
+      className="relative select-none overflow-hidden rounded-[32px] border border-slate-200 bg-white/72 p-5 shadow-[0_28px_80px_rgba(15,23,42,0.08)] backdrop-blur-xl [touch-action:pan-y] sm:p-6"
+      onPointerDown={(event) => {
+        dragStartXRef.current = event.clientX;
+      }}
+      onPointerUp={(event) => {
+        if (dragStartXRef.current === null) return;
+        const delta = event.clientX - dragStartXRef.current;
+        dragStartXRef.current = null;
+
+        if (Math.abs(delta) < 42) return;
+        moveSlide(delta < 0 ? 1 : -1);
+      }}
+      onPointerCancel={() => {
+        dragStartXRef.current = null;
+      }}
+    >
       <div
         aria-hidden="true"
         className="absolute -right-20 -top-24 h-56 w-56 rounded-full bg-sky-500/10 blur-3xl"
@@ -146,7 +172,7 @@ function DiagnosticCarousel() {
           </div>
         </div>
 
-        <div className="mt-8 min-h-[290px] rounded-[24px] bg-white/66 p-5 ring-1 ring-slate-200 sm:min-h-[270px] sm:p-6">
+        <div className="mt-8 min-h-[360px] rounded-[24px] bg-white/66 p-5 ring-1 ring-slate-200 sm:min-h-[330px] sm:p-6 lg:min-h-[350px]">
           <div className="flex flex-wrap items-center gap-3">
             <span
               className={`rounded-full px-3 py-1 text-xs font-semibold ${activeSlide.tone.bg} ${activeSlide.tone.text} ring-1 ${activeSlide.tone.ring}`}
@@ -178,7 +204,7 @@ function DiagnosticCarousel() {
           </div>
         </div>
 
-        <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-5 flex min-h-[48px] flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm font-medium leading-6 text-slate-700">
             <span className="text-slate-950">Next action:</span> {activeSlide.action}
           </p>

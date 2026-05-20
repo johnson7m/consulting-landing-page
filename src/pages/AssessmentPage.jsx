@@ -193,6 +193,13 @@ function ScoreBand({ result }) {
 }
 
 function DimensionBar({ item }) {
+  const barTone =
+    item.score < 58
+      ? "bg-rose-500"
+      : item.score < 76
+        ? "bg-amber-500"
+        : "bg-emerald-500";
+
   return (
     <div className="border-t border-slate-200 pt-4">
       <div className="flex items-center justify-between gap-4">
@@ -200,7 +207,10 @@ function DimensionBar({ item }) {
         <p className="text-sm font-semibold text-slate-700">{item.score}/100</p>
       </div>
       <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-200">
-        <div className="h-full rounded-full bg-sky-500" style={{ width: `${item.score}%` }} />
+        <div
+          className={`h-full rounded-full transition-all duration-500 ${barTone}`}
+          style={{ width: `${item.score}%` }}
+        />
       </div>
     </div>
   );

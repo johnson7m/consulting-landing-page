@@ -58,7 +58,7 @@ function SolutionsPage() {
                         <ul className="mt-3 space-y-2">
                           {solution.deliverables.map((item) => (
                             <li key={item} className="flex gap-3 text-sm leading-6 text-slate-700">
-                              <CircleCheckBig className="mt-1 h-4 w-4 shrink-0 text-sky-600" />
+                              <CircleCheckBig className="mt-1 h-4 w-4 shrink-0 text-emerald-600" />
                               <span>{item}</span>
                             </li>
                           ))}

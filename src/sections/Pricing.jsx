@@ -56,7 +56,7 @@ function PricingCard({ item }) {
             <ul className="mt-3 space-y-2">
               {item.receives.map((receive) => (
                 <li key={receive} className="flex gap-3 text-sm leading-6 text-slate-700">
-                  <CircleCheckBig className="mt-1 h-4 w-4 shrink-0 text-sky-600" />
+                  <CircleCheckBig className="mt-1 h-4 w-4 shrink-0 text-emerald-600" />
                   <span>{receive}</span>
                 </li>
               ))}

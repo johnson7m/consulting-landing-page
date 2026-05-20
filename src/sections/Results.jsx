@@ -3,7 +3,7 @@ import ExpandableCard from "../components/ExpandableCard";
 import MasonryGrid from "../components/MasonryGrid";
 import { results } from "../data/siteContent";
 import { iconMap } from "../utils/iconMap.jsx";
-import { FileSpreadsheet, LayoutDashboard, UsersRound } from "lucide-react";
+import { CircleCheckBig, FileSpreadsheet, UsersRound } from "lucide-react";
 
 function OutcomeStat({ icon, title, text }) {
   const Icon = icon;
@@ -23,7 +23,7 @@ function Results() {
   return (
     <section id="results" className="py-20 md:py-28">
       <div className="mx-auto w-[min(1100px,92%)]">
-        <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+        <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
           <MotionReveal className="max-w-3xl">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">
               Results
@@ -41,31 +41,24 @@ function Results() {
           </MotionReveal>
 
           <MotionReveal delay={0.08}>
-            <div className="rounded-[28px] bg-white/70 p-5 shadow-[0_20px_60px_rgba(15,23,42,0.06)] ring-1 ring-slate-200 backdrop-blur-xl sm:p-6">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-                    Outcome view
-                  </p>
-                  <p className="mt-2 text-sm font-medium text-slate-950">
-                    What cleaner operations make easier to manage.
+            <div className="grid gap-4 border-t border-slate-200 pt-5 sm:grid-cols-3 lg:grid-cols-1">
+              {[
+                "Confident leadership decisions",
+                "Defined workflow ownership",
+                "Trusted operating reports",
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-3">
+                  <CircleCheckBig className="h-4 w-4 shrink-0 text-emerald-600" />
+                  <p className="text-sm font-medium leading-6 text-slate-800">
+                    {item}
                   </p>
                 </div>
-                <LayoutDashboard className="h-5 w-5 text-sky-600" />
-              </div>
-
-              <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                {["Confident leaders", "Defined owners", "Trusted reports"].map((item) => (
-                  <div key={item} className="rounded-2xl bg-white/60 p-4 ring-1 ring-slate-200">
-                    <p className="text-sm font-semibold text-slate-950">{item}</p>
-                  </div>
-                ))}
-              </div>
+              ))}
             </div>
           </MotionReveal>
         </div>
 
-        <MasonryGrid className="mt-12" columns="lg:columns-2">
+        <MasonryGrid className="mx-auto mt-12 max-w-[960px]" columns="lg:columns-2">
           {results.map((result, index) => (
             <MotionReveal key={result.title} delay={index * 0.05}>
               <ExpandableCard

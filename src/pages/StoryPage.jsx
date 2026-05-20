@@ -1,6 +1,6 @@
 import MotionReveal from "../components/MotionReveal";
 import Footer from "../sections/Footer";
-import { ArrowRight, BriefcaseBusiness, GitBranch, ListChecks } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 function TimelineItem({ year, title, text }) {
   return (
@@ -19,7 +19,7 @@ function TimelineItem({ year, title, text }) {
 function FounderCard({ name, role, detail, featured = false }) {
   return (
     <div
-      className={`group relative overflow-hidden rounded-[28px] bg-white/70 p-5 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 backdrop-blur-xl ${
+      className={`group relative min-w-[82%] snap-start overflow-hidden rounded-[28px] bg-white/64 p-5 shadow-[0_16px_44px_rgba(15,23,42,0.045)] ring-1 ring-slate-200 backdrop-blur-xl sm:min-w-[62%] md:min-w-0 ${
         featured ? "lg:col-span-2 lg:grid lg:grid-cols-[0.8fr_1.2fr] lg:gap-6" : ""
       }`}
     >
@@ -82,6 +82,27 @@ function StoryPage() {
     },
   ];
 
+  const missionNotes = [
+    {
+      label: "Mission",
+      title: "Make operational clarity more accessible.",
+      text:
+        "Visible Gap helps organizations understand where work is slowing down, why it is happening, and what operating structure would make improvement practical.",
+    },
+    {
+      label: "Community orientation",
+      title: "Better systems should support the people doing the work.",
+      text:
+        "The goal is not to make every organization look enterprise-sized. It is to help small businesses, local teams, counties, and growing operators build clearer systems that fit their real capacity.",
+    },
+    {
+      label: "Collaboration",
+      title: "The best work happens with operators, not around them.",
+      text:
+        "Visible Gap works with the people closest to the process so recommendations reflect what actually happens across handoffs, reporting, tools, and decisions.",
+    },
+  ];
+
   return (
     <>
       <main>
@@ -112,24 +133,30 @@ function StoryPage() {
             </MotionReveal>
 
             <MotionReveal delay={0.08} className="mt-16">
-              <div className="grid gap-5 md:grid-cols-3">
-                <div className="rounded-[24px] bg-white/70 p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 backdrop-blur-xl">
-                  <ListChecks className="h-5 w-5 text-sky-600" />
-                  <p className="mt-4 text-sm font-semibold text-slate-950">
-                    Accountability before complexity
+              <div className="grid gap-10 border-y border-slate-200 py-10 lg:grid-cols-[0.8fr_1.2fr]">
+                <div>
+                  <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-slate-500">
+                    Why it matters
                   </p>
+                  <h2 className="text-3xl font-semibold tracking-normal text-slate-950 sm:text-4xl">
+                    Clearer systems make organizations easier to run, support, and improve.
+                  </h2>
                 </div>
-                <div className="rounded-[24px] bg-white/70 p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 backdrop-blur-xl">
-                  <GitBranch className="h-5 w-5 text-sky-600" />
-                  <p className="mt-4 text-sm font-semibold text-slate-950">
-                    Workflow reality before tool recommendations
-                  </p>
-                </div>
-                <div className="rounded-[24px] bg-white/70 p-6 shadow-[0_18px_50px_rgba(15,23,42,0.05)] ring-1 ring-slate-200 backdrop-blur-xl">
-                  <BriefcaseBusiness className="h-5 w-5 text-sky-600" />
-                  <p className="mt-4 text-sm font-semibold text-slate-950">
-                    Operational leverage before more headcount
-                  </p>
+
+                <div className="space-y-8">
+                  {missionNotes.map((item) => (
+                    <div key={item.title} className="border-t border-slate-200 pt-5 first:border-t-0 first:pt-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-sky-600">
+                        {item.label}
+                      </p>
+                      <h3 className="mt-2 text-xl font-semibold tracking-normal text-slate-950">
+                        {item.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-7 text-slate-600">
+                        {item.text}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </MotionReveal>
@@ -149,7 +176,7 @@ function StoryPage() {
                   </p>
                 </div>
 
-                <div className="grid gap-5 sm:grid-cols-2">
+                <div className="-mx-[4vw] flex snap-x gap-5 overflow-x-auto px-[4vw] pb-3 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
                   <FounderCard
                     name="Founder"
                     role="Founder"
