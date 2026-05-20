@@ -2,6 +2,9 @@ import { useRef, useState } from "react";
 import MotionReveal from "../components/MotionReveal";
 import Footer from "../sections/Footer";
 import { ArrowRight } from "lucide-react";
+import braysonHeadshot from "../assets/BraysonHeadshot.jpeg";
+import chandlerHeadshot from "../assets/ChandlerHeadshot.jpeg";
+import darreanHeadshot from "../assets/DarreanHeadshot.jpg";
 
 function TimelineItem({ year, title, text }) {
   return (
@@ -54,14 +57,30 @@ function EditorialDisclosure({ label, title, text, defaultOpen = false }) {
   );
 }
 
-function FounderCard({ name, role, summary, detail, open, onToggle }) {
+function FounderCard({
+  name,
+  role,
+  summary,
+  detail,
+  image,
+  imagePosition = "center",
+  open,
+  onToggle,
+}) {
   return (
     <div
       className={`vg-glass group relative flex min-h-[430px] flex-col overflow-hidden rounded-[28px] p-5 transition duration-300 md:min-h-[438px] ${
         open ? "ring-1 ring-sky-200/80 md:ring-0" : ""
       }`}
     >
-      <div className="aspect-[4/3] rounded-[22px] bg-gradient-to-br from-slate-100 via-white to-sky-50 ring-1 ring-slate-200" />
+      <div className="aspect-[4/3] overflow-hidden rounded-[22px] bg-gradient-to-br from-slate-100 via-white to-sky-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.74)] ring-1 ring-slate-200">
+        <img
+          src={image}
+          alt={`${name} headshot`}
+          className="h-full w-full object-cover transition duration-500 ease-out group-hover:scale-[1.02]"
+          style={{ objectPosition: imagePosition }}
+        />
+      </div>
       <div className="mt-5 flex flex-1 flex-col">
         <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-sky-600">
           {role}
@@ -143,24 +162,30 @@ function StoryPage() {
 
   const founders = [
     {
-      name: "Founder",
+      name: "Chandler Johnson",
       role: "Founder",
+      image: chandlerHeadshot,
+      imagePosition: "center",
       summary:
         "Anchors delivery standards, operational diagnosis, and the systems methodology behind Visible Gap.",
       detail:
         "Focused on translating messy operating reality into clearer ownership, reporting, workflow logic, and implementation priorities.",
     },
     {
-      name: "Co-Founder",
+      name: "Darrean Beller",
       role: "Co-Founder",
+      image: darreanHeadshot,
+      imagePosition: "center 18%",
       summary:
         "Grounds the work in team behavior, ownership patterns, and practical implementation constraints.",
       detail:
         "Focused on surfacing the bottlenecks that sit between tools, team behavior, accountability, and leadership visibility.",
     },
     {
-      name: "Co-Founder",
+      name: "Brayson Grider",
       role: "Co-Founder",
+      image: braysonHeadshot,
+      imagePosition: "center",
       summary:
         "Translates diagnostics into practical artifacts, next steps, and adoption-ready improvements.",
       detail:
@@ -255,8 +280,8 @@ function StoryPage() {
                     Human operators behind the systems work.
                   </h2>
                   <p className="mt-5 text-sm leading-7 text-slate-600">
-                    Placeholder photo structures are ready for final founder
-                    imagery. Hover or focus a card to reveal more context.
+                    The team behind the diagnostic and systems work. Hover or
+                    focus a card to reveal more context.
                   </p>
                 </div>
 
