@@ -709,7 +709,7 @@ function AssessmentPage() {
               </p>
             </div>
             <a
-              href="/#contact"
+              href="/consulting/#contact"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 px-6 py-3.5 text-sm font-medium text-slate-900 transition hover:bg-stone-50"
             >
               Go to Contact

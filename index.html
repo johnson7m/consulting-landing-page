@@ -1,68 +1,47 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
-    <title>Visible Gap | Operational Bottleneck Assessment & Systems Execution</title>
-    <meta
-      name="description"
-      content="Visible Gap helps staffing, workforce, and growing organizations identify and resolve operational bottlenecks caused by fragmented systems, unclear ownership, manual workflows, and unreliable reporting."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Visible Gap" />
-    <meta
-      property="og:title"
-      content="Visible Gap | Operational Bottleneck Assessment & Systems Execution"
-    />
-    <meta
-      property="og:description"
-      content="Identify and resolve the operational bottlenecks creating reporting chaos, workflow fragmentation, and scaling problems."
-    />
-    <meta name="twitter:card" content="summary" />
-    <meta
-      name="twitter:title"
-      content="Visible Gap | Operational Bottleneck Assessment & Systems Execution"
-    />
-    <meta
-      name="twitter:description"
-      content="Find the operational bottlenecks, resolve the workflow gaps, and scale with better execution control."
-    />
-  </head>
-  <body>
-    <form name="contact" netlify hidden>
-      <input type="text" name="name" />
-      <input type="text" name="company" />
-      <input type="email" name="email" />
-      <input type="text" name="businessType" />
-      <input type="text" name="tools" />
-      <input type="text" name="timeline" />
-      <input type="text" name="budget" />
-      <input type="text" name="painPoints" />
-      <textarea name="challenge"></textarea>
-    </form>
-    <form name="assessment" netlify hidden>
-      <input type="text" name="name" />
-      <input type="text" name="company" />
-      <input type="email" name="email" />
-      <input type="text" name="businessType" />
-      <input type="text" name="teamSize" />
-      <input type="text" name="currentTools" />
-      <input type="text" name="score" />
-      <input type="text" name="grade" />
-      <input type="text" name="gradeLabel" />
-      <input type="text" name="topWeaknesses" />
-      <textarea name="answerSummary"></textarea>
-    </form>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Start Desk for Independent Staffing Agencies | Visible Gap</title>
+  <meta name="description" content="Run staffing shift handoffs in a free browser workspace. Track worker starts, see the next call, and try a worked example of Friday timesheet closeout.">
+  <link rel="canonical" href="https://visiblegap.com/">
+  <meta property="og:title" content="Start Desk by Visible Gap"><meta property="og:description" content="A free shift handoff desk for independent staffing agencies. No account or sales call.">
+  <meta property="og:image" content="https://visiblegap.com/branch-handoff.webp"><meta property="og:type" content="website">
+  <link rel="icon" href="/favicon-32.png"><link rel="stylesheet" href="/src/product-site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast"><nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="/"><img src="/logo-128.png" width="36" height="36" alt="">Visible Gap</a>
+    <a href="#workflow">Workflow</a><a href="#pricing">Pricing</a><a href="/guides/staffing-timesheet-closeout/">Field guide</a>
+    <a class="button small" href="/start-desk/#my-desk" data-step="nav_open_desk">Open free desk</a>
+  </nav></header>
+  <main id="main">
+    <section class="hero"><div class="wrap"><div class="intro">
+      <p class="eyebrow">For independent staffing agencies</p>
+      <h1>Start Desk</h1>
+      <p class="lead">Know who’s starting, who needs a call, and what the next recruiter needs to pick up.</p>
+      <div class="actions"><a class="button" href="/start-desk/#my-desk" data-step="hero_open_desk">Open my free desk</a><a class="button light" href="/start-desk/#worked-shift" data-step="hero_worked_shift">Try a worked shift</a></div>
+      <p class="fine">No account. No credit card. Saved in this browser.</p>
+    </div></div></section>
+    <section class="band wrap" id="workflow"><p class="eyebrow">On the branch floor</p><h2>From the first start to Friday closeout</h2>
+      <div class="workflows"><article><p class="stamp">Thursday · 7:30 AM</p><h3>Two calls before the next start.</h3><p>The site confirmed, but the worker hasn’t. A second worker is due at the dock. See which check is due, who owns it, and what to hand over.</p><a href="/start-desk/#worked-shift" data-step="workflow_shift">Work the shift example</a></article>
+      <article><p class="stamp">Friday · Week ending Dec 11</p><h3>36 hours reported. Wrong time source.</h3><p>The client VMS shows hours. The contract requires agency time. Follow a fictional assignment from missing evidence to supervisor authorization, or leave a dispute with the branch.</p><a href="/start-desk/#closeout" data-step="workflow_closeout">Review the Friday example</a></article></div>
+    </section>
+    <section class="tint" id="pricing"><div class="band wrap"><p class="eyebrow">Workspace &amp; support</p><h2>Start with one recruiter.</h2>
+      <div class="offers"><article><h3>Personal desk</h3><p class="price">Free</p><p>Add starts, track confirmations, and export the next checks to a calendar file. Use assignment references and site aliases. Export your CSV before clearing browser data.</p><a class="button" href="/start-desk/#my-desk" data-step="pricing_open_desk">Start my desk</a></article>
+      <article><h3>Branch setup</h3><p class="price">Optional service</p><p>Get a Start Desk CSV template mapped to your branch’s column headers and a written handoff checklist. One branch, one template, one revision. Delivered by email; no meeting required.</p><a class="button light" id="setup-cta" href="#contact" data-step="setup_interest">Request setup pricing</a></article>
+      <article><h3>Shared branch workspace</h3><p class="price">In development</p><p>Interested in a desk your whole branch can share? Request pilot access. The free desk is single-device; weekly closeout is a fictional example, not a live time clock or payroll service.</p><a href="#contact" data-interest="Shared workspace pilot">Request pilot access</a></article></div>
+    </div></section>
+    <section id="contact" class="band wrap contact"><div><p class="eyebrow">Branch support</p><h2>Tell us what you need.</h2><p>Get pricing for one-time setup or hear when the shared workspace opens. Use a work email. Please don’t send worker, timesheet, or payroll data.</p></div>
+      <form name="branch-interest" data-netlify="true" netlify-honeypot="bot-field" method="POST" action="/branch-request-received/">
+        <input type="hidden" name="form-name" value="branch-interest"><label hidden>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label>
+        <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label><label>Agency name<input name="agency" autocomplete="organization" required maxlength="120"></label>
+        <label>I'm interested in<select name="interest"><option>One-time branch setup</option><option>Shared workspace pilot</option></select></label>
+        <button class="button" type="submit">Send request</button><p class="fine" id="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="brand" href="/"><img src="/logo-128.png" width="30" height="30" alt="">Visible Gap</a><a href="/guides/staffing-timesheet-closeout/">Staffing timesheet checklist</a><a href="/consulting/">Consulting</a><a href="/assessment">Spot the Gap assessment</a></div></footer>
+  <script type="module" src="/src/product-site.js"></script>
+</body></html>

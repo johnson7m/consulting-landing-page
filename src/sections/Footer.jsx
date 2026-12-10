@@ -3,8 +3,8 @@ import logoMark from "../assets/no-backgroudn-logo.png";
 
 function Footer() {
   const currentPath = window.location.pathname.replace(/\/$/, "") || "/";
-  const isHomePage = currentPath === "/";
-  const homeHref = (hash) => (isHomePage ? hash : `/${hash}`);
+  const isHomePage = currentPath === "/consulting";
+  const homeHref = (hash) => (isHomePage ? hash : `/consulting/${hash}`);
 
   const footerLinks = [
     { label: "Problems", href: homeHref("#problems") },
