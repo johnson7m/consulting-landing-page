@@ -1,68 +1,22 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
-    <title>Operations Consulting &amp; Assessment | Visible Gap</title>
-    <meta
-      name="description"
-      content="Visible Gap helps staffing, workforce, and growing organizations identify and resolve operational bottlenecks caused by fragmented systems, unclear ownership, manual workflows, and unreliable reporting."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Visible Gap" />
-    <meta
-      property="og:title"
-      content="Visible Gap | Operational Bottleneck Assessment & Systems Execution"
-    />
-    <meta
-      property="og:description"
-      content="Identify and resolve the operational bottlenecks creating reporting chaos, workflow fragmentation, and scaling problems."
-    />
-    <meta name="twitter:card" content="summary" />
-    <meta
-      name="twitter:title"
-      content="Visible Gap | Operational Bottleneck Assessment & Systems Execution"
-    />
-    <meta
-      name="twitter:description"
-      content="Find the operational bottlenecks, resolve the workflow gaps, and scale with better execution control."
-    />
-  </head>
-  <body>
-    <form name="contact" netlify hidden>
-      <input type="text" name="name" />
-      <input type="text" name="company" />
-      <input type="email" name="email" />
-      <input type="text" name="businessType" />
-      <input type="text" name="tools" />
-      <input type="text" name="timeline" />
-      <input type="text" name="budget" />
-      <input type="text" name="painPoints" />
-      <textarea name="challenge"></textarea>
-    </form>
-    <form name="assessment" netlify hidden>
-      <input type="text" name="name" />
-      <input type="text" name="company" />
-      <input type="email" name="email" />
-      <input type="text" name="businessType" />
-      <input type="text" name="teamSize" />
-      <input type="text" name="currentTools" />
-      <input type="text" name="score" />
-      <input type="text" name="grade" />
-      <input type="text" name="gradeLabel" />
-      <input type="text" name="topWeaknesses" />
-      <textarea name="answerSummary"></textarea>
-    </form>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Branch setup & staffing operations consulting | Visible Gap</title><meta name="description" content="Get a branch-specific Start Desk import template and shift handoff checklist. Send column headers rather than worker files, review the scope, and receive the work by email.">
+  <link rel="canonical" href="https://visiblegap.com/consulting/">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Visible Gap">
+  <meta property="og:title" content="Branch setup & staffing operations consulting | Visible Gap"><meta property="og:description" content="Get a branch-specific Start Desk import template and shift handoff checklist. Send column headers rather than worker files, review the scope, and receive the work by email.">
+  <meta property="og:image" content="https://visiblegap.com/branch-handoff.webp"><link rel="icon" href="/favicon-32.png"><link rel="stylesheet" href="/src/product-site.css">
+</head><body><!-- site:header -->
+<main id="main"><section class="chapter"><div class="wrap"><p class="eyebrow">Visible Gap / Services</p><h1>Staffing branch setup</h1><p class="lead">Turn the start list you already use into a desk another recruiter can take over.</p><div class="actions"><a class="button" href="#contact">Request a written scope</a><a href="/start-desk/#worked-shift">See the worked shift</a></div></div></section>
+<section id="deliverables" class="band wrap"><p class="eyebrow">The handover</p><h2>What lands in your inbox</h2><div class="offers">
+<article><p class="stamp">Import</p><h3>Your branch template</h3><p>A CSV with your headers mapped to Start Desk’s assignment, site, start time, coordinator and next check. Includes a fictional row you can test.</p></article>
+<article><p class="stamp">Run the shift</p><h3>Your handoff checklist</h3><p>A written sequence for confirming the site, confirming the worker, checking arrival and handing an unresolved start to the next coordinator.</p></article>
+<article><p class="stamp">Check the fit</p><h3>One revision</h3><p>Run one shift with aliases and flag anything your coordinator would read differently. We revise the mapping or checklist once.</p></article>
+</div></section>
+<section id="pricing" class="tint"><div class="band wrap editorial"><div><p class="eyebrow">Scope &amp; price</p><h2>One branch.<br>One written quote.</h2></div><div><p>Tell us which tools supply your start list and who picks it up next. We confirm the deliverables, fee and delivery date before you decide. Column names are enough; we do not need employee files.</p><p>Shared accounts, live ATS integrations, timekeeping and payroll processing are outside this setup. If your issue spans clients or systems, request a separately scoped workflow review.</p><a href="/assessment">Unsure where to start? Assess your workflow</a></div></div></section>
+<section id="contact" class="band wrap contact"><div><p class="eyebrow">Email intake</p><h2>Request branch support</h2><p>Describe one handoff that breaks: what arrives, who checks it, and what the next person needs. No meeting, payment, or worker data required to inquire.</p></div>
+<form name="contact" data-netlify="true" netlify-honeypot="bot-field" method="POST" action="/branch-request-received/">
+<input type="hidden" name="form-name" value="contact"><label hidden>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label>
+<label>Your name<input name="name" required autocomplete="name" maxlength="120"></label><label>Agency name<input name="company" required autocomplete="organization" maxlength="120"></label><label>Work email<input type="email" name="email" required autocomplete="email" maxlength="254"></label><label>What do you need?<select name="painPoints"><option>One-time branch setup</option><option>Workflow review</option></select></label><label>Where does the handoff break?<textarea name="challenge" required rows="3" maxlength="1200"></textarea></label>
+<button class="button" type="submit">Request scope &amp; pricing</button><p class="fine" role="status"></p></form></section></main>
+<!-- site:footer --><script type="module" src="/src/product-site.js"></script></body></html>

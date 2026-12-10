@@ -3,6 +3,18 @@
 Static, same-domain acquisition funnel for independent staffing agencies. The
 consulting site remains at `/consulting/` and the assessment stays at `/assessment`.
 
+## Site map and ownership
+
+The homepage introduces Visible Gap, the free Start Desk and priced-by-request
+branch services. `/consulting/` contains the written scope and contact intake;
+`/guides/` links to first-day handoff and timesheet closeout playbooks.
+`/assessment` scores eight answers in the browser before offering an optional
+Netlify review request. Both success pages are non-indexed. Public pages share
+static header/footer partials in `src/site/` injected by Vite at build time.
+The assessment is the only React entry; edit its questions/scoring only with
+explicit approval. `public/worked-shift.webp` is a screenshot of fictional
+data in the packaged app. The app itself is independent of the marketing shell.
+
 ## Start Desk
 
 The product homepage and field guide are readable without JavaScript.
