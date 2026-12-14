@@ -59,6 +59,7 @@ function WorkflowStep({ icon, title, text }) {
 }
 
 function Hero() {
+  const deskUrl = import.meta.env.VITE_START_DESK_URL;
   return (
     <section
       id="top"
@@ -84,10 +85,10 @@ function Hero() {
 
             <div className="mt-10 flex flex-wrap gap-4">
               <a
-                href="#assessment"
+                href={deskUrl || "#assessment"}
                 className="rounded-full bg-slate-950 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-slate-800"
               >
-                Identify Operational Bottlenecks
+                {deskUrl ? "Open the free Start Desk" : "Identify Operational Bottlenecks"}
               </a>
 
               <a

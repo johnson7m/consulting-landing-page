@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Remote staffing systems help desk | Visible Gap</title>
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Visible Gap">
+  <meta property="og:title" content="When staffing records disagree | Visible Gap">
+  <meta property="og:description" content="See how a staffing branch can trace an ATS placement to a client work order and isolate a mismatched ID.">
+  <meta property="og:image" content="https://visiblegap.com/branch-handoff.webp">
+  <meta name="description" content="Get remote help diagnosing one broken ATS, VMS or spreadsheet handoff. Start with a written scope and price; no login or system access required to inquire.">
+  <link rel="canonical" href="https://visiblegap.com/help-desk/"><link rel="icon" href="/src/assets/no-backgroudn-logo.png"><link rel="stylesheet" href="/src/product-site.css">
+</head><body><!-- site:header -->
+<main id="main"><header class="chapter"><div class="wrap"><p class="eyebrow">For staffing operations teams</p><h1>Remote systems help desk</h1>
+<p class="lead">Your ATS says a worker started. The VMS export says otherwise. Find out where the records stopped agreeing.</p>
+<div class="actions"><a class="button" href="#request" data-step="systems_help_intake">Describe a systems issue</a><a href="/consulting/">Just need Start Desk setup?</a></div>
+<p class="fine">Email intake. One workflow at a time. No Start Desk subscription required.</p></div></header>
+<section class="band wrap editorial" id="sample">
+  <div><p class="eyebrow">Sample discrepancy report · Fictional data</p><h2>One job, two placements, one missing match</h2>
+    <p>The recruiter filled two openings on the same job. The export sent the job ID for both people. The client’s vendor system expected a different placement reference for each.</p>
+    <p class="fine">A person reviews the records and delivers the report. Start Desk does not connect to or change either system.</p></div>
+  <dl class="example-map">
+    <div><dt>Agency ATS</dt><dd>Job J-41 has placements P-17 and P-18.</dd></div>
+    <div><dt>Client VMS</dt><dd>Order W-71 references P-17. Order W-72 has no placement reference.</dd></div>
+    <div><dt>Finding</dt><dd>P-17 matches W-71. P-18 is unresolved. The shared job ID cannot prove a match.</dd></div>
+    <div><dt>Next check</dt><dd>Confirm the missing reference with the order owner. Retest for one unique match per placement before accepting the file.</dd></div>
+  </dl>
+</section>
+<section class="band wrap service-band"><p class="eyebrow">Remote diagnostic</p><h2>One conflict, traced from source to destination</h2><div class="offers">
+<article><h3>Show us the mismatch</h3><p>Tell us which two tools disagree, what you expected, and which decision is blocked. A description or fictional example is enough for the first review.</p></article>
+<article><h3>Approve the scope</h3><p>We reply with the records we would compare, a fee, and a delivery window. You decide before any billable work or access request.</p></article>
+<article><h3>Get a written diagnosis</h3><p>Receive a source-to-destination field map, the discrepancy we could reproduce, and a test for the proposed fix. If the evidence is inconclusive, we document what is missing. Implementation is quoted separately.</p></article>
+</div></section>
+<section id="request" class="tint"><div class="band wrap contact"><div><p class="eyebrow">Request a written scope</p><h2>What’s holding up your branch?</h2><p>For example: “Our placement export uses the requisition ID, but the client sheet expects the assignment ID. We’re matching 25 rows by hand.”</p><p>Please do not send passwords, employee records, timesheets or access links. This is scheduled remote work, not a 24/7 incident line. We won’t change a live system without separate authorization.</p></div>
+<form name="systems-help" method="POST" action="/branch-request-received/" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="systems-help"><label hidden>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label>
+  <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+  <label>Agency name<input name="agency" autocomplete="organization" required maxlength="120"></label>
+  <label>What disagrees?<select name="issue"><option>ATS and VMS records</option><option>Import or export columns</option><option>Spreadsheet and system totals</option><option>Another workflow</option></select></label>
+  <label>Expected result and actual result<textarea name="summary" rows="3" required maxlength="1200"></textarea></label>
+  <button class="button" type="submit">Request diagnostic pricing</button><p class="fine" role="status"></p>
+</form></div></section></main><!-- site:footer --><script type="module" src="/src/product-site.js"></script></body></html>

@@ -6,8 +6,8 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const currentPath = window.location.pathname.replace(/\/$/, "") || "/";
-  const isHomePage = currentPath === "/";
-  const homeHref = (hash) => (isHomePage ? hash : `/${hash}`);
+  const isHomePage = currentPath === "/consulting";
+  const homeHref = (hash) => (isHomePage ? hash : `/consulting/${hash}`);
 
   const navItems = [
     { label: "Problems", href: homeHref("#problems") },
@@ -49,7 +49,7 @@ function Navbar() {
         }`}
       >
         <a
-          href={homeHref("#top")}
+          href="/"
           aria-label="Visible Gap home"
           className="group inline-flex items-center gap-3 text-slate-950"
         >
