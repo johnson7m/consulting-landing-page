@@ -47,6 +47,18 @@ test('no tag or event queue without consent, on a preview, or on an unknown path
   }
 });
 
+test('sanitize global URLs and suppress automatic page views before the tag starts', () => {
+  const site = browser({ pathname: '/guides/' });
+  const queue = site.window.dataLayer;
+  const defaults = queue.findIndex(cmd => cmd[0] === 'set');
+  assert(defaults >= 0 && defaults < queue.findIndex(cmd => cmd[0] === 'js'));
+  assert(defaults < queue.findIndex(cmd => cmd[0] === 'config'));
+  assert.equal(queue[defaults][1].page_location, 'https://visiblegap.com/guides/');
+  assert.equal(queue[defaults][1].page_referrer, 'https://google.com/');
+  assert.equal(queue[defaults][1].send_page_view, false);
+  assert.deepEqual(site.events(), [['page_view']]);
+});
+
 test('grant only starts future tracking and cross-tab withdrawal suppresses events', () => {
   const site = browser({ preference: null });
   site.emit('start_desk_cta', { placement: 'hero_setup' });

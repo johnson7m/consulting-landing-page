@@ -64,12 +64,15 @@ function enable() {
     ad_user_data: 'denied', ad_personalization: 'denied',
   });
   tag('consent', 'update', { analytics_storage: 'granted' });
-  tag('js', new Date());
-  tag('config', measurementId, {
+  // Set global defaults before initialization. A destination config alone
+  // can arrive after an automatic page view using the browser's raw URL.
+  tag('set', {
     allow_google_signals: false, allow_ad_personalization_signals: false,
     page_location: location.origin + path, page_referrer: referrer(),
     send_page_view: false,
   });
+  tag('js', new Date());
+  tag('config', measurementId, { send_page_view: false });
   tag('event', 'page_view');
   if (receipts.has(path)) tag('event', receipts.get(path));
   if (path === '/start-desk/') tag('event', 'start_desk_open');
