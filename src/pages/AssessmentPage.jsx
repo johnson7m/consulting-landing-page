@@ -172,7 +172,6 @@ function AssessmentPage() {
   const [submissionError, setSubmissionError] = useState("");
   const startedTrackedRef = useRef(false);
   const completedTrackedRef = useRef(false);
-  const gradeTrackedRef = useRef(false);
 
   const answeredCount = Object.keys(answers).length;
   const isComplete = answeredCount === questions.length;
@@ -194,9 +193,7 @@ function AssessmentPage() {
 
   const setAnswer = (questionId, value) => {
     if (!startedTrackedRef.current) {
-      trackEvent("assessment_started", {
-        page: "/assessment",
-      });
+      trackEvent("assessment_started");
       startedTrackedRef.current = true;
     }
 
@@ -206,44 +203,15 @@ function AssessmentPage() {
   useEffect(() => {
     if (!result || completedTrackedRef.current) return;
 
-    trackEvent("assessment_completed", {
-      score: result.score,
-      grade: result.grade,
-      gradeLabel: result.label,
-      answeredQuestions: questions.length,
-    });
+    trackEvent("assessment_completed");
 
     completedTrackedRef.current = true;
   }, [result]);
 
-  useEffect(() => {
-    if (!result || gradeTrackedRef.current) return;
-
-    trackEvent("assessment_grade_generated", {
-      score: result.score,
-      grade: result.grade,
-      gradeLabel: result.label,
-      topWeaknesses,
-      businessType: profile.businessType,
-      teamSize: profile.teamSize,
-    });
-
-    gradeTrackedRef.current = true;
-  }, [profile.businessType, profile.teamSize, result, topWeaknesses]);
-
   const handleResultSubmit = async (event) => {
     event.preventDefault();
     if (!result) return;
-
-    trackEvent("assessment_result_submitted", {
-      score: result.score,
-      grade: result.grade,
-      gradeLabel: result.label,
-      topWeaknesses,
-      businessType: profile.businessType,
-      teamSize: profile.teamSize,
-      hasCurrentTools: Boolean(profile.currentTools),
-    });
+    trackEvent("inquiry_submit_attempt", { form: "assessment" });
 
     const formData = new FormData(event.currentTarget);
     if (import.meta.env.DEV) {

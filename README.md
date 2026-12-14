@@ -63,12 +63,39 @@ publish `dist`. No workspace source checkout is required on Netlify.
 4. Verify on the real domain after promotion. Keep the previous Netlify deploy
    available for rollback. Do not submit real worker records during QA.
 
-**Measurement.** The website analytics helper emits
-`start_desk_cta` with placement only. No analytics destination is installed by
-this change. Connect an approved privacy-conscious collector before interpreting
-clicks. `inquiry_submit_attempt` records only an allowlisted form name, not
-delivery or a subscription. Verify receipt in Netlify Forms and never include
-assignment data or contact form contents in analytics.
+## Optional analytics
+
+GA4 stream `G-LW4TY75CYD` is public configuration, not a credential.
+`public/site-analytics.js` loads the Google tag only on `https://visiblegap.com`
+on known routes after browser opt-in. No tags on Netlify previews or localhost.
+The marketing footer and privacy page let visitors change their preference.
+Direct Start Desk visits without a previous opt-in remain untracked.
+Revocation disables collection and expires the stream cookies without clearing
+the local desk. An opt-in sample does not represent all visitors.
+
+| Signal | Interpretation |
+| --- | --- |
+| `page_view` | One page view on activation per document. Canonical path only, no query or hash. Only selected referrer domains are retained. |
+| `start_desk_cta` | Marketing link click with an approved `placement`, including branch setup, help desk and pilot links. |
+| `start_desk_open`, `desk_plans_viewed` | Public desk loaded or Plans opened. Not evidence of a shift worked. |
+| `tour_started`, `tour_completed` | Tour opened, then finished via Finish tour or Add my first start. Early exit does not count as completion. |
+| `assessment_started`, `assessment_completed` | First answer and first result only. No answers, grades or scores. |
+| `inquiry_submit_attempt` | Submit attempt with `inquiry_type`: branch-interest, contact, systems-help, assessment or field-notes. |
+| `inquiry_confirmation_viewed`, `assessment_thank_you_viewed`, `field_notes_confirmation_viewed` | Receipt page views. Reloads and direct visits can count. Not confirmed leads, consent to marketing or sales. |
+
+Keep GA4 Enhanced measurement and automatic user-provided data collection off.
+Do not add a second tag or forward arbitrary fields, URLs, files or DOM text.
+For placement and inquiry breakdowns register `placement` and `inquiry_type`
+as event-scoped custom dimensions in GA4. Netlify Forms remains authoritative
+for actual inquiries. Do not mark attempts or receipt views as purchases.
+
+Run `npm test`, `npm run lint` and `npm run build`. On preview test both
+choices, including changing the choice on /privacy/, with no Google requests.
+After an approved production deploy, use a clean browser profile to verify no
+tag before consent. Allow analytics, open the practice handoff, finish the tour
+and check GA4 Realtime for the page and tour events. Decline in preferences,
+reload and check the Network panel for no further Analytics requests.
+Never use real worker data for tests.
 
 ## Tech Stack
 
