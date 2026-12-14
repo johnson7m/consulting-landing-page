@@ -18,13 +18,14 @@ document.addEventListener('click', event => {
   const interest = document.querySelector('select[name="interest"]');
   if (link?.dataset.interest && interest) interest.value = link.dataset.interest;
 });
-if (/^\/assessment-thank-you\/?$/.test(location.pathname)) trackEvent('assessment_thank_you_viewed',{page:'/assessment-thank-you'});
 const inquiryForms = new Set(['branch-interest', 'contact', 'systems-help', 'field-notes']);
 for (const form of document.forms) {
-  if (!inquiryForms.has(form.name)) continue;
+  // A contact input named "name" shadows HTMLFormElement.name.
+  const formName = form.getAttribute('name');
+  if (!inquiryForms.has(formName)) continue;
   form.addEventListener('submit', event => {
     if (!import.meta.env.DEV) {
-      trackEvent('inquiry_submit_attempt', { form: form.name });
+      trackEvent('inquiry_submit_attempt', { form: formName });
       return;
     }
     event.preventDefault();

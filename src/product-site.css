@@ -48,6 +48,20 @@ input:not([type=radio]),select,textarea{width:100%;border-radius:4px;border:1px 
 .example-map div{padding:.8rem 0;display:grid;grid-template-columns:1fr 2fr;gap:.8rem;border-bottom:1px solid var(--line)}
 .example-map dt{font-weight:650}.example-map dd{margin:0}.example-map code{color:var(--blue)}
 .policy{max-width:70ch}.policy h2{font-size:1.45rem;margin:2rem 0 .65rem}
+.analytics-settings{justify-self:start;cursor:pointer;border:0;padding:0;background:none;color:var(--blue);text-decoration:underline;text-underline-offset:.22em;font-size:.95rem}
+#analytics-choice{position:sticky;bottom:0;z-index:1;background:white;border-top:1px solid var(--line);box-shadow:0 -3px 12px #1727380c}
+#analytics-choice .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem;font-size:.95rem}
+#analytics-choice p{color:var(--muted);max-width:none}
+#analytics-choice .actions{flex:none}
+#analytics-choice button{min-width:9.5rem}
+html:has(#analytics-choice:not([hidden])){scroll-padding-bottom:9rem}
+@media(max-width:780px){
+  #analytics-choice .wrap{display:grid;gap:.65rem;padding-block:.8rem;font-size:.9rem}
+  #analytics-choice .actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  #analytics-choice button{min-width:0;padding:.5rem .2rem}
+  html:has(#analytics-choice:not([hidden])){scroll-padding-bottom:13rem}
+}
+@media(max-height:520px){#analytics-choice{position:static}}
 @media(max-width:1100px){
   .hero .wrap{padding-block:2.5rem}.intro{max-width:41%}.intro h1{font-size:3.2rem}
   .intro .lead{font-size:1.42rem}.intro .actions{gap:.5rem}.intro .button{padding-inline:.75rem}
