@@ -11,7 +11,7 @@ The workflow form keeps the Netlify name `systems-help` and original email, agen
 keys. It now asks for tools, frequency and optional timing. Keep the form names, fields and select
 values coordinated with the private intake reader. The same generic receipt page serves this form,
 `contact` and `branch-interest`. A receipt view or analytics event is not a verified submission.
-No private CRM client, privileged token, scheduling or production forwarding change is needed here.
+The release candidate uses Netlify Forms and human review only. No CRM client or scheduled worker is needed.
 Do not delete and recreate forms during a release. Recheck registration and IDs before enabling any importer.
 
 ## Local verification examples
@@ -31,8 +31,8 @@ No HTTP or MCP server is deployed. Keep real-file processing out of the marketin
 Use Node 24, `npm ci`, then `npm run dev`. Before a PR run `npm test`, `npm run check:reconcile`,
 `npm run lint`, `npm run build`, and `npm run test:browser` (first install Chromium with
 `npx playwright install chromium`). Browser tests use loopback port 5192 and block form POSTs.
-Review Netlify Deploy Previews before merging; the assessment forwarder and customer desk are not part
-of the Reconcile release. Restore a known-good complete Netlify deployment if journeys regress.
+Run `npm run test:release` after a clean production build; it uses local Vite preview and intercepts form posts.
+Review protected synthetic previews before promotion. Never restore a deploy that would reactivate legacy forwarding.
 
 ## Site map and ownership
 
@@ -93,14 +93,7 @@ publish `dist`. No workspace source checkout is required on Netlify.
    and verify the success page, dashboard receipt, inbox delivery and a reply.
    Local Vite intentionally does not submit.
    See [Netlify form setup](https://docs.netlify.com/manage/forms/setup/).
-3. Optional, **one-time service only**: configure a Stripe Payment Link for the
-   scoped branch setup deliverables. Put the price, delivery time, terms,
-   cancellation/refund policy, and monitored contact on the hosted checkout.
-   Collect billing email only there. Test purchase, receipt, asynchronous
-   intake (column names only), delivery and refund before setting
-   `VITE_BRANCH_SETUP_CHECKOUT_URL` to the approved HTTPS buy.stripe.com URL
-   and rebuilding. Without it the CTA requests pricing. No paid entitlement,
-   recurring plan, shared storage, worker account or automatic fulfillment is implied.
+3. Setup is inquiry-only in every build. A previously configured checkout variable cannot enable it.
 4. Verify on the real domain after promotion. Keep the previous Netlify deploy
    available for rollback. Do not submit real worker records during QA.
 
@@ -153,20 +146,16 @@ npm install
 npm run dev
 ```
 
-## Netlify Assessment Forwarding
+## Intake release boundary
 
-The `assessment` Netlify form is forwarded to the Spot the Gap Outreach Engine by
-the backend-only event function at `netlify/functions/submission-created.js`.
-
-Required Netlify environment variables:
-
-```bash
-SPOT_GAP_ENGINE_WEBHOOK_URL=https://<engine-domain>/webhooks/netlify/spot-the-gap
-SPOT_GAP_ENGINE_WEBHOOK_SECRET=<shared-webhook-secret>
-```
-
-The function runs after Netlify verifies a form submission, filters to the
-`assessment` form, adds the shared secret header, and forwards the original
-payload. Do not also configure a direct outgoing webhook for the `assessment`
-form while this function is deployed. It does not change the public assessment
-UX.
+All five forms post only to this site. Static forms retain native POST actions without JS;
+the enhanced forms and optional scored assessment use URL-encoded POST, block concurrent
+submissions, keep entries on failure and never auto-retry. A lost response can still result
+in a duplicate on manual retry. Local development suppresses sends. Netlify, not Vite,
+handles production receipts. The submission-created function deliberately ignores events;
+it reads no payload or legacy secrets. Verify provider notifications, outgoing webhooks,
+installed integrations, functions, preview isolation and rollback settings independently.
+Never use a success screen, analytics or an email alone as proof of delivery. Assign a
+human to check Verified and Spam for each form. Field notes are opt-in only.
+Production emits baseline security headers; deploy previews and branch deploys also get
+noindex. Confirm host-applied rules before release; noindex is not access control.

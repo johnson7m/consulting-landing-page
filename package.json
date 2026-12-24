@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "test:browser": "playwright test",
+    "test:release": "VG_TEST_BUILT=1 playwright test",
     "reconcile:summary": "node apps/reconcile/summary.mjs",
     "check:reconcile": "tsc --strict --target es2022 --skipLibCheck --noEmit apps/reconcile/src/compare.ts",
     "build": "vite build",

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { trackEvent } from "../utils/analytics";
+import { inquiryError, submitInquiry } from "../utils/inquiry";
 
 const options = [
   { label: "Not true today", value: 1 },
@@ -208,36 +209,37 @@ function AssessmentPage() {
     completedTrackedRef.current = true;
   }, [result]);
 
+  const pending = useRef(false);
+  useEffect(() => {
+    const reset = (event) => {
+      if (event.persisted) {
+        pending.current = false;
+        setIsSubmitting(false);
+      }
+    };
+    window.addEventListener("pageshow", reset);
+    return () => window.removeEventListener("pageshow", reset);
+  }, []);
+
   const handleResultSubmit = async (event) => {
     event.preventDefault();
-    if (!result) return;
+    if (!result || pending.current) return;
     trackEvent("inquiry_submit_attempt", { form: "assessment" });
 
-    const formData = new FormData(event.currentTarget);
     if (import.meta.env.DEV) {
       setSubmissionError("Local preview: your grade is available here, but no review request was sent.");
       return;
     }
 
+    pending.current = true;
     setIsSubmitting(true);
     setSubmissionError("");
 
     try {
-      const response = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData).toString(),
-      });
-
-      if (!response.ok) {
-        throw new Error("Assessment submission failed");
-      }
-
-      window.location.assign("/assessment-thank-you");
+      await submitInquiry(event.currentTarget);
     } catch {
-      setSubmissionError(
-        "Something went wrong submitting the assessment. Please try again or use the contact form.",
-      );
+      pending.current = false;
+      setSubmissionError(inquiryError);
       setIsSubmitting(false);
     }
   };
@@ -258,7 +260,7 @@ function AssessmentPage() {
         <h3>Where to look first</h3><div className="workflows">{result.weakAreas.map(area=><article key={area.id}><h4>{area.label}</h4><p>{area.recommendation}</p></article>)}</div>
         <details><summary>View scores by category</summary><dl className="score-list">{result.dimensionScores.map(s=><div key={s.id}><dt>{s.label}</dt><dd>{s.score}/100</dd></div>)}</dl></details>
         <h3>Request a second read</h3><p>Your result is already available. Share it with Visible Gap only if you want a review. You can also <a href="/guides/">use a branch checklist</a> on your own.</p>
-        <form name="assessment" method="POST" action="/assessment-thank-you" onSubmit={handleResultSubmit}>
+        <form name="assessment" method="POST" action="/assessment-thank-you/" onSubmit={handleResultSubmit}>
           {Object.entries({'form-name':'assessment',score:result.score,grade:result.grade,gradeLabel:result.label,topWeaknesses,answerSummary,...profile}).map(([k,v])=><input key={k} type="hidden" name={k} value={v}/>)}
           <div className="fields"><label>Full name<input name="name" autoComplete="name" required/></label><label>Work email<input type="email" name="email" autoComplete="email" required/></label><label>Company<input name="company" autoComplete="organization"/></label></div>
           <button className="button" disabled={isSubmitting} type="submit">{isSubmitting?'Sending…':'Send assessment for review'}</button>

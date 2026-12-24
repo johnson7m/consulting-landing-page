@@ -159,7 +159,9 @@ test('both workflow links lead to the same intake, validate and stay local', asy
   await form.getByLabel('Tools involved').fill('Excel and a client portal');
   await form.getByLabel('How often?').selectOption('Weekly');
   await form.getByRole('button').click();
-  await expect(form.getByRole('status')).toContainText('no request was sent');
+  await expect(form.getByRole('status')).toContainText(
+    process.env.VG_TEST_BUILT === '1' ? 'couldn’t confirm' : 'no request was sent'
+  );
 });
 
 test('roster evidence and contact remain accessible without JavaScript', async ({ browser, baseURL }) => {

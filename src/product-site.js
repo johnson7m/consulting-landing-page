@@ -1,6 +1,6 @@
 import { trackEvent } from './utils/analytics';
+import { inquiryError, submitInquiry } from './utils/inquiry';
 
-const checkout = import.meta.env.VITE_BRANCH_SETUP_CHECKOUT_URL;
 function selectInquiry() {
   // Previously distributed Start Desk links pointed at homepage fragments.
   if (location.pathname === '/' && ['#products', '#workflow', '#pricing', '#contact', '#recruiter-pilot', '#shared-pilot'].includes(location.hash)) {
@@ -17,17 +17,6 @@ function selectInquiry() {
 }
 selectInquiry();
 window.addEventListener('hashchange', selectInquiry);
-const cta = document.querySelector('#setup-cta');
-if (checkout && cta) {
-  try {
-    const url = new URL(checkout);
-    if (url.origin === 'https://buy.stripe.com' && !url.username && !url.password && url.pathname.length > 1) {
-      cta.href = url.href;
-      cta.textContent = 'View price & buy setup';
-      cta.dataset.step = 'setup_checkout_open';
-    }
-  } catch { /* Keep the inquiry path when checkout is not configured. */ }
-}
 document.addEventListener('click', event => {
   const link = event.target.closest('a');
   if (link?.dataset.step) trackEvent('start_desk_cta', { placement: link.dataset.step });
@@ -38,12 +27,29 @@ for (const form of document.forms) {
   // A contact input named "name" shadows HTMLFormElement.name.
   const formName = form.getAttribute('name');
   if (!inquiryForms.has(formName)) continue;
-  form.addEventListener('submit', event => {
-    if (!import.meta.env.DEV) {
-      trackEvent('inquiry_submit_attempt', { form: formName });
+  const send = form.querySelector('button[type=submit]');
+  const status = form.querySelector('[role="status"]');
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      send.disabled = false;
+      status.textContent = '';
+    }
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (send.disabled) return;
+    if (import.meta.env.DEV) {
+      status.textContent = 'Local preview: no request was sent. Requests are collected on the deployed Netlify site.';
       return;
     }
-    event.preventDefault();
-    form.querySelector('[role="status"]').textContent = 'Local preview: no request was sent. Requests are collected on the deployed Netlify site.';
+    send.disabled = true;
+    status.textContent = 'Sending…';
+    trackEvent('inquiry_submit_attempt', { form: formName });
+    try {
+      await submitInquiry(form);
+    } catch {
+      status.textContent = inquiryError;
+      send.disabled = false;
+    }
   });
 }

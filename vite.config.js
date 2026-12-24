@@ -17,7 +17,6 @@ const partials = ['header','footer'].map(name => [name, new URL('./src/site/' + 
 const preview = ['deploy-preview', 'branch-deploy'].includes(env.CONTEXT);
 
 export default defineConfig({
-  define: preview ? { 'import.meta.env.VITE_BRANCH_SETUP_CHECKOUT_URL': 'undefined' } : {},
   plugins: [react(), tailwindcss(), {
     name: 'public-site-shell',
     generateBundle() {
@@ -25,7 +24,15 @@ export default defineConfig({
         const path = new URL('./node_modules/@fontsource-variable/' + font + '/LICENSE', import.meta.url);
         this.emitFile({ type: 'asset', fileName: 'fonts/' + font + '-license.txt', source: readFileSync(path, 'utf8') });
       }
-      if (preview) this.emitFile({type: 'asset', fileName: '_headers', source: '/*\n  X-Robots-Tag: noindex\n'});
+      const headers = [
+        '/*',
+        '  X-Content-Type-Options: nosniff',
+        '  Referrer-Policy: strict-origin-when-cross-origin',
+        '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
+        "  Content-Security-Policy: base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'",
+      ];
+      if (preview) headers.push('  X-Robots-Tag: noindex');
+      this.emitFile({type: 'asset', fileName: '_headers', source: headers.join('\n') + '\n'});
     },
     transformIndexHtml: { order: 'pre', handler(html) {
       for (const [name,file] of partials) html = html.replace('<!-- site:' + name + ' -->', () => readFileSync(file, 'utf8'));
