@@ -10,6 +10,9 @@ test('homepage, sample, intake and product pages pass automated accessibility ch
   await page.setViewportSize({width: 390, height: 844});
   for (const path of ['/', '/ai-services/', '/products/start-desk/', '/products/reconcile/', '/help-desk/#ai-review', '/guides/', '/assessment/']) {
     await page.goto(path);
+    if (path === '/ai-services/') {
+      for (const summary of await page.locator('main summary').all()) await summary.click();
+    }
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(violations, path).toEqual([]);

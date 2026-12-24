@@ -8,13 +8,52 @@ test.beforeEach(async ({ page, baseURL }) => {
   });
 });
 
-test('AI intake and pilot links select the intended purpose without a submission', async ({ page }) => {
+test('service prices, scope and fictional lines are available by keyboard without data transfer', async ({ page }) => {
+  await page.goto('/ai-services/', { waitUntil: 'networkidle' });
+  const requests = [];
+  page.on('request', request => requests.push(request.url()));
+  const offers = page.locator('main .offer');
+  await expect(offers.locator('summary strong')).toHaveText([
+    'Workflow diagnosis', 'Automation repair', 'Workflow implementation'
+  ]);
+  await expect(offers.locator('.price')).toHaveText(['$250', 'From $595', 'From $1,500']);
+  for (const price of await offers.locator('.price').all()) await expect(price).toBeVisible();
+  const example = page.locator('.quote-example');
+  await expect(example).toContainText('12 lines received · 9 ready to price · 3 to check');
+  for (const summary of await page.locator('main summary').all()) {
+    await expect(summary.locator('..')).not.toHaveAttribute('open', '');
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await expect(summary.locator('..')).toHaveAttribute('open', '');
+  }
+  await expect(offers.first()).toContainText('one paid diagnosis');
+  await expect(offers.first()).toContainText('same workflow if you approve it within 30 days of diagnosis delivery');
+  await expect(offers.locator('div > strong')).toHaveText([
+    'About one week from kickoff', 'About two weeks from kickoff', 'About three to four weeks from kickoff'
+  ]);
+  await expect(example.locator('dt')).toHaveText(['04', '07', '11']);
+  await expect(example.locator('dd')).toHaveText([
+    'Confirm the suffix on part CX-104B.',
+    'Ask for the missing quantity on CX-107.',
+    'Confirm feet per roll for CX-111 before converting units.'
+  ]);
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 860 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+  expect(requests).toEqual([]);
+});
+
+test('service intake and pilot links select the intended purpose without a submission', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Explore services' }).click();
-  await page.getByRole('link', { name: 'Request a review' }).click();
-  await expect(page.locator('[name=issue]')).toHaveValue('AI workflow review');
+  await page.getByRole('link', { name: 'Services and pricing' }).click();
+  await expect(page).toHaveURL('/ai-services/');
+  await page.getByRole('link', { name: 'Discuss a workflow' }).click();
+  await expect(page).toHaveURL('/help-desk/');
+  await expect(page.locator('form[name=systems-help]')).toBeVisible();
+  await expect(page.locator('[name=issue]')).toHaveValue('Another workflow');
   await page.goto('/products/start-desk/');
-  await page.getByText('Register interest at this price').click();
+  await page.getByText('Register individual interest').click();
   await expect(page.locator('select[name=interest]')).toHaveValue('Recruiter Plus pilot');
   await page.goto('/#recruiter-pilot');
   await expect(page.locator('select[name=interest]')).toHaveValue('Recruiter Plus pilot');

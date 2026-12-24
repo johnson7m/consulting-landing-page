@@ -1,18 +1,26 @@
 <!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Remote staffing systems help desk | Visible Gap</title>
+  <title>Workflow help desk | Visible Gap</title>
   <meta property="og:type" content="website"><meta property="og:site_name" content="Visible Gap">
-  <meta property="og:title" content="When staffing records disagree | Visible Gap">
-  <meta property="og:description" content="See how a staffing branch can trace an ATS placement to a client work order and isolate a mismatched ID.">
+  <meta property="og:title" content="Discuss a workflow | Visible Gap">
+  <meta property="og:description" content="Request an initial review of a recurring task or broken automation.">
   <meta property="og:image" content="https://visiblegap.com/branch-handoff.webp">
-  <meta name="description" content="Get remote help diagnosing one broken ATS, VMS or spreadsheet handoff. Start with a written scope and price; no login or system access required to inquire.">
+  <meta name="description" content="Get help with a recurring task, broken automation or reporting mismatch. Start with a written scope and price; no login or system access required to inquire.">
   <link rel="canonical" href="https://visiblegap.com/help-desk/"><link rel="icon" href="/src/assets/no-backgroudn-logo.png"><link rel="stylesheet" href="/src/product-site.css">
 </head><body><!-- site:header -->
-<main id="main"><header class="chapter"><div class="wrap"><p class="eyebrow">For staffing operations teams</p><h1>Remote systems help desk</h1>
-<p class="lead">Your ATS says a worker started. The VMS export says otherwise. Find out where the records stopped agreeing.</p>
-<div class="actions"><a class="button" href="#request" data-step="systems_help_intake">Describe a systems issue</a><a href="/consulting/">Just need Start Desk setup?</a></div>
-<p class="fine">Email intake. One workflow at a time. No Start Desk subscription required.</p></div></header>
+<main id="main"><section id="request" class="tint"><div id="ai-review" class="band wrap contact"><div><p class="eyebrow">Free initial review</p><h1>Discuss a workflow</h1><p>Describe one recurring task. We’ll suggest a next step by email and agree on scope, price and timing before any paid work.</p><p>A fictional example is enough. Leave out employee and customer details, financial records, credentials and private links. No attachments.</p><p>For scheduled help only. If the form fails, email <a href="mailto:hello@visiblegap.com">hello@visiblegap.com</a> with a brief description.</p><p><a href="/consulting/">Just need Start Desk setup?</a></p></div>
+<form name="systems-help" method="POST" action="/branch-request-received/" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="systems-help"><label hidden>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label>
+  <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+  <label>Organization name<input name="agency" autocomplete="organization" required maxlength="120"></label>
+  <label>What do you need help with?<select name="issue"><option>ATS and VMS records</option><option>Import or export columns</option><option>Spreadsheet and system totals</option><option selected>Another workflow</option><option>AI workflow review</option></select></label>
+  <label>What happens now, what goes wrong and what should happen?<textarea name="summary" rows="3" required maxlength="800"></textarea></label>
+  <label>Tools involved<input name="tools" required maxlength="120" placeholder="Excel and a client portal, or Unsure"></label>
+  <label>How often?<select name="frequency" required><option value="">Select frequency</option><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Occasionally</option><option>Unsure</option></select></label>
+  <label>Time spent or deadline (optional)<input name="timing" maxlength="120"></label>
+  <button class="button" type="submit">Discuss my workflow</button><p class="fine" role="status"></p>
+</form></div></section>
 <section class="band wrap editorial" id="sample">
   <div><p class="eyebrow">Sample discrepancy report · Fictional data</p><h2>One job, two placements, one missing match</h2>
     <p>The recruiter filled two openings on the same job. The export sent the job ID for both people. The client’s vendor system expected a different placement reference for each.</p>
@@ -25,20 +33,9 @@
     <div><dt>Next check</dt><dd>Confirm the missing reference with the order owner. Retest for one unique match per placement before accepting the file.</dd></div>
   </dl>
 </section>
-<section class="band wrap service-band"><p class="eyebrow">Remote diagnostic</p><h2>One conflict, traced from source to destination</h2><div class="offers">
+<section class="band wrap service-band"><p class="eyebrow">Example diagnosis</p><h2>One conflict, traced from source to destination</h2><div class="offers">
 <article><h3>Show us the mismatch</h3><p>Tell us which two tools disagree, what you expected, and which decision is blocked. A description or fictional example is enough for the first review.</p></article>
 <article><h3>Approve the scope</h3><p>We reply with the records we would compare, a fee, and a delivery window. You decide before any billable work or access request.</p></article>
 <article><h3>Get a written diagnosis</h3><p>Receive a source-to-destination field map, the discrepancy we could reproduce, and a test for the proposed fix. If the evidence is inconclusive, we document what is missing. Implementation is quoted separately.</p></article>
 </div></section>
-<section id="request" class="tint"><div id="ai-review" class="band wrap contact"><div><p class="eyebrow">Free initial review</p><h2>Which workflow is slowing your team down?</h2><p>Describe one recurring task. We’ll suggest a next step by email and agree on scope, price and timing before any paid work.</p><p>A fictional example is enough. Leave out employee and customer details, financial records, credentials and private links. No attachments.</p><p>For scheduled help only. If the form fails, email <a href="mailto:hello@visiblegap.com">hello@visiblegap.com</a> with a brief description.</p></div>
-<form name="systems-help" method="POST" action="/branch-request-received/" data-netlify="true" netlify-honeypot="bot-field">
-  <input type="hidden" name="form-name" value="systems-help"><label hidden>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label>
-  <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
-  <label>Organization name<input name="agency" autocomplete="organization" required maxlength="120"></label>
-  <label>What do you need help with?<select name="issue"><option>ATS and VMS records</option><option>Import or export columns</option><option>Spreadsheet and system totals</option><option>Another workflow</option><option>AI workflow review</option></select></label>
-  <label>What happens now, what goes wrong and what should happen?<textarea name="summary" rows="3" required maxlength="800"></textarea></label>
-  <label>Tools involved<input name="tools" required maxlength="120" placeholder="Excel and a client portal, or Unsure"></label>
-  <label>How often?<select name="frequency" required><option value="">Select frequency</option><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Occasionally</option><option>Unsure</option></select></label>
-  <label>Time spent or deadline (optional)<input name="timing" maxlength="120"></label>
-  <button class="button" type="submit">Discuss my workflow</button><p class="fine" role="status"></p>
-</form></div></section></main><!-- site:footer --><script type="module" src="/src/product-site.js"></script></body></html>
+</main><!-- site:footer --><script type="module" src="/src/product-site.js"></script></body></html>
