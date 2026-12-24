@@ -47,6 +47,14 @@ test('no tag or event queue without consent, on a preview, or on an unknown path
   }
 });
 
+test('only fixed service placements are allowed, never form text or agent summaries', () => {
+  const site = browser({ pathname: '/products/reconcile/' });
+  site.emit('service_cta', { placement: 'PRIVATE' });
+  site.emit('service_cta', { placement: 'review', summary: 'PRIVATE' });
+  site.emit('comparison', { matched: 1 });
+  assert.deepEqual(site.events(), [['page_view'], ['service_cta', { placement: 'review' }]]);
+});
+
 test('sanitize global URLs and suppress automatic page views before the tag starts', () => {
   const site = browser({ pathname: '/guides/' });
   const queue = site.window.dataLayer;

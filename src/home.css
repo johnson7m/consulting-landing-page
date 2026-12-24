@@ -1,0 +1,195 @@
+.stable-value { display: inline-grid; max-width: 100%; vertical-align: top }
+.stable-value > span { grid-area: 1/1 }
+.stable-value > [aria-hidden] { visibility: hidden }
+.kicker, .row-number {
+  font: 400 .8125rem/1.5 ui-monospace, 'Liberation Mono', monospace;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.kicker > span:not([data-roster]) { margin-inline: .7rem }
+.opening {
+  display: grid;
+  grid-template-columns: 56% 42%;
+  gap: 2%;
+  align-items: center;
+  padding-block: 6.75rem 7.25rem;
+}
+.opening h1 {
+  margin: 1.6rem 0 1.9rem -.04em;
+  font-size: 4.7rem;
+  font-variation-settings: "opsz" 42;
+  line-height: 1.09;
+}
+.opening .lead { max-width: 32rem; color: var(--muted) }
+.opening .actions { margin-top: 2.7rem; gap: 2.25rem }
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-underline-offset: .52em;
+  font-weight: 670;
+}
+.signal svg { display: block; width: 100%; overflow: visible }
+.signal .kicker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .4rem;
+  border-top: 1px solid var(--line);
+  padding-top: .85rem;
+  font-size: .78rem;
+}
+.signal .kicker > span { margin: 0 }
+.discrepancy { stroke: #d74b28; stroke-width: 2.45; transition: stroke .22s, stroke-width .22s }
+.markers { transition: opacity .18s }
+.markers circle { stroke: none; fill: #d74b28 }
+#moving-line { transition: d .24s ease-in-out }
+.aligned .discrepancy { stroke: currentColor; stroke-width: 1.08 }
+.aligned .markers { opacity: 0 }
+.signal-status .stable-value { text-align: right }
+[data-roster=status]::before { content: ""; display: inline-block; background: currentColor; width: .59em; height: .59em; margin-right: .85rem; border-radius: 50%; vertical-align: .08em }
+#main:not(.aligned) :is(.client, .signal-status) { color: #bb4022 }
+
+#roster {
+  background: var(--wash);
+  padding-block: 2.4rem 3.4rem;
+  --line: #bfc8ba;
+}
+#roster:focus { outline: none }
+.sample-heading { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 1rem; padding-bottom: 2.2rem }
+.sample-heading h2 { grid-column: 1; margin: 0; font-size: 2.5rem }
+.sample-heading .fine { font-size: 1rem }
+.evidence, .next-check { display: grid; grid-template-columns: 28% 1fr; padding-block: 2rem; border-top: 1px solid var(--line) }
+.evidence { font-size: 1.1rem; color: var(--muted) }
+.evidence p span { display: block }
+.evidence .kicker { font-size: .9rem; margin: .25rem 0 1.25rem; color: var(--ink) }
+.evidence dl { display: grid; grid-template-columns: 36% 40% 24%; margin: 0 }
+.evidence dl div { position: relative; padding-bottom: 2.4rem }
+.evidence dd { font: 400 2.8rem/1.14 var(--serif); font-variation-settings: "opsz" 38; margin: .9rem 0 0; color: var(--ink) }
+.evidence .owner { font: 700 1.5rem/1.3 'DM Sans', sans-serif; padding-top: .5rem }
+.row-number { position: absolute; bottom: .1rem; left: 0; font-size: .78rem }
+.next-check { grid-template-columns: 28% 1fr auto; padding-bottom: 0; align-items: start; row-gap: 1.8rem }
+.next-check h3 { padding-top: .36rem; font-size: 1.3rem }
+.next-check p, .invitation div p { font-size: 1.24rem; line-height: 1.5 }
+.next-check p { max-width: 29em; padding-right: 2rem }
+.next-check small { grid-column: 2; color: var(--muted); font-size: .95rem }
+#run-sample { min-width: min(15.9rem, 100%); justify-content: space-between }
+.invitation { display: grid; grid-template-columns: 55% 45%; padding-block: 4rem 5.6rem; row-gap: 1.2rem }
+.invitation .kicker { grid-column: 1/-1 }
+.invitation h2 { font-size: 3rem; line-height: 1.09; max-width: 12.6em; margin: 0 }
+.invitation div { max-width: 31rem; color: var(--muted) }
+.invitation .button { margin-top: 2rem }
+
+@container (max-width: 88rem) {
+  .opening h1 { font-size: 4.22rem }
+  .opening { padding-block: 6rem }
+}
+@container (max-width: 78rem) {
+  .opening h1 { font-size: 3.8rem }
+  .opening .lead { font-size: 1.2rem; max-width: 29rem }
+  .invitation h2 { font-size: 2.5rem }
+  .opening { padding-block: 5.25rem }
+}
+@container (max-width: 68rem) {
+  .opening h1 { font-size: 3.32rem }
+  .opening .lead { font-size: 1.14rem; max-width: 25rem }
+  .opening .actions { margin-top: 2rem; gap: 1.5rem }
+  .sample-heading h2 { font-size: 2.25rem }
+  .evidence .owner { font-size: 1.2rem }
+  .next-check p, .invitation div p { font-size: 1.12rem }
+  .invitation h2 { font-size: 2.2rem }
+  .signal .kicker { font-size: .735rem }
+}
+@container (min-width: 59.01rem) and (max-width: 63rem) {
+  .signal .sample-label { display: none }
+}
+@container (max-width: 59rem) {
+  .opening { grid-template-columns: 1fr; max-width: 39rem; gap: 1.8rem; padding-block: 2.8rem }
+  .opening h1 { font-size: 3.9rem }
+  .opening .lead { font-size: 1.28rem; max-width: 32rem }
+  .signal { width: 80%; justify-self: center }
+  .sample-heading h2 { grid-row: 2; grid-column: 1/-1 }
+  .sample-heading .fine { grid-row: 1; grid-column: 2 }
+  .evidence, .next-check { grid-template-columns: minmax(0, 1fr) }
+  .evidence { padding-block: 1.25rem 1.65rem }
+  .evidence > div { display: flex; align-items: baseline; justify-content: space-between }
+  .evidence p { font-size: .9rem }
+  .evidence p span { display: inline }
+  .evidence p span::before { content: ' / ' }
+  .evidence dl { grid-template-columns: 34% 34% 32% }
+  .next-check { justify-items: start; row-gap: 1rem }
+  .next-check small { grid-column: 1 }
+  .next-check p { max-width: 36rem; padding: 0 }
+  .invitation { grid-template-columns: 1fr; padding-block: 3.2rem }
+  .invitation h2 { font-size: 2.65rem }
+}
+@container (max-width: 43rem) {
+  .opening { padding-block: 2.25rem 2.95rem; gap: 2rem }
+  .opening h1 { font-size: 2.98rem; margin-block: 1.06rem 1.1rem }
+  .opening .lead { font-size: 1.125rem; line-height: 1.45 }
+  .signal { width: 100% }
+  .kicker { font-size: .75rem }
+  .signal .kicker { font-size: .75rem; padding-top: .76rem }
+  [data-roster=status]::before { margin-right: .5rem }
+  .opening .actions { gap: .7rem 1.35rem; margin-top: 1.7rem }
+  .opening .button, .opening .text-link { font-size: .95rem }
+  #roster { padding-block: 2rem 2.8rem }
+  .sample-heading { row-gap: 1.4rem; padding-bottom: 1.9rem }
+  .sample-heading .fine { font-size: .85rem }
+  .sample-heading h2, .invitation h2 { font-size: 2.075rem; line-height: 1.12; font-variation-settings: "opsz" 52 }
+  .sample-heading h2 { text-wrap: balance; font-size: 2rem }
+  .evidence { padding: 0; border: 0; font-size: .95rem }
+  .evidence > div { flex-wrap: wrap; gap: .3rem; margin-bottom: 1rem }
+  .evidence p { font-size: .8rem }
+  .evidence .kicker { margin: 0; font-size: .81rem }
+  .evidence dl { display: block }
+  .evidence dl div { display: flex; justify-content: space-between; align-items: center; min-height: 4rem; padding-bottom: 0; border-top: 1px solid var(--line) }
+  .row-number { position: static; font: inherit; text-transform: none }
+  .row-number::before { content: ' · '; margin: 0 .3rem }
+  .evidence dd, .evidence .owner { font: 700 1.07rem/1.3 'DM Sans', sans-serif; padding: 0; margin: 0 }
+  .next-check { padding-top: 1.65rem; row-gap: .9rem }
+  .next-check p, .invitation div p { font-size: 1.04rem }
+  .next-check h3 { font-size: 1.14rem }
+  .next-check small { font-size: .86rem }
+  #run-sample { margin-top: .7rem; min-width: 14.25rem }
+  .invitation { gap: 1.3rem }
+}
+@container (max-width: 30rem) {
+  .opening h1 { font-size: 2.43rem; font-variation-settings: "opsz" 49 }
+  .opening .lead { font-size: 1.125rem; text-wrap: balance }
+  .opening { gap: 1.65rem; padding-block: 2rem 2.8rem }
+}
+@container (max-width: 24rem) {
+  .opening h1 { font-size: 2.2rem }
+  .sample-heading h2, .invitation h2 { font-size: 1.86rem }
+  .opening .actions { gap: .35rem 1rem }
+}
+@container (max-width: 27rem) {
+  .signal .sample-label { display: none }
+  .opening .button { padding-inline: .95rem }
+  .opening .actions { gap: .7rem 1.25rem }
+  .opening .button, .opening .text-link { font-size: .91rem }
+}
+@container (max-width: 23.5rem) {
+  .signal .kicker { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .25rem }
+  .signal .kicker > span:first-child { max-width: 15ch }
+  .sample-heading h2 { font-size: 1.74rem }
+  .opening .actions { gap: .35rem .9rem }
+  .opening .button, .opening .text-link { font-size: .88rem }
+  .opening .button { padding-inline: .7rem; gap: .5rem }
+}
+@container (max-width: 21.75rem) {
+  .opening h1 { font-size: 2rem }
+}
+@container (max-width: 19.9rem) {
+  #run-sample { min-width: 0 }
+  .next-check > * { max-width: 100% }
+  .sample-heading { display: flex; flex-direction: column; align-items: start }
+  .signal .kicker { display: flex }
+  .evidence dl div { display: grid; padding-block: .6rem }
+  .opening h1 { font-size: 1.85rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  .markers, .discrepancy, #moving-line { transition: none }
+}

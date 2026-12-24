@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Compare staffing placements and work orders | Visible Gap</title>
+  <meta name="description" content="Try a fictional ATS and VMS comparison. Find ambiguous matches, trace missing references and preview a structured summary for an AI assistant.">
+  <link rel="canonical" href="https://visiblegap.com/products/reconcile/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Compare staffing placements and work orders | Visible Gap">
+  <meta property="og:description" content="Try a fictional ATS and VMS comparison. Find ambiguous matches, trace missing references and preview a structured summary for an AI assistant.">
+  <meta property="og:image" content="https://visiblegap.com/roster-check.png">
+  <meta property="og:image:alt" content="Visible Gap. One mismatch between two fictional rosters of 24 assignments.">
+  <link rel="icon" href="/src/assets/no-backgroudn-logo.png">
+  <link rel="stylesheet" href="/src/product-site.css">
+</head><body><!-- site:header -->
+<main id="main">
+<header class="chapter"><div class="wrap">
+  <p class="eyebrow">Interactive sample · Fictional data</p>
+  <h1>Match placements to work orders.</h1>
+  <p class="lead">Can you match both client orders to agency placements? Try two ways to compare the same job.</p>
+  <p class="fine">Sample only. No uploads, live AI calls or changes to your systems.</p>
+</div></header>
+<section class="wrap band" id="comparison" hidden>
+  <fieldset class="compare-rule">
+    <legend>Match records by</legend>
+    <label><input type="radio" name="key" value="job" checked>Job number</label>
+    <label><input type="radio" name="key" value="placement">Placement reference</label>
+  </fieldset>
+  <div class="workflows">
+    <table><caption>Agency placements</caption>
+      <thead><tr><th>Job</th><th>Placement</th><th>Start</th></tr></thead><tbody id="agency"></tbody>
+    </table>
+    <table><caption>Client work orders</caption>
+      <thead><tr><th>Job</th><th>Order</th><th>Reference</th><th>Start</th></tr></thead><tbody id="client"></tbody>
+    </table>
+  </div>
+  <div class="finding" role="status" aria-atomic="true">
+    <h2 id="verdict"></h2><p id="evidence"></p>
+  </div>
+  <div class="actions">
+    <button class="button primary" id="advance" type="button">Compare by placement reference</button>
+    <button class="button light" id="reset" type="button">Reset sample</button>
+  </div>
+  <div class="brief-example">
+    <h3>Example manager briefing</h3>
+    <p id="briefing"></p>
+    <p class="fine">Written from the counts using a fixed template. An AI assistant could use the same numbers in a team update.</p>
+  </div>
+  <details class="agent-summary">
+    <summary>View the structured summary for an AI agent</summary>
+    <p>An assistant could describe the exceptions from these counts without seeing identifiers. The comparison uses exact rules. A person must confirm missing references. Nothing is sent to an agent.</p>
+    <pre id="summary"></pre>
+  </details>
+</section>
+<noscript><p class="band wrap">Enable JavaScript for the sample, or read the <a href="/help-desk/#sample">written findings</a>.</p></noscript>
+<section class="band tint"><div class="wrap editorial">
+  <div><h2>Where an agent fits</h2><p>Once the records have been checked, a team could use the summary to prepare a review list. A shared job number or equal start time cannot prove a placement, approve pay or authorize billing.</p></div>
+  <div><h3>Have a similar reporting task?</h3><p>We can scope a pilot around one manual check, with a clear point for human review.</p>
+    <div class="actions"><a class="button primary" data-service="review" href="/ai-services/">Explore an AI workflow review</a><a href="/help-desk/">Get help with a mismatch</a></div>
+  </div>
+</div></section>
+<script type="module" src="/src/reconcile-sample.js"></script>
+</main>
+<!-- site:footer --><script type="module" src="/src/product-site.js"></script></body></html>

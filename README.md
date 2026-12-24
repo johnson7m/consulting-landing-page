@@ -1,7 +1,38 @@
 # Visible Gap public website
 
-Static, same-domain acquisition funnel for independent staffing agencies. The
-consulting site remains at `/consulting/` and the assessment stays at `/assessment`.
+AI systems integration, automation, verification and operator training. The homepage
+shows one fictional roster discrepancy; staffing is an example, not a limit on the offer.
+`/ai-services/` explains implementation, checks, repair and independent handoff.
+Both contact actions open `/help-desk/#ai-review` and select AI workflow review in the
+existing `systems-help` form. No new form, model call, payment or agent credential.
+The branch setup page remains at `/consulting/` and the assessment at `/assessment`.
+
+The workflow form keeps the Netlify name `systems-help` and original email, agency, issue and summary
+keys. It now asks for tools, frequency and optional timing. Keep the form names, fields and select
+values coordinated with the private intake reader. The same generic receipt page serves this form,
+`contact` and `branch-interest`. A receipt view or analytics event is not a verified submission.
+No private CRM client, privileged token, scheduling or production forwarding change is needed here.
+Do not delete and recreate forms during a release. Recheck registration and IDs before enabling any importer.
+
+## Local verification examples
+
+The `/#roster` example is generated from `src/site/roster.js` at build time by
+`src/site/render-roster.js`. The markup remains readable with scripts off.
+`src/site/roster-demo.js` reruns the same comparison locally on correction and
+reset. Keep fixture values synthetic, not derived from inputs or URLs. No telemetry,
+storage, uploads or network requests on these actions. Reconcile is a working name.
+The public page uses locally bundled DM Sans and Fraunces with license files
+emitted in `dist/fonts/`; the social card is a 1200 x 630 capture of the opening.
+
+`/products/reconcile/` runs on fictional inputs only. The UI and local command use the
+same [exact comparison logic](apps/reconcile/src/compare.ts). [Tool contract and boundaries](apps/reconcile/README.md).
+No HTTP or MCP server is deployed. Keep real-file processing out of the marketing build.
+
+Use Node 24, `npm ci`, then `npm run dev`. Before a PR run `npm test`, `npm run check:reconcile`,
+`npm run lint`, `npm run build`, and `npm run test:browser` (first install Chromium with
+`npx playwright install chromium`). Browser tests use loopback port 5192 and block form POSTs.
+Review Netlify Deploy Previews before merging; the assessment forwarder and customer desk are not part
+of the Reconcile release. Restore a known-good complete Netlify deployment if journeys regress.
 
 ## Site map and ownership
 
@@ -11,8 +42,18 @@ interest only; no marketing email is sent. Neither form feeds the legacy
 assessment webhook. The original two-tone marketing mark is
 `src/assets/no-backgroudn-logo.png` (historical file spelling).
 
-The homepage introduces Visible Gap, the free Start Desk and priced-by-request
-branch services. `/consulting/` contains the written scope and contact intake;
+Start Desk links distributed before the redesign still resolve through `src/product-site.js`:
+
+| Legacy homepage link | Current destination |
+| --- | --- |
+| `/#products` | `/products/start-desk/` (Products also links to the matching example) |
+| `/#workflow`, `/#pricing` | Same fragment on `/products/start-desk/` |
+| `/#contact` | `/products/start-desk/#contact`, same `branch-interest` form |
+| `/#recruiter-pilot`, `/#shared-pilot` | Same fragment on the product page, selecting the corresponding interest |
+
+The header and footer link to the product and its plans without needing a redirect.
+Verify all five forms on a future Netlify preview before accepting a release.
+`/consulting/` contains the written scope and contact intake;
 `/guides/` links to first-day handoff and timesheet closeout playbooks.
 `/assessment` scores eight answers in the browser before offering an optional
 Netlify review request. The three confirmation pages are non-indexed. Public pages share
@@ -77,6 +118,7 @@ the local desk. An opt-in sample does not represent all visitors.
 | --- | --- |
 | `page_view` | One page view on activation per document. Canonical path only, no query or hash. Only selected referrer domains are retained. |
 | `start_desk_cta` | Marketing link click with an approved `placement`, including branch setup, help desk and pilot links. |
+| `service_cta` | Allowlisted review, example or scope navigation only. Never comparison data, model activity or a confirmed lead. |
 | `start_desk_open`, `desk_plans_viewed` | Public desk loaded or Plans opened. Not evidence of a shift worked. |
 | `tour_started`, `tour_completed` | Tour opened, then finished via Finish tour or Add my first start. Early exit does not count as completion. |
 | `assessment_started`, `assessment_completed` | First answer and first result only. No answers, grades or scores. |

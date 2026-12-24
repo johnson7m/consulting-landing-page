@@ -1,6 +1,22 @@
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast"><nav class="wrap" aria-label="Main navigation">
-  <a class="brand" href="/"><img src="/src/assets/no-backgroudn-logo.png" width="32" height="40" alt="">Visible Gap</a>
-  <div class="nav-links"><a href="/#pricing">Plans</a><a href="/consulting/">Branch setup</a><a href="/help-desk/">Remote help desk</a><a href="/guides/">Field guides</a></div>
-  <a class="button small" href="/start-desk/#my-desk" data-step="nav_open_desk">Open free desk</a>
-</nav></header>
+<header class="mast">
+  <nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="/"><img src="/src/assets/no-backgroudn-logo.png" width="32" height="40" alt="">Visible Gap</a>
+    <button type="button" class="menu-switch" aria-controls="destinations" aria-expanded="false" aria-label="Menu" hidden>
+      <!-- icon:Menu --><!-- icon:X -->
+    </button>
+    <div class="nav-links" id="destinations">
+      <a href="/ai-services/">Services</a>
+      <details class="products-menu">
+        <summary>Products <!-- icon:ChevronDown --></summary>
+        <div>
+          <a href="/products/start-desk/">Start Desk</a>
+          <a href="/products/reconcile/">Matching example</a>
+        </div>
+      </details>
+      <a href="/guides/">Guides</a>
+      <a class="button small" href="/help-desk/#ai-review" data-service="scope">Talk to us <!-- icon:ArrowUpRight --></a>
+    </div>
+    <a class="desk-link" href="/start-desk/#my-desk" data-step="nav_open_desk">Open Start Desk <!-- icon:ArrowUpRight --></a>
+  </nav>
+</header>

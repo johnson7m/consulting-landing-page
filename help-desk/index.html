@@ -21,6 +21,7 @@
     <div><dt>Agency ATS</dt><dd>Job J-41 has placements P-17 and P-18.</dd></div>
     <div><dt>Client VMS</dt><dd>Order W-71 references P-17. Order W-72 has no placement reference.</dd></div>
     <div><dt>Finding</dt><dd>P-17 matches W-71. P-18 is unresolved. The shared job ID cannot prove a match.</dd></div>
+    <div><dt>Matching example</dt><dd><a href="/products/reconcile/" data-service="example">Check the fictional records yourself</a></dd></div>
     <div><dt>Next check</dt><dd>Confirm the missing reference with the order owner. Retest for one unique match per placement before accepting the file.</dd></div>
   </dl>
 </section>
@@ -29,12 +30,15 @@
 <article><h3>Approve the scope</h3><p>We reply with the records we would compare, a fee, and a delivery window. You decide before any billable work or access request.</p></article>
 <article><h3>Get a written diagnosis</h3><p>Receive a source-to-destination field map, the discrepancy we could reproduce, and a test for the proposed fix. If the evidence is inconclusive, we document what is missing. Implementation is quoted separately.</p></article>
 </div></section>
-<section id="request" class="tint"><div class="band wrap contact"><div><p class="eyebrow">Request a written scope</p><h2>What’s holding up your branch?</h2><p>For example: “Our placement export uses the requisition ID, but the client sheet expects the assignment ID. We’re matching 25 rows by hand.”</p><p>Please do not send passwords, employee records, timesheets or access links. This is scheduled remote work, not a 24/7 incident line. We won’t change a live system without separate authorization.</p></div>
+<section id="request" class="tint"><div id="ai-review" class="band wrap contact"><div><p class="eyebrow">Free initial review</p><h2>Which workflow is slowing your team down?</h2><p>Describe one recurring task. We’ll suggest a next step by email and agree on scope, price and timing before any paid work.</p><p>A fictional example is enough. Leave out employee and customer details, financial records, credentials and private links. No attachments.</p><p>For scheduled help only. If the form fails, email <a href="mailto:hello@visiblegap.com">hello@visiblegap.com</a> with a brief description.</p></div>
 <form name="systems-help" method="POST" action="/branch-request-received/" data-netlify="true" netlify-honeypot="bot-field">
   <input type="hidden" name="form-name" value="systems-help"><label hidden>Leave blank<input name="bot-field" tabindex="-1" autocomplete="off"></label>
   <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
-  <label>Agency name<input name="agency" autocomplete="organization" required maxlength="120"></label>
-  <label>What disagrees?<select name="issue"><option>ATS and VMS records</option><option>Import or export columns</option><option>Spreadsheet and system totals</option><option>Another workflow</option></select></label>
-  <label>Expected result and actual result<textarea name="summary" rows="3" required maxlength="1200"></textarea></label>
-  <button class="button" type="submit">Request diagnostic pricing</button><p class="fine" role="status"></p>
+  <label>Organization name<input name="agency" autocomplete="organization" required maxlength="120"></label>
+  <label>What do you need help with?<select name="issue"><option>ATS and VMS records</option><option>Import or export columns</option><option>Spreadsheet and system totals</option><option>Another workflow</option><option>AI workflow review</option></select></label>
+  <label>What happens now, what goes wrong and what should happen?<textarea name="summary" rows="3" required maxlength="800"></textarea></label>
+  <label>Tools involved<input name="tools" required maxlength="120" placeholder="Excel and a client portal, or Unsure"></label>
+  <label>How often?<select name="frequency" required><option value="">Select frequency</option><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Occasionally</option><option>Unsure</option></select></label>
+  <label>Time spent or deadline (optional)<input name="timing" maxlength="120"></label>
+  <button class="button" type="submit">Discuss my workflow</button><p class="fine" role="status"></p>
 </form></div></section></main><!-- site:footer --><script type="module" src="/src/product-site.js"></script></body></html>

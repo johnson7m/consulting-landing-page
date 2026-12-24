@@ -8,6 +8,7 @@ const panel = document.getElementById('analytics-choice');
 const path = location.pathname.replace(/\/index\.html$|\/$/, '') + '/';
 const pages = new Set([
   '/', '/consulting/', '/help-desk/', '/privacy/', '/assessment/', '/start-desk/',
+  '/ai-services/', '/products/start-desk/', '/products/reconcile/',
   '/guides/', '/guides/first-day-staffing-handoff/', '/guides/staffing-timesheet-closeout/',
   '/branch-request-received/', '/field-notes-requested/', '/assessment-thank-you/',
 ]);
@@ -103,6 +104,8 @@ window.addEventListener('visible-gap-analytics', ({ detail }) => {
   const { event, properties } = detail || {};
   if (path === '/start-desk/') {
     if (deskEvents.has(event)) tag('event', event);
+  } else if (event === 'service_cta' && ['review', 'example', 'scope'].includes(properties?.placement)) {
+    tag('event', event, { placement: properties.placement });
   } else if (event === 'start_desk_cta' && placements.has(properties?.placement)) {
     tag('event', event, { placement: properties.placement });
   } else if (event === 'inquiry_submit_attempt' && forms.has(properties?.form)) {

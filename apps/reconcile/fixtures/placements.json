@@ -1,0 +1,11 @@
+{
+  "schema": "visiblegap.mapped-rows.v1",
+  "left": [
+    { "key": "P-17", "values": ["07:00"] },
+    { "key": "P-18", "values": ["07:00"] }
+  ],
+  "right": [
+    { "key": "P-17", "values": ["07:00"] },
+    { "key": "", "values": ["07:00"] }
+  ]
+}
