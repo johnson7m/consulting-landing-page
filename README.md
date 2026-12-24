@@ -2,9 +2,11 @@
 
 AI systems integration, automation, verification and operator training. The homepage
 shows one fictional roster discrepancy; staffing is an example, not a limit on the offer.
-`/ai-services/` explains implementation, checks, repair and independent handoff.
-Both contact actions open `/help-desk/#ai-review` and select AI workflow review in the
-existing `systems-help` form. No new form, model call, payment or agent credential.
+`ai-services/index.html` is the single source for public workflow prices, scope and
+diagnosis credit. Its fictional distribution example uses native disclosures only.
+The services CTA opens `/help-desk/` for a general inquiry. The homepage invitation
+and header still open `/help-desk/#ai-review` with AI workflow review selected in
+the same `systems-help` form. No new form, model call, payment or agent credential.
 The branch setup page remains at `/consulting/` and the assessment at `/assessment`.
 
 The workflow form keeps the Netlify name `systems-help` and original email, agency, issue and summary

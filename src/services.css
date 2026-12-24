@@ -34,12 +34,14 @@
   margin-block: 3rem;
   padding: 2.5rem;
 }
-.quote-example h2 { font-size: 2rem; max-width: 28ch }
+.quote-example h2 { font-size: 2rem; max-width: 28ch; text-wrap: pretty }
 .quote-example details { align-self: center; border-block: 1px solid #b8c0b5 }
 .quote-example summary { padding-block: 1rem }
 .quote-example dl { margin: 0 }
 .quote-example dl div { display: flex; padding-block: .85rem; border-top: 1px solid var(--line) }
-.quote-example dt { color: var(--blue); font-weight: 650; font-variant-numeric: tabular-nums }
+.quote-example dt { flex: 0 0 2ch; white-space: nowrap; color: var(--blue); font-weight: 650; font-variant-numeric: tabular-nums }
+.quote-example dd span { white-space: nowrap }
+.quote-example h2 span { display: inline-block; max-width: 100% }
 .quote-example dd { margin-left: 1.1rem }
 .service-contact { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-bottom: 4rem }
 .service-contact p:first-child { font-size: 1.25rem; font-weight: 600 }

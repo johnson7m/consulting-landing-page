@@ -40,6 +40,13 @@ test('service prices, scope and fictional lines are available by keyboard withou
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 860 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    for (const id of await example.locator('dt, dd span').all()) {
+      expect(await id.evaluate(el => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return range.getClientRects().length;
+      })).toBe(1);
+    }
   }
   expect(requests).toEqual([]);
 });

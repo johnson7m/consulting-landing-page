@@ -145,6 +145,8 @@ p{max-width:64ch}p+p,article p,.spread-notes p,aside p,.editorial p:not(.eyebrow
 .editorial,.contact,.workflows{grid-template-columns:repeat(2,minmax(0,1fr))}
 .offers,.fields{grid-template-columns:repeat(3,minmax(0,1fr))}.offers article,.workflows article{border-top:2px solid #b4beb5;padding-top:1rem}
 .price{font-size:1.12rem;font-weight:620;color:var(--blue)}.contact a{display:inline-block;margin-top:1rem}
+.contact h1 { margin-bottom: 1.25rem }
+.contact p a[href^="mailto:"] { display: inline; margin: 0 }
 .sample-download,.service-band h3:not(:first-child){margin-top:1.4rem}.service-band{border-top:1px solid var(--line)}.service-band a{display:inline-block;margin-top:.65rem}
 form label.consent{display:flex;align-items:flex-start;gap:.6rem;font-weight:400}form .consent input[type=checkbox]{width:auto;margin:.35rem 0 0}
 form label:not([hidden]),.fields label{display:grid;gap:.25rem;font-weight:600;margin-bottom:.85rem}
